@@ -81,7 +81,7 @@ public static class TaobaoSign {
             hex[i * 2] = (byte)(hi < 10 ? hi + 48 : hi + 55);
             hex[i * 2 + 1] = (byte)(lo < 10 ? lo + 48 : lo + 55);
         }
-        return NativeMemory.GetString((nint)hex, 0, n * 2);
+        return Buffer.GetString(hex, 0, n * 2);
     }
 
     private static bool IsUrlUnreserved(int c) {
@@ -101,17 +101,17 @@ public static class TaobaoSign {
         return outLen;
     }
 
-    private static int WriteUrlEncoded(byte[] buf, nint bp, int di, string s) {
+    private static int WriteUrlEncoded(byte[] buf, int di, string s) {
         int n = s.Length;
         if (n == 0) { return di; }
         int i = 0;
         while (i < n && TaobaoSign.IsUrlUnreserved(s[i] & 255)) { i = i + 1; }
         if (i == n) {
-            NativeMemory.Copy(bp + (nint)di, (nint)s, n);
+            Buffer.CopyString(s, 0, buf, di, n);
             return di + n;
         }
         if (i > 0) {
-            NativeMemory.Copy(bp + (nint)di, (nint)s, i);
+            Buffer.CopyString(s, 0, buf, di, i);
             di = di + i;
         }
         while (i < n) {
@@ -202,10 +202,9 @@ public static class TaobaoSign {
         }
         int totalLen = (int)totalLenL;
         byte[] buf = new byte[totalLen];
-        nint bp = (nint)buf;
         int di = 0;
         if (methodKind == 2) {
-            NativeMemory.Copy(bp, (nint)secret, secretLen);
+            Buffer.CopyString(secret, 0, buf, 0, secretLen);
             di = secretLen;
         }
         for (int i = 0; i < cnt; i = i + 1) {
@@ -213,25 +212,25 @@ public static class TaobaoSign {
             string v = vals[i];
             int kl = k.Length;
             int vl = v.Length;
-            NativeMemory.Copy(bp + (nint)di, (nint)k, kl);
+            Buffer.CopyString(k, 0, buf, di, kl);
             di = di + kl;
-            NativeMemory.Copy(bp + (nint)di, (nint)v, vl);
+            Buffer.CopyString(v, 0, buf, di, vl);
             di = di + vl;
         }
         if (bodyLen > 0) {
-            NativeMemory.Copy(bp + (nint)di, (nint)body, bodyLen);
+            Buffer.CopyString(body, 0, buf, di, bodyLen);
             di = di + bodyLen;
         }
 
         byte[] digest;
         if (methodKind == 2) {
-            NativeMemory.Copy(bp + (nint)di, (nint)secret, secretLen);
+            Buffer.CopyString(secret, 0, buf, di, secretLen);
             digest = Md5.Hash(buf, totalLen);
         } else if (methodKind == 0) {
-            string msg = NativeMemory.GetString(bp, 0, totalLen);
+            string msg = Buffer.GetString(buf, 0, totalLen);
             digest = Hmac.Sha256Mac(secret, secretLen, msg, totalLen);
         } else {
-            string msg = NativeMemory.GetString(bp, 0, totalLen);
+            string msg = Buffer.GetString(buf, 0, totalLen);
             digest = Hmac.Compute(Hmac.MD5, secret, secretLen, msg, totalLen);
         }
         return TaobaoSign.ToHexUpper(digest);
@@ -263,7 +262,6 @@ public static class TaobaoSign {
         }
         int total = (int)totalL;
         byte[] buf = new byte[total];
-        nint bp = (nint)buf;
         int di = 0;
         bool first = true;
         for (int i = 0; i < rawCount; i = i + 1) {
@@ -271,11 +269,11 @@ public static class TaobaoSign {
             if (val == null) { continue; }
             if (!first) { buf[di] = 38; di = di + 1; }
             first = false;
-            di = TaobaoSign.WriteUrlEncoded(buf, bp, di, rawKeys[i]);
+            di = TaobaoSign.WriteUrlEncoded(buf, di, rawKeys[i]);
             buf[di] = 61; di = di + 1;
-            di = TaobaoSign.WriteUrlEncoded(buf, bp, di, val);
+            di = TaobaoSign.WriteUrlEncoded(buf, di, val);
         }
-        return NativeMemory.GetString(bp, 0, total);
+        return Buffer.GetString(buf, 0, total);
     }
 
     public static string BuildUrlWithQuery(string basePath, Dictionary<string, string> queryParams) {

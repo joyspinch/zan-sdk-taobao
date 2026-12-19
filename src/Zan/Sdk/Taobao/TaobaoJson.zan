@@ -288,7 +288,7 @@ public static class TaobaoJson {
                 buf[pos] = 44;
             }
         }
-        return NativeMemory.GetString((nint)buf, pos, cap - pos);
+        return Buffer.GetString(buf, pos, cap - pos);
     }
 
     public static string JoinDoubleList(List<double>? values) {
@@ -318,7 +318,6 @@ public static class TaobaoJson {
         }
         int total = (int)totalL;
         byte[] buf = new byte[total];
-        nint bp = (nint)buf;
         int di = 0;
         for (int i = 0; i < n; i = i + 1) {
             if (i > 0) { buf[di] = 44; di = di + 1; }
@@ -330,6 +329,6 @@ public static class TaobaoJson {
                 di = di + 5;
             }
         }
-        return NativeMemory.GetString(bp, 0, total);
+        return Buffer.GetString(buf, 0, total);
     }
 }
