@@ -1,0 +1,24 @@
+using System.Collections.Generic;
+
+namespace Zan.Sdk.Taobao;
+
+// 淘宝开放平台统一泛型分页响应信封（收敛各子域重复的列表 + 总数/页码分页响应包装类）。
+public class TaobaoPage<T> {
+    public List<T> Items = new List<T>();
+    public long TotalResults = 0L;
+    public long PageNum = 0L;
+    public long PageSize = 0L;
+    public bool HasNext = false;
+    public TaobaoResponse? Raw = null;
+
+    public static TaobaoPage<T> Wrap(TaobaoResponse raw, List<T> items, long total, long pageNum = 0L, long pageSize = 0L, bool hasNext = false) {
+        TaobaoPage<T> p = new TaobaoPage<T>();
+        p.Raw = raw;
+        p.Items = items == null ? new List<T>() : items;
+        p.TotalResults = total;
+        p.PageNum = pageNum;
+        p.PageSize = pageSize;
+        p.HasNext = hasNext;
+        return p;
+    }
+}

@@ -8,7 +8,7 @@ namespace Zan.Sdk.Taobao.Api.Refund;
 
 public class TaobaoRefundSmartSupportNegotiationtypesGetResponse {
     // 卖家退货地址列表
-    public List<TaobaoRefundSmartSupportNegotiationtypesGetAddressDomain> AddressList = new List<TaobaoRefundSmartSupportNegotiationtypesGetAddressDomain>();
+    public List<TaobaoRefundNegotiatereturnRenderAddress> AddressList = new List<TaobaoRefundNegotiatereturnRenderAddress>();
     // 可以协商的最大退款金额
     public TaobaoRefundSmartSupportNegotiationtypesGetMaxRefundFeeDomain? MaxRefundFee = null;
     // 支持的协商方案列表，本期开放协商方案：协商退货退款、协商部分退款挽回、协商撤销退款
@@ -30,7 +30,7 @@ public class TaobaoRefundSmartSupportNegotiationtypesGetResponse {
         if (obj == null || !obj.IsObject()) { return item; }
         List<JsonValue> list_AddressList = TaobaoJson.GetJsonList(obj, "address_list", "address");
         for (int i = 0; i < list_AddressList.Count; i = i + 1) {
-            item.AddressList.Add(TaobaoRefundSmartSupportNegotiationtypesGetAddressDomain.FromJson(list_AddressList[i]));
+            item.AddressList.Add(TaobaoRefundNegotiatereturnRenderAddress.FromJson(list_AddressList[i]));
         }
         JsonValue? v_MaxRefundFee = TaobaoJson.GetValue(obj, "max_refund_fee");
         if (v_MaxRefundFee != null && v_MaxRefundFee.IsObject()) {

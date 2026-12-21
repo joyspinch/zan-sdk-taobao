@@ -174,22 +174,22 @@ public class RefundApi {
     }
 
     // 查询退款留言/凭证列表 (taobao.refund.messages.get)
-    public async TaobaoRefundMessagesGetResponse TaobaoRefundMessagesGetAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoRefundMessagesGetRefundMessage> TaobaoRefundMessagesGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("fields");
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.messages.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundMessagesGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Wrap(raw, TaobaoRefundMessagesGetRefundMessage.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_messages")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
-    public async TaobaoRefundMessagesGetResponse TaobaoRefundMessagesGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoRefundMessagesGetRefundMessage> TaobaoRefundMessagesGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("fields");
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.messages.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundMessagesGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Wrap(raw, TaobaoRefundMessagesGetRefundMessage.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_messages")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
     public async TaobaoResponse TaobaoRefundMessagesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -469,20 +469,20 @@ public class RefundApi {
     }
 
     // 查询买家申请的退款列表 (taobao.refunds.apply.get)
-    public async TaobaoRefundsApplyGetResponse TaobaoRefundsApplyGetAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoRefundsApplyGetRefund> TaobaoRefundsApplyGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.apply.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundsApplyGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Wrap(raw, TaobaoRefundsApplyGetRefund.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refunds")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
-    public async TaobaoRefundsApplyGetResponse TaobaoRefundsApplyGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoRefundsApplyGetRefund> TaobaoRefundsApplyGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.apply.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundsApplyGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Wrap(raw, TaobaoRefundsApplyGetRefund.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refunds")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
     public async TaobaoResponse TaobaoRefundsApplyGetRawAsync(TaobaoRequest request, string session = "") {

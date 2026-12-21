@@ -25,7 +25,7 @@ public class TaobaoItemsSellerListGetSku {
     // sku的id
     public long SkuId = 0L;
     // skuFeature
-    public TaobaoItemsSellerListGetSkuFeature? SkuFeature = null;
+    public SkuFeature? SkuFeature = null;
 
     public static TaobaoItemsSellerListGetSku FromJson(JsonValue? obj) {
         TaobaoItemsSellerListGetSku item = new TaobaoItemsSellerListGetSku();
@@ -41,7 +41,7 @@ public class TaobaoItemsSellerListGetSku {
         item.SkuId = TaobaoJson.GetLong(obj, "sku_id", 0L);
         JsonValue? v_SkuFeature = TaobaoJson.GetValue(obj, "sku_feature");
         if (v_SkuFeature != null && v_SkuFeature.IsObject()) {
-            item.SkuFeature = TaobaoItemsSellerListGetSkuFeature.FromJson(v_SkuFeature);
+            item.SkuFeature = SkuFeature.FromJson(v_SkuFeature);
         }
         return item;
     }

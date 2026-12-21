@@ -30,7 +30,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 创意名称
     public string CreativeName = "";
     // 推广主体
-    public TaobaoUniversalbpNewCreativeReportMaterialCreativePromotionEntityVODomain? CreativePromotionEntity = null;
+    public TaobaoUniversalbpCreativeAddCreativePromotionEntityVo? CreativePromotionEntity = null;
     // 创意尺寸
     public string CreativeSize = "";
     // 创意分类,1:静态创意,2:智能创意,3:PSD创意,4:动态文案创意,5:自动化创意,6:智能创意,7:综合静态创意,8:综合智能创意,9:自动直播创意,10:元素化创意,11:素材类创意,12:钻展多图创意
@@ -46,7 +46,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 创意关联宝贝
     public List<long> ItemIdList = new List<long>();
     // 单品创意视频
-    public List<TaobaoUniversalbpNewCreativeReportMaterialItemVideoVODomain> ItemVideos = new List<TaobaoUniversalbpNewCreativeReportMaterialItemVideoVODomain>();
+    public List<TaobaoUniversalbpCreativeAddItemVideoVo> ItemVideos = new List<TaobaoUniversalbpCreativeAddItemVideoVo>();
     // 从海棠获取的地址
     public string JsInHtml = "";
     // 创意是否为主图视频创意，异步创建,1:是,其他不是
@@ -54,7 +54,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 物料图片信息
     public TaobaoUniversalbpNewCreativeReportMaterialMaterialImageInfoVODomain? MaterialImageInfo = null;
     // 单品创意素材
-    public List<TaobaoUniversalbpNewCreativeReportMaterialItemMaterialVODomain> MaterialList = new List<TaobaoUniversalbpNewCreativeReportMaterialItemMaterialVODomain>();
+    public List<TaobaoUniversalbpCreativeAddItemMaterialVo> MaterialList = new List<TaobaoUniversalbpCreativeAddItemMaterialVo>();
     // 媒体素材个数
     public long MediaMaterialCount = 0L;
     // 媒体素材列表
@@ -127,7 +127,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
         item.CreativeName = TaobaoJson.GetString(obj, "creative_name", "");
         JsonValue? v_CreativePromotionEntity = TaobaoJson.GetValue(obj, "creative_promotion_entity");
         if (v_CreativePromotionEntity != null && v_CreativePromotionEntity.IsObject()) {
-            item.CreativePromotionEntity = TaobaoUniversalbpNewCreativeReportMaterialCreativePromotionEntityVODomain.FromJson(v_CreativePromotionEntity);
+            item.CreativePromotionEntity = TaobaoUniversalbpCreativeAddCreativePromotionEntityVo.FromJson(v_CreativePromotionEntity);
         }
         item.CreativeSize = TaobaoJson.GetString(obj, "creative_size", "");
         item.CreativeType = TaobaoJson.GetLong(obj, "creative_type", 0L);
@@ -138,7 +138,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
         item.ItemIdList = TaobaoJson.GetLongList(obj, "item_id_list", "number");
         List<JsonValue> list_ItemVideos = TaobaoJson.GetJsonList(obj, "item_videos", "item_video_v_o");
         for (int i = 0; i < list_ItemVideos.Count; i = i + 1) {
-            item.ItemVideos.Add(TaobaoUniversalbpNewCreativeReportMaterialItemVideoVODomain.FromJson(list_ItemVideos[i]));
+            item.ItemVideos.Add(TaobaoUniversalbpCreativeAddItemVideoVo.FromJson(list_ItemVideos[i]));
         }
         item.JsInHtml = TaobaoJson.GetString(obj, "js_in_html", "");
         item.MainPicVideo = TaobaoJson.GetString(obj, "main_pic_video", "");
@@ -148,7 +148,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
         }
         List<JsonValue> list_MaterialList = TaobaoJson.GetJsonList(obj, "material_list", "item_material_v_o");
         for (int i = 0; i < list_MaterialList.Count; i = i + 1) {
-            item.MaterialList.Add(TaobaoUniversalbpNewCreativeReportMaterialItemMaterialVODomain.FromJson(list_MaterialList[i]));
+            item.MaterialList.Add(TaobaoUniversalbpCreativeAddItemMaterialVo.FromJson(list_MaterialList[i]));
         }
         item.MediaMaterialCount = TaobaoJson.GetLong(obj, "media_material_count", 0L);
         List<JsonValue> list_MediaMaterialList = TaobaoJson.GetJsonList(obj, "media_material_list", "media_material_info_v_o");

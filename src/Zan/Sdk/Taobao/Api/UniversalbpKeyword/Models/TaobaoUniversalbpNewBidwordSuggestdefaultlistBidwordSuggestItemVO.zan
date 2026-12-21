@@ -10,7 +10,7 @@ public class TaobaoUniversalbpNewBidwordSuggestdefaultlistBidwordSuggestItemVO {
     // 宝贝id
     public long MaterialId = 0L;
     // 关键词建议条目集合
-    public List<TaobaoUniversalbpNewBidwordSuggestkrlistSuggestBidwordVO> WordList = new List<TaobaoUniversalbpNewBidwordSuggestkrlistSuggestBidwordVO>();
+    public List<TaobaoUniversalbpBidwordSuggestkrlistSuggestBidwordVo> WordList = new List<TaobaoUniversalbpBidwordSuggestkrlistSuggestBidwordVo>();
 
     public static TaobaoUniversalbpNewBidwordSuggestdefaultlistBidwordSuggestItemVO FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewBidwordSuggestdefaultlistBidwordSuggestItemVO item = new TaobaoUniversalbpNewBidwordSuggestdefaultlistBidwordSuggestItemVO();
@@ -18,7 +18,7 @@ public class TaobaoUniversalbpNewBidwordSuggestdefaultlistBidwordSuggestItemVO {
         item.MaterialId = TaobaoJson.GetLong(obj, "material_id", 0L);
         List<JsonValue> list_WordList = TaobaoJson.GetJsonList(obj, "word_list");
         for (int i = 0; i < list_WordList.Count; i = i + 1) {
-            item.WordList.Add(TaobaoUniversalbpNewBidwordSuggestkrlistSuggestBidwordVO.FromJson(list_WordList[i]));
+            item.WordList.Add(TaobaoUniversalbpBidwordSuggestkrlistSuggestBidwordVo.FromJson(list_WordList[i]));
         }
         return item;
     }

@@ -181,20 +181,20 @@ public class SubuserApi {
     }
 
     // 通过主账号登陆态分页查询子账号列表 (taobao.sellercenter.subusers.page)
-    public async TaobaoSellercenterSubusersPageResponse TaobaoSellercenterSubusersPageAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo> TaobaoSellercenterSubusersPageAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoSellercenterSubusersPageResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.Wrap(raw, TaobaoSellercenterSubusersGetSubUserInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subusers")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
-    public async TaobaoSellercenterSubusersPageResponse TaobaoSellercenterSubusersPageAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo> TaobaoSellercenterSubusersPageAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoSellercenterSubusersPageResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.Wrap(raw, TaobaoSellercenterSubusersGetSubUserInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subusers")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
     public async TaobaoResponse TaobaoSellercenterSubusersPageRawAsync(TaobaoRequest request, string session = "") {
@@ -205,36 +205,36 @@ public class SubuserApi {
     }
 
     // 获取指定用户的权限集合 (taobao.sellercenter.user.permissions.get)
-    public async TaobaoResult<List<TaobaoSellercenterUserPermissionsGetPermission>> TaobaoSellercenterUserPermissionsGetAsync(TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoSellercenterRoleAddPermission>> TaobaoSellercenterUserPermissionsGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSellercenterUserPermissionsGetPermission> dataVal = new List<TaobaoSellercenterUserPermissionsGetPermission>();
+        List<TaobaoSellercenterRoleAddPermission> dataVal = new List<TaobaoSellercenterRoleAddPermission>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_Permissions = TaobaoJson.GetJsonList(obj, "permissions");
             for (int i = 0; i < list_Permissions.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterUserPermissionsGetPermission.FromJson(list_Permissions[i]));
+            dataVal.Add(TaobaoSellercenterRoleAddPermission.FromJson(list_Permissions[i]));
             }
         }
-        return TaobaoResult<List<TaobaoSellercenterUserPermissionsGetPermission>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoSellercenterRoleAddPermission>>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<List<TaobaoSellercenterUserPermissionsGetPermission>> TaobaoSellercenterUserPermissionsGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoSellercenterRoleAddPermission>> TaobaoSellercenterUserPermissionsGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSellercenterUserPermissionsGetPermission> dataVal = new List<TaobaoSellercenterUserPermissionsGetPermission>();
+        List<TaobaoSellercenterRoleAddPermission> dataVal = new List<TaobaoSellercenterRoleAddPermission>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_Permissions = TaobaoJson.GetJsonList(obj, "permissions");
             for (int i = 0; i < list_Permissions.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterUserPermissionsGetPermission.FromJson(list_Permissions[i]));
+            dataVal.Add(TaobaoSellercenterRoleAddPermission.FromJson(list_Permissions[i]));
             }
         }
-        return TaobaoResult<List<TaobaoSellercenterUserPermissionsGetPermission>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoSellercenterRoleAddPermission>>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoSellercenterUserPermissionsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -479,20 +479,20 @@ public class SubuserApi {
     }
 
     // 分页获取指定账户的子账号简易信息列表（新isv建议使用taobao.sellercenter.subusers.page接口） (taobao.subusers.page)
-    public async TaobaoSubusersPageResponse TaobaoSubusersPageAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSubusersGetSubAccountInfo> TaobaoSubusersPageAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoSubusersPageResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.Wrap(raw, TaobaoSubusersGetSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
-    public async TaobaoSubusersPageResponse TaobaoSubusersPageAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSubusersGetSubAccountInfo> TaobaoSubusersPageAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoSubusersPageResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.Wrap(raw, TaobaoSubusersGetSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
     public async TaobaoResponse TaobaoSubusersPageRawAsync(TaobaoRequest request, string session = "") {
@@ -503,22 +503,22 @@ public class SubuserApi {
     }
 
     // 根据子账号登录名后缀模糊搜索子账号列表 (taobao.subusers.subaccount.search)
-    public async TaobaoSubusersSubaccountSearchResponse TaobaoSubusersSubaccountSearchAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> TaobaoSubusersSubaccountSearchAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("main_nick");
         request.Require("filter_key");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoSubusersSubaccountSearchResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.Wrap(raw, TaobaoSubusersSubaccountSearchSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
-    public async TaobaoSubusersSubaccountSearchResponse TaobaoSubusersSubaccountSearchAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> TaobaoSubusersSubaccountSearchAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("main_nick");
         request.Require("filter_key");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoSubusersSubaccountSearchResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.Wrap(raw, TaobaoSubusersSubaccountSearchSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
     }
 
     public async TaobaoResponse TaobaoSubusersSubaccountSearchRawAsync(TaobaoRequest request, string session = "") {

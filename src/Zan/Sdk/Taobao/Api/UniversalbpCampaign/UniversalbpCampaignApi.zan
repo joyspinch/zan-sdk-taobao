@@ -259,36 +259,36 @@ public class UniversalbpCampaignApi {
     }
 
     // 查询原计划id对应的无界计划ID (taobao.universalbp.campaign.findsubcampaignid)
-    public async TaobaoResult<TaobaoUniversalbpCampaignFindsubcampaignidTopResult?> TaobaoUniversalbpCampaignFindsubcampaignidAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpNewCampaignFinishTopResultDomain?> TaobaoUniversalbpCampaignFindsubcampaignidAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.campaign.findsubcampaignid", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpCampaignFindsubcampaignidTopResult? dataVal = null;
+        TaobaoUniversalbpNewCampaignFinishTopResultDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
             if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpCampaignFindsubcampaignidTopResult.FromJson(v_Result);
+            dataVal = TaobaoUniversalbpNewCampaignFinishTopResultDomain.FromJson(v_Result);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpCampaignFindsubcampaignidTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpNewCampaignFinishTopResultDomain?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoUniversalbpCampaignFindsubcampaignidTopResult?> TaobaoUniversalbpCampaignFindsubcampaignidAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpNewCampaignFinishTopResultDomain?> TaobaoUniversalbpCampaignFindsubcampaignidAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.campaign.findsubcampaignid", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpCampaignFindsubcampaignidTopResult? dataVal = null;
+        TaobaoUniversalbpNewCampaignFinishTopResultDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
             if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpCampaignFindsubcampaignidTopResult.FromJson(v_Result);
+            dataVal = TaobaoUniversalbpNewCampaignFinishTopResultDomain.FromJson(v_Result);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpCampaignFindsubcampaignidTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpNewCampaignFinishTopResultDomain?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoUniversalbpCampaignFindsubcampaignidRawAsync(TaobaoRequest request, string session = "") {
@@ -1098,38 +1098,38 @@ public class UniversalbpCampaignApi {
     }
 
     // taobao.universalbp.new.campaign.oneclick (taobao.universalbp.new.campaign.oneclick)
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignOneclickAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignOneclickAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("one_click_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.oneclick", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignOneclickAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignOneclickAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("one_click_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.oneclick", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCampaignOneclickRawAsync(TaobaoRequest request, string session = "") {
@@ -1141,38 +1141,38 @@ public class UniversalbpCampaignApi {
     }
 
     // taobao.universalbp.new.campaign.onerecover (taobao.universalbp.new.campaign.onerecover)
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignOnerecoverAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignOnerecoverAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("one_click_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.onerecover", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignOnerecoverAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignOnerecoverAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("one_click_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.onerecover", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCampaignOnerecoverRawAsync(TaobaoRequest request, string session = "") {
@@ -1227,38 +1227,38 @@ public class UniversalbpCampaignApi {
     }
 
     // taobao.universalbp.new.campaign.updatedetent (taobao.universalbp.new.campaign.updatedetent)
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignUpdatedetentAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignUpdatedetentAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("campaign_detent_command_list_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.updatedetent", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?> TaobaoUniversalbpNewCampaignUpdatedetentAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewCampaignUpdatedetentAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("campaign_detent_command_list_v_o");
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.campaign.updatedetent", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewCampaignOneclickTopResultDomain? dataVal = null;
+        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
             if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCampaignOneclickTopResultDomain.FromJson(v_TopResult);
+            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
             }
         }
-        return TaobaoResult<TaobaoUniversalbpNewCampaignOneclickTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCampaignUpdatedetentRawAsync(TaobaoRequest request, string session = "") {

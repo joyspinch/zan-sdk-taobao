@@ -95,20 +95,20 @@ public class PromotionApi {
     }
 
     // 查询卖家优惠券 (taobao.promotion.coupons.get)
-    public async TaobaoPromotionCouponsGetResponse TaobaoPromotionCouponsGetAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoPromotionCouponsGetCoupon> TaobaoPromotionCouponsGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.promotion.coupons.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPromotionCouponsGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoPromotionCouponsGetCoupon>.Wrap(raw, TaobaoPromotionCouponsGetCoupon.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "coupons")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
-    public async TaobaoPromotionCouponsGetResponse TaobaoPromotionCouponsGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoPromotionCouponsGetCoupon> TaobaoPromotionCouponsGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.promotion.coupons.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPromotionCouponsGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoPromotionCouponsGetCoupon>.Wrap(raw, TaobaoPromotionCouponsGetCoupon.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "coupons")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
     public async TaobaoResponse TaobaoPromotionCouponsGetRawAsync(TaobaoRequest request, string session = "") {

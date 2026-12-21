@@ -126,24 +126,24 @@ public class FenxiaoDealerApi {
     }
 
     // 批量查询采购申请/经销采购单 (taobao.fenxiao.dealer.requisitionorder.get)
-    public async TaobaoFenxiaoDealerRequisitionorderGetResponse TaobaoFenxiaoDealerRequisitionorderGetAsync(TaobaoRequest request) {
+    public async TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> TaobaoFenxiaoDealerRequisitionorderGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("start_date");
         request.Require("end_date");
         request.Require("identity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoDealerRequisitionorderGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Wrap(raw, TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "dealer_orders")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
-    public async TaobaoFenxiaoDealerRequisitionorderGetResponse TaobaoFenxiaoDealerRequisitionorderGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> TaobaoFenxiaoDealerRequisitionorderGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("start_date");
         request.Require("end_date");
         request.Require("identity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoDealerRequisitionorderGetResponse.FromResponse(raw);
+        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Wrap(raw, TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "dealer_orders")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderGetRawAsync(TaobaoRequest request, string session = "") {

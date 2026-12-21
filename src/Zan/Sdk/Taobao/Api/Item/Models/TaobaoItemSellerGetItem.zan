@@ -114,7 +114,7 @@ public class TaobaoItemSellerGetItem {
     // 用户外店装修模板id
     public long OuterShopAuctionTemplateId = 0L;
     // 用于保存拍卖有关的信息
-    public TaobaoItemSellerGetPaimaiInfo? PaimaiInfo = null;
+    public PaimaiInfo? PaimaiInfo = null;
     // 周期销售库存
     public long PeriodSoldQuantity = 0L;
     // 商品主图片地址
@@ -272,7 +272,7 @@ public class TaobaoItemSellerGetItem {
         item.OuterShopAuctionTemplateId = TaobaoJson.GetLong(obj, "outer_shop_auction_template_id", 0L);
         JsonValue? v_PaimaiInfo = TaobaoJson.GetValue(obj, "paimai_info");
         if (v_PaimaiInfo != null && v_PaimaiInfo.IsObject()) {
-            item.PaimaiInfo = TaobaoItemSellerGetPaimaiInfo.FromJson(v_PaimaiInfo);
+            item.PaimaiInfo = PaimaiInfo.FromJson(v_PaimaiInfo);
         }
         item.PeriodSoldQuantity = TaobaoJson.GetLong(obj, "period_sold_quantity", 0L);
         item.PicUrl = TaobaoJson.GetString(obj, "pic_url", "");

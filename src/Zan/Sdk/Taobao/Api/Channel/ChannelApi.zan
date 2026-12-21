@@ -18,20 +18,20 @@ public class ChannelApi {
     }
 
     // 查询供应商的产品数据 (tmall.channel.products.get)
-    public async TmallChannelProductsGetResponse TmallChannelProductsGetAsync(TaobaoRequest request) {
+    public async TaobaoPage<TmallChannelProductsGetTopProductDO> TmallChannelProductsGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TmallChannelProductsGetResponse.FromResponse(raw);
+        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Wrap(raw, TmallChannelProductsGetTopProductDO.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
-    public async TmallChannelProductsGetResponse TmallChannelProductsGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoPage<TmallChannelProductsGetTopProductDO> TmallChannelProductsGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TmallChannelProductsGetResponse.FromResponse(raw);
+        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Wrap(raw, TmallChannelProductsGetTopProductDO.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
     }
 
     public async TaobaoResponse TmallChannelProductsGetRawAsync(TaobaoRequest request, string session = "") {
