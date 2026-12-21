@@ -10,7 +10,7 @@ public class TaobaoUniversalbpNewLabelFindconfiglistTopBulkData {
     // 成功数量
     public long Count = 0L;
     // 批量成功结果集
-    public List<TaobaoUniversalbpNewLabelFindconfiglistLabelConfigVO> LabelConfigVOList = new List<TaobaoUniversalbpNewLabelFindconfiglistLabelConfigVO>();
+    public List<TaobaoUniversalbpLabelFindconfiglistLabelConfigVo> LabelConfigVOList = new List<TaobaoUniversalbpLabelFindconfiglistLabelConfigVo>();
 
     public static TaobaoUniversalbpNewLabelFindconfiglistTopBulkData FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewLabelFindconfiglistTopBulkData item = new TaobaoUniversalbpNewLabelFindconfiglistTopBulkData();
@@ -18,7 +18,7 @@ public class TaobaoUniversalbpNewLabelFindconfiglistTopBulkData {
         item.Count = TaobaoJson.GetLong(obj, "count", 0L);
         List<JsonValue> list_LabelConfigVOList = TaobaoJson.GetJsonList(obj, "label_config_v_o_list");
         for (int i = 0; i < list_LabelConfigVOList.Count; i = i + 1) {
-            item.LabelConfigVOList.Add(TaobaoUniversalbpNewLabelFindconfiglistLabelConfigVO.FromJson(list_LabelConfigVOList[i]));
+            item.LabelConfigVOList.Add(TaobaoUniversalbpLabelFindconfiglistLabelConfigVo.FromJson(list_LabelConfigVOList[i]));
         }
         return item;
     }

@@ -22,7 +22,7 @@ public class TaobaoUniversalbpCreativeFindrequireCreativeMaterialInfoVo {
     // 是否有智能创意,true:是,false:否
     public bool HasAutoCreative = false;
     // 物料图片信息
-    public List<TaobaoUniversalbpCreativeFindrequireMaterialImageInfoVo> MaterialImageInfoList = new List<TaobaoUniversalbpCreativeFindrequireMaterialImageInfoVo>();
+    public List<TaobaoUniversalbpCreativeAddMaterialImageInfoVo> MaterialImageInfoList = new List<TaobaoUniversalbpCreativeAddMaterialImageInfoVo>();
 
     public static TaobaoUniversalbpCreativeFindrequireCreativeMaterialInfoVo FromJson(JsonValue? obj) {
         TaobaoUniversalbpCreativeFindrequireCreativeMaterialInfoVo item = new TaobaoUniversalbpCreativeFindrequireCreativeMaterialInfoVo();
@@ -36,7 +36,7 @@ public class TaobaoUniversalbpCreativeFindrequireCreativeMaterialInfoVo {
         item.HasAutoCreative = TaobaoJson.GetBool(obj, "has_auto_creative", false);
         List<JsonValue> list_MaterialImageInfoList = TaobaoJson.GetJsonList(obj, "material_image_info_list");
         for (int i = 0; i < list_MaterialImageInfoList.Count; i = i + 1) {
-            item.MaterialImageInfoList.Add(TaobaoUniversalbpCreativeFindrequireMaterialImageInfoVo.FromJson(list_MaterialImageInfoList[i]));
+            item.MaterialImageInfoList.Add(TaobaoUniversalbpCreativeAddMaterialImageInfoVo.FromJson(list_MaterialImageInfoList[i]));
         }
         return item;
     }

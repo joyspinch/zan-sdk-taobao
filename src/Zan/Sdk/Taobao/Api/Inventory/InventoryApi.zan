@@ -18,24 +18,24 @@ public class InventoryApi {
     }
 
     // 非交易库存调整单 (taobao.inventory.adjust.external)
-    public async TaobaoInventoryAdjustExternalResponse TaobaoInventoryAdjustExternalAsync(TaobaoRequest request) {
+    public async TaobaoInventoryAdjustTradeResponse TaobaoInventoryAdjustExternalAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("biz_unique_code");
         request.Require("store_code");
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.external", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoInventoryAdjustExternalResponse.FromResponse(raw);
+        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
     }
 
-    public async TaobaoInventoryAdjustExternalResponse TaobaoInventoryAdjustExternalAsync(string session, TaobaoRequest request) {
+    public async TaobaoInventoryAdjustTradeResponse TaobaoInventoryAdjustExternalAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("biz_unique_code");
         request.Require("store_code");
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.external", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoInventoryAdjustExternalResponse.FromResponse(raw);
+        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoInventoryAdjustExternalRawAsync(TaobaoRequest request, string session = "") {
@@ -72,38 +72,38 @@ public class InventoryApi {
     }
 
     // 库存初始化 (taobao.inventory.initial)
-    public async TaobaoResult<List<TaobaoInventoryInitialTipInfo>> TaobaoInventoryInitialAsync(TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("store_code");
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoInventoryInitialTipInfo> dataVal = new List<TaobaoInventoryInitialTipInfo>();
+        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
             for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryInitialTipInfo.FromJson(list_TipInfos[i]));
+            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
             }
         }
-        return TaobaoResult<List<TaobaoInventoryInitialTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<List<TaobaoInventoryInitialTipInfo>> TaobaoInventoryInitialAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("store_code");
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoInventoryInitialTipInfo> dataVal = new List<TaobaoInventoryInitialTipInfo>();
+        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
             for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryInitialTipInfo.FromJson(list_TipInfos[i]));
+            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
             }
         }
-        return TaobaoResult<List<TaobaoInventoryInitialTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoInventoryInitialRawAsync(TaobaoRequest request, string session = "") {
@@ -115,38 +115,38 @@ public class InventoryApi {
     }
 
     // 商品库存初始化 (taobao.inventory.initial.item)
-    public async TaobaoResult<List<TaobaoInventoryInitialItemTipInfo>> TaobaoInventoryInitialItemAsync(TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialItemAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sc_item_id");
         request.Require("store_inventorys");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial.item", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoInventoryInitialItemTipInfo> dataVal = new List<TaobaoInventoryInitialItemTipInfo>();
+        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
             for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryInitialItemTipInfo.FromJson(list_TipInfos[i]));
+            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
             }
         }
-        return TaobaoResult<List<TaobaoInventoryInitialItemTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<List<TaobaoInventoryInitialItemTipInfo>> TaobaoInventoryInitialItemAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialItemAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sc_item_id");
         request.Require("store_inventorys");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial.item", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoInventoryInitialItemTipInfo> dataVal = new List<TaobaoInventoryInitialItemTipInfo>();
+        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
             for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryInitialItemTipInfo.FromJson(list_TipInfos[i]));
+            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
             }
         }
-        return TaobaoResult<List<TaobaoInventoryInitialItemTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoInventoryInitialItemRawAsync(TaobaoRequest request, string session = "") {

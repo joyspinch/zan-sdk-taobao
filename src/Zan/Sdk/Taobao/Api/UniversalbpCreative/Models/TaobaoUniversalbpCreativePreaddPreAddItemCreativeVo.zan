@@ -7,7 +7,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCreative;
 
 public class TaobaoUniversalbpCreativePreaddPreAddItemCreativeVo {
     // 单品创意素材
-    public TaobaoUniversalbpCreativePreaddItemMaterialVo? Material = null;
+    public TaobaoUniversalbpCreativeAddItemMaterialVo? Material = null;
     // 是否有长素材
     public bool HaveLongSucai = false;
 
@@ -16,7 +16,7 @@ public class TaobaoUniversalbpCreativePreaddPreAddItemCreativeVo {
         if (obj == null || !obj.IsObject()) { return item; }
         JsonValue? v_Material = TaobaoJson.GetValue(obj, "material");
         if (v_Material != null && v_Material.IsObject()) {
-            item.Material = TaobaoUniversalbpCreativePreaddItemMaterialVo.FromJson(v_Material);
+            item.Material = TaobaoUniversalbpCreativeAddItemMaterialVo.FromJson(v_Material);
         }
         item.HaveLongSucai = TaobaoJson.GetBool(obj, "have_long_sucai", false);
         return item;

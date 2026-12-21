@@ -11,7 +11,7 @@ public class TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopFailResultDomain
     // 业务失败原因
     public string Msg = "";
     // 错误信息
-    public TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateCampaignBidUpdateResultVODomain? Result = null;
+    public TaobaoUniversalbpNewCampaignFindsubcampaignidCampaignIdVO? Result = null;
 
     public static TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopFailResultDomain FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopFailResultDomain item = new TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopFailResultDomain();
@@ -20,7 +20,7 @@ public class TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopFailResultDomain
         item.Msg = TaobaoJson.GetString(obj, "msg", "");
         JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
         if (v_Result != null && v_Result.IsObject()) {
-            item.Result = TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateCampaignBidUpdateResultVODomain.FromJson(v_Result);
+            item.Result = TaobaoUniversalbpNewCampaignFindsubcampaignidCampaignIdVO.FromJson(v_Result);
         }
         return item;
     }

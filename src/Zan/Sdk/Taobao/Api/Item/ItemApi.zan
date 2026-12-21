@@ -1624,38 +1624,38 @@ public class ItemApi {
     }
 
     // tmall.item.sizemapping.template.create (tmall.item.sizemapping.template.create)
-    public async TaobaoResult<TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain?> TmallItemSizemappingTemplateCreateAsync(TaobaoRequest request) {
+    public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateCreateAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("template_content");
         request.Require("template_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.item.sizemapping.template.create", request.BuildParameters(), request.BuildFiles(), "");
-        TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain? dataVal = null;
+        TmallItemSizemappingTemplateGetModelDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_SizeMappingTemplate = TaobaoJson.GetValue(obj, "size_mapping_template");
             if (v_SizeMappingTemplate != null && v_SizeMappingTemplate.IsObject()) {
-            dataVal = TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain.FromJson(v_SizeMappingTemplate);
+            dataVal = TmallItemSizemappingTemplateGetModelDomain.FromJson(v_SizeMappingTemplate);
             }
         }
-        return TaobaoResult<TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain?> TmallItemSizemappingTemplateCreateAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateCreateAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("template_content");
         request.Require("template_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.item.sizemapping.template.create", request.BuildParameters(), request.BuildFiles(), session);
-        TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain? dataVal = null;
+        TmallItemSizemappingTemplateGetModelDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_SizeMappingTemplate = TaobaoJson.GetValue(obj, "size_mapping_template");
             if (v_SizeMappingTemplate != null && v_SizeMappingTemplate.IsObject()) {
-            dataVal = TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain.FromJson(v_SizeMappingTemplate);
+            dataVal = TmallItemSizemappingTemplateGetModelDomain.FromJson(v_SizeMappingTemplate);
             }
         }
-        return TaobaoResult<TmallItemSizemappingTemplateCreateSizeMappingTemplateDoDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateCreateRawAsync(TaobaoRequest request, string session = "") {
@@ -1741,40 +1741,40 @@ public class ItemApi {
     }
 
     // tmall.item.sizemapping.template.update (tmall.item.sizemapping.template.update)
-    public async TaobaoResult<TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain?> TmallItemSizemappingTemplateUpdateAsync(TaobaoRequest request) {
+    public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateUpdateAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("template_content");
         request.Require("template_id");
         request.Require("template_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.item.sizemapping.template.update", request.BuildParameters(), request.BuildFiles(), "");
-        TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain? dataVal = null;
+        TmallItemSizemappingTemplateGetModelDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_SizeMappingTemplate = TaobaoJson.GetValue(obj, "size_mapping_template");
             if (v_SizeMappingTemplate != null && v_SizeMappingTemplate.IsObject()) {
-            dataVal = TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain.FromJson(v_SizeMappingTemplate);
+            dataVal = TmallItemSizemappingTemplateGetModelDomain.FromJson(v_SizeMappingTemplate);
             }
         }
-        return TaobaoResult<TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain?> TmallItemSizemappingTemplateUpdateAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateUpdateAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("template_content");
         request.Require("template_id");
         request.Require("template_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.item.sizemapping.template.update", request.BuildParameters(), request.BuildFiles(), session);
-        TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain? dataVal = null;
+        TmallItemSizemappingTemplateGetModelDomain? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_SizeMappingTemplate = TaobaoJson.GetValue(obj, "size_mapping_template");
             if (v_SizeMappingTemplate != null && v_SizeMappingTemplate.IsObject()) {
-            dataVal = TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain.FromJson(v_SizeMappingTemplate);
+            dataVal = TmallItemSizemappingTemplateGetModelDomain.FromJson(v_SizeMappingTemplate);
             }
         }
-        return TaobaoResult<TmallItemSizemappingTemplateUpdateSizeMappingTemplateDoDomain?>.Wrap(raw, dataVal);
+        return TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateUpdateRawAsync(TaobaoRequest request, string session = "") {

@@ -10,7 +10,7 @@ public class TaobaoUniversalbpNewAdzoneFindconfiglistTopBulkData {
     // 成功数量
     public long Count = 0L;
     // 批量成功结果集
-    public List<TaobaoUniversalbpNewAdzoneFindconfiglistAdzoneConfigVO> AdzoneConfigVOList = new List<TaobaoUniversalbpNewAdzoneFindconfiglistAdzoneConfigVO>();
+    public List<TaobaoUniversalbpAdzoneFindconfiglistAdzoneConfigVo> AdzoneConfigVOList = new List<TaobaoUniversalbpAdzoneFindconfiglistAdzoneConfigVo>();
 
     public static TaobaoUniversalbpNewAdzoneFindconfiglistTopBulkData FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewAdzoneFindconfiglistTopBulkData item = new TaobaoUniversalbpNewAdzoneFindconfiglistTopBulkData();
@@ -18,7 +18,7 @@ public class TaobaoUniversalbpNewAdzoneFindconfiglistTopBulkData {
         item.Count = TaobaoJson.GetLong(obj, "count", 0L);
         List<JsonValue> list_AdzoneConfigVOList = TaobaoJson.GetJsonList(obj, "adzone_config_v_o_list");
         for (int i = 0; i < list_AdzoneConfigVOList.Count; i = i + 1) {
-            item.AdzoneConfigVOList.Add(TaobaoUniversalbpNewAdzoneFindconfiglistAdzoneConfigVO.FromJson(list_AdzoneConfigVOList[i]));
+            item.AdzoneConfigVOList.Add(TaobaoUniversalbpAdzoneFindconfiglistAdzoneConfigVo.FromJson(list_AdzoneConfigVOList[i]));
         }
         return item;
     }

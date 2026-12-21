@@ -56,7 +56,7 @@ public class TaobaoUniversalbpNewCampaignFindlistCampaignVO {
     // 出价方式,custom_bid:手动出价,max_amount:最大化拿量,cost_control:控成本,roi_control:控投产比
     public string BidType = "";
     // ocpc出价
-    public TaobaoUniversalbpNewCampaignFindlistCampaignOcpcVO? CampaignOcpc = null;
+    public TaobaoUniversalbpCampaignGetCampaignOcpcVo? CampaignOcpc = null;
     // 手动出价时，最大金额
     public string MaxPrice = "";
     // 手动出价时，最小金额
@@ -78,21 +78,21 @@ public class TaobaoUniversalbpNewCampaignFindlistCampaignVO {
     // 分时折扣展示时段（取当前时刻对应的半小时区间，格式：09:00-09:30）
     public string LaunchPeriodDisplayTime = "";
     // 计划投放时间
-    public TaobaoUniversalbpNewCampaignFindlistCampaignLaunchTimeVO? LaunchTime = null;
+    public TaobaoUniversalbpCampaignGetCampaignLaunchTimeVo? LaunchTime = null;
     // 地域码
     public List<string> LaunchAreaStrList = new List<string>();
     // 投放折扣时段设置
-    public List<TaobaoUniversalbpNewCampaignFindlistLaunchPeriodVO> LaunchPeriodList = new List<TaobaoUniversalbpNewCampaignFindlistLaunchPeriodVO>();
+    public List<TaobaoUniversalbpCampaignGetLaunchPeriodVo> LaunchPeriodList = new List<TaobaoUniversalbpCampaignGetLaunchPeriodVo>();
     // 人群过滤
-    public List<TaobaoUniversalbpNewCampaignFindlistCampaignCrowdFilterVO> CrowdFilterList = new List<TaobaoUniversalbpNewCampaignFindlistCampaignCrowdFilterVO>();
+    public List<TaobaoUniversalbpCampaignGetCampaignCrowdFilterVo> CrowdFilterList = new List<TaobaoUniversalbpCampaignGetCampaignCrowdFilterVo>();
     // 品牌过滤
-    public List<TaobaoUniversalbpNewCampaignFindlistCampaignBrandFilterVO> BrandFilterList = new List<TaobaoUniversalbpNewCampaignFindlistCampaignBrandFilterVO>();
+    public List<TaobaoUniversalbpCampaignGetCampaignBrandFilterVo> BrandFilterList = new List<TaobaoUniversalbpCampaignGetCampaignBrandFilterVo>();
     // 品牌正向过滤
-    public List<TaobaoUniversalbpNewCampaignFindlistDeeplinkBrandVO> DeeplinkBrandList = new List<TaobaoUniversalbpNewCampaignFindlistDeeplinkBrandVO>();
+    public List<TaobaoUniversalbpCampaignGetDeeplinkBrandVo> DeeplinkBrandList = new List<TaobaoUniversalbpCampaignGetDeeplinkBrandVo>();
     // 性别年龄过滤
-    public List<TaobaoUniversalbpNewCampaignFindlistCampaignGenderAgeFilterVO> GenderAgeFilterList = new List<TaobaoUniversalbpNewCampaignFindlistCampaignGenderAgeFilterVO>();
+    public List<TaobaoUniversalbpCampaignGetCampaignGenderAgeFilterVo> GenderAgeFilterList = new List<TaobaoUniversalbpCampaignGetCampaignGenderAgeFilterVo>();
     // 橱窗相关
-    public TaobaoUniversalbpNewCampaignFindlistCampaignMiniDetailVO? MiniDetail = null;
+    public TaobaoUniversalbpCampaignGetCampaignMiniDetailVo? MiniDetail = null;
     // 选品方式,shop:全店优选,user_define:用户自定义选品,scope:范围圈选,trend:趋势选品
     public string ItemSelectedMode = "";
     // 优选集合,effect:效果优选,growing:全店成长,activity:活动选品,industry:行业尖货,scope:定义选品
@@ -131,7 +131,7 @@ public class TaobaoUniversalbpNewCampaignFindlistCampaignVO {
         item.BidType = TaobaoJson.GetString(obj, "bid_type", "");
         JsonValue? v_CampaignOcpc = TaobaoJson.GetValue(obj, "campaign_ocpc");
         if (v_CampaignOcpc != null && v_CampaignOcpc.IsObject()) {
-            item.CampaignOcpc = TaobaoUniversalbpNewCampaignFindlistCampaignOcpcVO.FromJson(v_CampaignOcpc);
+            item.CampaignOcpc = TaobaoUniversalbpCampaignGetCampaignOcpcVo.FromJson(v_CampaignOcpc);
         }
         item.MaxPrice = TaobaoJson.GetString(obj, "max_price", "");
         item.MinPrice = TaobaoJson.GetString(obj, "min_price", "");
@@ -145,32 +145,32 @@ public class TaobaoUniversalbpNewCampaignFindlistCampaignVO {
         item.LaunchPeriodDisplayTime = TaobaoJson.GetString(obj, "launch_period_display_time", "");
         JsonValue? v_LaunchTime = TaobaoJson.GetValue(obj, "launch_time");
         if (v_LaunchTime != null && v_LaunchTime.IsObject()) {
-            item.LaunchTime = TaobaoUniversalbpNewCampaignFindlistCampaignLaunchTimeVO.FromJson(v_LaunchTime);
+            item.LaunchTime = TaobaoUniversalbpCampaignGetCampaignLaunchTimeVo.FromJson(v_LaunchTime);
         }
         item.LaunchAreaStrList = TaobaoJson.GetStringList(obj, "launch_area_str_list");
         List<JsonValue> list_LaunchPeriodList = TaobaoJson.GetJsonList(obj, "launch_period_list");
         for (int i = 0; i < list_LaunchPeriodList.Count; i = i + 1) {
-            item.LaunchPeriodList.Add(TaobaoUniversalbpNewCampaignFindlistLaunchPeriodVO.FromJson(list_LaunchPeriodList[i]));
+            item.LaunchPeriodList.Add(TaobaoUniversalbpCampaignGetLaunchPeriodVo.FromJson(list_LaunchPeriodList[i]));
         }
         List<JsonValue> list_CrowdFilterList = TaobaoJson.GetJsonList(obj, "crowd_filter_list");
         for (int i = 0; i < list_CrowdFilterList.Count; i = i + 1) {
-            item.CrowdFilterList.Add(TaobaoUniversalbpNewCampaignFindlistCampaignCrowdFilterVO.FromJson(list_CrowdFilterList[i]));
+            item.CrowdFilterList.Add(TaobaoUniversalbpCampaignGetCampaignCrowdFilterVo.FromJson(list_CrowdFilterList[i]));
         }
         List<JsonValue> list_BrandFilterList = TaobaoJson.GetJsonList(obj, "brand_filter_list");
         for (int i = 0; i < list_BrandFilterList.Count; i = i + 1) {
-            item.BrandFilterList.Add(TaobaoUniversalbpNewCampaignFindlistCampaignBrandFilterVO.FromJson(list_BrandFilterList[i]));
+            item.BrandFilterList.Add(TaobaoUniversalbpCampaignGetCampaignBrandFilterVo.FromJson(list_BrandFilterList[i]));
         }
         List<JsonValue> list_DeeplinkBrandList = TaobaoJson.GetJsonList(obj, "deeplink_brand_list");
         for (int i = 0; i < list_DeeplinkBrandList.Count; i = i + 1) {
-            item.DeeplinkBrandList.Add(TaobaoUniversalbpNewCampaignFindlistDeeplinkBrandVO.FromJson(list_DeeplinkBrandList[i]));
+            item.DeeplinkBrandList.Add(TaobaoUniversalbpCampaignGetDeeplinkBrandVo.FromJson(list_DeeplinkBrandList[i]));
         }
         List<JsonValue> list_GenderAgeFilterList = TaobaoJson.GetJsonList(obj, "gender_age_filter_list");
         for (int i = 0; i < list_GenderAgeFilterList.Count; i = i + 1) {
-            item.GenderAgeFilterList.Add(TaobaoUniversalbpNewCampaignFindlistCampaignGenderAgeFilterVO.FromJson(list_GenderAgeFilterList[i]));
+            item.GenderAgeFilterList.Add(TaobaoUniversalbpCampaignGetCampaignGenderAgeFilterVo.FromJson(list_GenderAgeFilterList[i]));
         }
         JsonValue? v_MiniDetail = TaobaoJson.GetValue(obj, "mini_detail");
         if (v_MiniDetail != null && v_MiniDetail.IsObject()) {
-            item.MiniDetail = TaobaoUniversalbpNewCampaignFindlistCampaignMiniDetailVO.FromJson(v_MiniDetail);
+            item.MiniDetail = TaobaoUniversalbpCampaignGetCampaignMiniDetailVo.FromJson(v_MiniDetail);
         }
         item.ItemSelectedMode = TaobaoJson.GetString(obj, "item_selected_mode", "");
         item.ShopItemType = TaobaoJson.GetString(obj, "shop_item_type", "");

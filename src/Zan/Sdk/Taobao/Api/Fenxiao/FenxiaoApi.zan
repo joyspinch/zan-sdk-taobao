@@ -268,22 +268,22 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.order.cancel (taobao.fenxiao.order.cancel)
-    public async TaobaoFenxiaoOrderCancelResponse TaobaoFenxiaoOrderCancelAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoOrderCancelAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("message");
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.cancel", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderCancelResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoOrderCancelResponse TaobaoFenxiaoOrderCancelAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoOrderCancelAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("message");
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.cancel", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderCancelResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoOrderCancelRawAsync(TaobaoRequest request, string session = "") {
@@ -471,22 +471,22 @@ public class FenxiaoApi {
     }
 
     // 产品图片删除 (taobao.fenxiao.product.image.delete)
-    public async TaobaoFenxiaoProductImageDeleteResponse TaobaoFenxiaoProductImageDeleteAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageDeleteAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductImageDeleteResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoProductImageDeleteResponse TaobaoFenxiaoProductImageDeleteAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageDeleteAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductImageDeleteResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductImageDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -498,22 +498,22 @@ public class FenxiaoApi {
     }
 
     // 产品图片上传 (taobao.fenxiao.product.image.upload)
-    public async TaobaoFenxiaoProductImageUploadResponse TaobaoFenxiaoProductImageUploadAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageUploadAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.upload", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductImageUploadResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoProductImageUploadResponse TaobaoFenxiaoProductImageUploadAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageUploadAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.upload", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductImageUploadResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductImageUploadRawAsync(TaobaoRequest request, string session = "") {
@@ -589,22 +589,22 @@ public class FenxiaoApi {
     }
 
     // 产品库存修改 (taobao.fenxiao.product.quantity.update)
-    public async TaobaoFenxiaoProductQuantityUpdateResponse TaobaoFenxiaoProductQuantityUpdateAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductQuantityUpdateAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("quantity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.quantity.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductQuantityUpdateResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoProductQuantityUpdateResponse TaobaoFenxiaoProductQuantityUpdateAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductQuantityUpdateAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("quantity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductQuantityUpdateResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductQuantityUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -646,22 +646,22 @@ public class FenxiaoApi {
     }
 
     // 产品SKU删除接口 (taobao.fenxiao.product.sku.delete)
-    public async TaobaoFenxiaoProductSkuDeleteResponse TaobaoFenxiaoProductSkuDeleteAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuDeleteAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuDeleteResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoProductSkuDeleteResponse TaobaoFenxiaoProductSkuDeleteAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuDeleteAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuDeleteResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkuDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -673,22 +673,22 @@ public class FenxiaoApi {
     }
 
     // 产品sku编辑接口 (taobao.fenxiao.product.sku.update)
-    public async TaobaoFenxiaoProductSkuUpdateResponse TaobaoFenxiaoProductSkuUpdateAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuUpdateAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuUpdateResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoProductSkuUpdateResponse TaobaoFenxiaoProductSkuUpdateAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuUpdateAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("product_id");
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuUpdateResponse.FromResponse(raw);
+        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkuUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -927,36 +927,36 @@ public class FenxiaoApi {
     }
 
     // 查询采购单退款信息 (taobao.fenxiao.refund.get)
-    public async TaobaoResult<TaobaoFenxiaoRefundGetTopDpRefundDetailDO?> TaobaoFenxiaoRefundGetAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?> TaobaoFenxiaoRefundGetAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoRefundGetTopDpRefundDetailDO? dataVal = null;
+        TaobaoFenxiaoRefundQueryRefundDetail? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_RefundDetail = TaobaoJson.GetValue(obj, "refund_detail");
             if (v_RefundDetail != null && v_RefundDetail.IsObject()) {
-            dataVal = TaobaoFenxiaoRefundGetTopDpRefundDetailDO.FromJson(v_RefundDetail);
+            dataVal = TaobaoFenxiaoRefundQueryRefundDetail.FromJson(v_RefundDetail);
             }
         }
-        return TaobaoResult<TaobaoFenxiaoRefundGetTopDpRefundDetailDO?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoFenxiaoRefundGetTopDpRefundDetailDO?> TaobaoFenxiaoRefundGetAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?> TaobaoFenxiaoRefundGetAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoRefundGetTopDpRefundDetailDO? dataVal = null;
+        TaobaoFenxiaoRefundQueryRefundDetail? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_RefundDetail = TaobaoJson.GetValue(obj, "refund_detail");
             if (v_RefundDetail != null && v_RefundDetail.IsObject()) {
-            dataVal = TaobaoFenxiaoRefundGetTopDpRefundDetailDO.FromJson(v_RefundDetail);
+            dataVal = TaobaoFenxiaoRefundQueryRefundDetail.FromJson(v_RefundDetail);
             }
         }
-        return TaobaoResult<TaobaoFenxiaoRefundGetTopDpRefundDetailDO?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundGetRawAsync(TaobaoRequest request, string session = "") {
@@ -994,20 +994,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.refund.sup.agree (taobao.fenxiao.refund.sup.agree)
-    public async TaobaoFenxiaoRefundSupAgreeResponse TaobaoFenxiaoRefundSupAgreeAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupAgreeAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.agree", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoRefundSupAgreeResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoRefundSupAgreeResponse TaobaoFenxiaoRefundSupAgreeAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupAgreeAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.agree", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoRefundSupAgreeResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundSupAgreeRawAsync(TaobaoRequest request, string session = "") {
@@ -1018,20 +1018,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.refund.sup.refuse (taobao.fenxiao.refund.sup.refuse)
-    public async TaobaoFenxiaoRefundSupRefuseResponse TaobaoFenxiaoRefundSupRefuseAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupRefuseAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.refuse", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoRefundSupRefuseResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoRefundSupRefuseResponse TaobaoFenxiaoRefundSupRefuseAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupRefuseAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.refuse", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoRefundSupRefuseResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundSupRefuseRawAsync(TaobaoRequest request, string session = "") {
@@ -1066,20 +1066,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.returngoods.sup.agree (taobao.fenxiao.returngoods.sup.agree)
-    public async TaobaoFenxiaoReturngoodsSupAgreeResponse TaobaoFenxiaoReturngoodsSupAgreeAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupAgreeAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.agree", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoReturngoodsSupAgreeResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoReturngoodsSupAgreeResponse TaobaoFenxiaoReturngoodsSupAgreeAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupAgreeAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.agree", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoReturngoodsSupAgreeResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupAgreeRawAsync(TaobaoRequest request, string session = "") {
@@ -1090,20 +1090,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.returngoods.sup.confirmgoods (taobao.fenxiao.returngoods.sup.confirmgoods)
-    public async TaobaoFenxiaoReturngoodsSupConfirmgoodsResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.confirmgoods", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoReturngoodsSupConfirmgoodsResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoReturngoodsSupConfirmgoodsResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.confirmgoods", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoReturngoodsSupConfirmgoodsResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsRawAsync(TaobaoRequest request, string session = "") {
@@ -1114,20 +1114,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.returngoods.sup.refuse (taobao.fenxiao.returngoods.sup.refuse)
-    public async TaobaoFenxiaoReturngoodsSupRefuseResponse TaobaoFenxiaoReturngoodsSupRefuseAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuse", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoReturngoodsSupRefuseResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoReturngoodsSupRefuseResponse TaobaoFenxiaoReturngoodsSupRefuseAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuse", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoReturngoodsSupRefuseResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupRefuseRawAsync(TaobaoRequest request, string session = "") {
@@ -1138,20 +1138,20 @@ public class FenxiaoApi {
     }
 
     // taobao.fenxiao.returngoods.sup.refuseconfirm (taobao.fenxiao.returngoods.sup.refuseconfirm)
-    public async TaobaoFenxiaoReturngoodsSupRefuseconfirmResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmAsync(TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuseconfirm", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoReturngoodsSupRefuseconfirmResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
-    public async TaobaoFenxiaoReturngoodsSupRefuseconfirmResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmAsync(string session, TaobaoRequest request) {
+    public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuseconfirm", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoReturngoodsSupRefuseconfirmResponse.FromResponse(raw);
+        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmRawAsync(TaobaoRequest request, string session = "") {
@@ -1202,36 +1202,36 @@ public class FenxiaoApi {
     }
 
     // 渠道分销供应商上传线下流水预存款（减少） (taobao.fenxiao.trade.prepay.offline.reduce)
-    public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo?> TaobaoFenxiaoTradePrepayOfflineReduceAsync(TaobaoRequest request) {
+    public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?> TaobaoFenxiaoTradePrepayOfflineReduceAsync(TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.reduce", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo? dataVal = null;
+        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
             if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo.FromJson(v_Result);
+            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
             }
         }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
     }
 
-    public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo?> TaobaoFenxiaoTradePrepayOfflineReduceAsync(string session, TaobaoRequest request) {
+    public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?> TaobaoFenxiaoTradePrepayOfflineReduceAsync(string session, TaobaoRequest request) {
         if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.reduce", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo? dataVal = null;
+        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
         if (raw != null && raw.Data != null && raw.Data.IsObject()) {
             JsonValue? obj = raw.Data;
             JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
             if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo.FromJson(v_Result);
+            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
             }
         }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineReduceResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
     }
 
     public async TaobaoResponse TaobaoFenxiaoTradePrepayOfflineReduceRawAsync(TaobaoRequest request, string session = "") {

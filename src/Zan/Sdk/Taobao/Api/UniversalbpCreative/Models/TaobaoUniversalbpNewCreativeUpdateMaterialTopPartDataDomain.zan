@@ -14,7 +14,7 @@ public class TaobaoUniversalbpNewCreativeUpdateMaterialTopPartDataDomain {
     // 失败数量
     public long ErrorCount = 0L;
     // 失败结果集
-    public List<TaobaoUniversalbpNewCreativeUpdateMaterialTopFailResultDomain> ErrorDetails = new List<TaobaoUniversalbpNewCreativeUpdateMaterialTopFailResultDomain>();
+    public List<TaobaoUniversalbpCreativeBindTopFailResult> ErrorDetails = new List<TaobaoUniversalbpCreativeBindTopFailResult>();
 
     public static TaobaoUniversalbpNewCreativeUpdateMaterialTopPartDataDomain FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewCreativeUpdateMaterialTopPartDataDomain item = new TaobaoUniversalbpNewCreativeUpdateMaterialTopPartDataDomain();
@@ -24,7 +24,7 @@ public class TaobaoUniversalbpNewCreativeUpdateMaterialTopPartDataDomain {
         item.ErrorCount = TaobaoJson.GetLong(obj, "error_count", 0L);
         List<JsonValue> list_ErrorDetails = TaobaoJson.GetJsonList(obj, "error_details", "top_fail_result");
         for (int i = 0; i < list_ErrorDetails.Count; i = i + 1) {
-            item.ErrorDetails.Add(TaobaoUniversalbpNewCreativeUpdateMaterialTopFailResultDomain.FromJson(list_ErrorDetails[i]));
+            item.ErrorDetails.Add(TaobaoUniversalbpCreativeBindTopFailResult.FromJson(list_ErrorDetails[i]));
         }
         return item;
     }

@@ -32,7 +32,7 @@ public class TaobaoItemSellerGetItem {
     // 商品描述, 字数要大于5个字符，小于25000个字符
     public string Desc = "";
     // 宝贝描述规范化模块锚点信息
-    public TaobaoItemSellerGetDescModuleInfo? DescModuleInfo = null;
+    public DescModuleInfo? DescModuleInfo = null;
     // 商品url
     public string DetailUrl = "";
     // ems费用,格式：5.00；单位：元；精确到：分
@@ -42,7 +42,7 @@ public class TaobaoItemSellerGetItem {
     // 宝贝特征值，只有在Top支持的特征值才能保存到宝贝上
     public string Features = "";
     // 食品安全信息，包括：生产许可证编号、产品标准号、厂名、厂址等
-    public TaobaoItemSellerGetFoodSecurity? FoodSecurity = null;
+    public FoodSecurity? FoodSecurity = null;
     // 运费承担方式,seller（卖家承担），buyer(买家承担）
     public string FreightPayer = "";
     // 全球购商品采购地信息（地区/国家），代表全球购商品的产地信息。
@@ -92,13 +92,13 @@ public class TaobaoItemSellerGetItem {
     // 上架时间（格式：yyyy-MM-dd HH:mm:ss）
     public string ListTime = "";
     // 本地生活电子交易凭证业务，目前此字段只涉及到的信息为有效期:如果有效期为起止日期类型，此值为2012-08-06,2012-08-16如果有效期为【购买成功日 至】类型则格式为2012-08-16如果有效期为天数类型则格式为3
-    public TaobaoItemSellerGetLocalityLife? LocalityLife = null;
+    public LocalityLife? LocalityLife = null;
     // 商品所在地
     public TaobaoItemSellerGetLocation? Location = null;
     // 商品修改时间（格式：yyyy-MM-dd HH:mm:ss）
     public string Modified = "";
     // 宝贝主图视频的数据信息，包括：视频ID，视频缩略图URL，视频时长，视频状态等信息。
-    public TaobaoItemSellerGetMpicVideo? MpicVideo = null;
+    public MpicVideo? MpicVideo = null;
     // 是否为新消保法中的7天无理由退货
     public string Newprepay = "";
     // 卖家昵称
@@ -184,7 +184,7 @@ public class TaobaoItemSellerGetItem {
     // 商品描述模块化，模块列表，由List转化成jsonArray存入，后端逻辑验证通过，拼装成模块内容+锚点导航后存入desc中。数据结构具体参见Item_Desc_Module
     public string DescModules = "";
     // 村淘特有商品级数据结构
-    public TaobaoItemSellerGetCuntaoItemSpecific? CuntaoItemSpecific = null;
+    public CuntaoItemSpecific? CuntaoItemSpecific = null;
     // 门店大屏图
     public string LargeScreenImageUrl = "";
     // true:商品是区域限售商品；false:商品不是区域限售商品。
@@ -213,7 +213,7 @@ public class TaobaoItemSellerGetItem {
         item.Desc = TaobaoJson.GetString(obj, "desc", "");
         JsonValue? v_DescModuleInfo = TaobaoJson.GetValue(obj, "desc_module_info");
         if (v_DescModuleInfo != null && v_DescModuleInfo.IsObject()) {
-            item.DescModuleInfo = TaobaoItemSellerGetDescModuleInfo.FromJson(v_DescModuleInfo);
+            item.DescModuleInfo = DescModuleInfo.FromJson(v_DescModuleInfo);
         }
         item.DetailUrl = TaobaoJson.GetString(obj, "detail_url", "");
         item.EmsFee = TaobaoJson.GetString(obj, "ems_fee", "");
@@ -221,7 +221,7 @@ public class TaobaoItemSellerGetItem {
         item.Features = TaobaoJson.GetString(obj, "features", "");
         JsonValue? v_FoodSecurity = TaobaoJson.GetValue(obj, "food_security");
         if (v_FoodSecurity != null && v_FoodSecurity.IsObject()) {
-            item.FoodSecurity = TaobaoItemSellerGetFoodSecurity.FromJson(v_FoodSecurity);
+            item.FoodSecurity = FoodSecurity.FromJson(v_FoodSecurity);
         }
         item.FreightPayer = TaobaoJson.GetString(obj, "freight_payer", "");
         item.GlobalStockCountry = TaobaoJson.GetString(obj, "global_stock_country", "");
@@ -252,7 +252,7 @@ public class TaobaoItemSellerGetItem {
         item.ListTime = TaobaoJson.GetString(obj, "list_time", "");
         JsonValue? v_LocalityLife = TaobaoJson.GetValue(obj, "locality_life");
         if (v_LocalityLife != null && v_LocalityLife.IsObject()) {
-            item.LocalityLife = TaobaoItemSellerGetLocalityLife.FromJson(v_LocalityLife);
+            item.LocalityLife = LocalityLife.FromJson(v_LocalityLife);
         }
         JsonValue? v_Location = TaobaoJson.GetValue(obj, "location");
         if (v_Location != null && v_Location.IsObject()) {
@@ -261,7 +261,7 @@ public class TaobaoItemSellerGetItem {
         item.Modified = TaobaoJson.GetString(obj, "modified", "");
         JsonValue? v_MpicVideo = TaobaoJson.GetValue(obj, "mpic_video");
         if (v_MpicVideo != null && v_MpicVideo.IsObject()) {
-            item.MpicVideo = TaobaoItemSellerGetMpicVideo.FromJson(v_MpicVideo);
+            item.MpicVideo = MpicVideo.FromJson(v_MpicVideo);
         }
         item.Newprepay = TaobaoJson.GetString(obj, "newprepay", "");
         item.Nick = TaobaoJson.GetString(obj, "nick", "");
@@ -319,7 +319,7 @@ public class TaobaoItemSellerGetItem {
         item.DescModules = TaobaoJson.GetString(obj, "desc_modules", "");
         JsonValue? v_CuntaoItemSpecific = TaobaoJson.GetValue(obj, "cuntao_item_specific");
         if (v_CuntaoItemSpecific != null && v_CuntaoItemSpecific.IsObject()) {
-            item.CuntaoItemSpecific = TaobaoItemSellerGetCuntaoItemSpecific.FromJson(v_CuntaoItemSpecific);
+            item.CuntaoItemSpecific = CuntaoItemSpecific.FromJson(v_CuntaoItemSpecific);
         }
         item.LargeScreenImageUrl = TaobaoJson.GetString(obj, "large_screen_image_url", "");
         item.IsAreaSale = TaobaoJson.GetBool(obj, "is_area_sale", false);

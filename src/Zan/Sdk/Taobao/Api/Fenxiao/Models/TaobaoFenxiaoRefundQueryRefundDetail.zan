@@ -38,13 +38,13 @@ public class TaobaoFenxiaoRefundQueryRefundDetail {
     // 超时类型： 1：供应商同意退款/同意退货超时； 2：供应商确认收货超时
     public long ToType = 0L;
     // 前台消费者订单对应的退款详情
-    public TaobaoFenxiaoRefundQueryBuyerRefund? BuyerRefund = null;
+    public TaobaoFenxiaoRefundGetBuyerRefund? BuyerRefund = null;
     // 分销退款单号
     public long RefundId = 0L;
     // 退款明细项，记录退款涉及的订单
-    public List<TaobaoFenxiaoRefundQueryRefundLogistics> ReturnLogistics = new List<TaobaoFenxiaoRefundQueryRefundLogistics>();
+    public List<TaobaoFenxiaoRefundGetRefundLogistics> ReturnLogistics = new List<TaobaoFenxiaoRefundGetRefundLogistics>();
     // 退款明细项，记录退款涉及的订单
-    public List<TaobaoFenxiaoRefundQueryRefundItem> RefundItems = new List<TaobaoFenxiaoRefundQueryRefundItem>();
+    public List<TaobaoFenxiaoRefundGetRefundItem> RefundItems = new List<TaobaoFenxiaoRefundGetRefundItem>();
 
     public static TaobaoFenxiaoRefundQueryRefundDetail FromJson(JsonValue? obj) {
         TaobaoFenxiaoRefundQueryRefundDetail item = new TaobaoFenxiaoRefundQueryRefundDetail();
@@ -66,16 +66,16 @@ public class TaobaoFenxiaoRefundQueryRefundDetail {
         item.ToType = TaobaoJson.GetLong(obj, "to_type", 0L);
         JsonValue? v_BuyerRefund = TaobaoJson.GetValue(obj, "buyer_refund");
         if (v_BuyerRefund != null && v_BuyerRefund.IsObject()) {
-            item.BuyerRefund = TaobaoFenxiaoRefundQueryBuyerRefund.FromJson(v_BuyerRefund);
+            item.BuyerRefund = TaobaoFenxiaoRefundGetBuyerRefund.FromJson(v_BuyerRefund);
         }
         item.RefundId = TaobaoJson.GetLong(obj, "refund_id", 0L);
         List<JsonValue> list_ReturnLogistics = TaobaoJson.GetJsonList(obj, "return_logistics");
         for (int i = 0; i < list_ReturnLogistics.Count; i = i + 1) {
-            item.ReturnLogistics.Add(TaobaoFenxiaoRefundQueryRefundLogistics.FromJson(list_ReturnLogistics[i]));
+            item.ReturnLogistics.Add(TaobaoFenxiaoRefundGetRefundLogistics.FromJson(list_ReturnLogistics[i]));
         }
         List<JsonValue> list_RefundItems = TaobaoJson.GetJsonList(obj, "refund_items");
         for (int i = 0; i < list_RefundItems.Count; i = i + 1) {
-            item.RefundItems.Add(TaobaoFenxiaoRefundQueryRefundItem.FromJson(list_RefundItems[i]));
+            item.RefundItems.Add(TaobaoFenxiaoRefundGetRefundItem.FromJson(list_RefundItems[i]));
         }
         return item;
     }

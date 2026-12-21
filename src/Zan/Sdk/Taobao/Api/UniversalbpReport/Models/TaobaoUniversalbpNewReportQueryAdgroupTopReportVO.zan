@@ -66,9 +66,9 @@ public class TaobaoUniversalbpNewReportQueryAdgroupTopReportVO {
     // 城市名称
     public string CityName = "";
     // 报表指标集合对象
-    public TaobaoUniversalbpNewReportQueryAdgroupTopReportIndexVO? ReportIndex = null;
+    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo? ReportIndex = null;
     // 报表物料信息
-    public List<TaobaoUniversalbpNewReportQueryAdgroupTopPromotionVO> Promotions = new List<TaobaoUniversalbpNewReportQueryAdgroupTopPromotionVO>();
+    public List<TaobaoUniversalbpReportQueryAdgroupTopPromotionVo> Promotions = new List<TaobaoUniversalbpReportQueryAdgroupTopPromotionVo>();
 
     public static TaobaoUniversalbpNewReportQueryAdgroupTopReportVO FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewReportQueryAdgroupTopReportVO item = new TaobaoUniversalbpNewReportQueryAdgroupTopReportVO();
@@ -104,11 +104,11 @@ public class TaobaoUniversalbpNewReportQueryAdgroupTopReportVO {
         item.CityName = TaobaoJson.GetString(obj, "city_name", "");
         JsonValue? v_ReportIndex = TaobaoJson.GetValue(obj, "report_index");
         if (v_ReportIndex != null && v_ReportIndex.IsObject()) {
-            item.ReportIndex = TaobaoUniversalbpNewReportQueryAdgroupTopReportIndexVO.FromJson(v_ReportIndex);
+            item.ReportIndex = TaobaoUniversalbpReportQueryAreaTopReportIndexVo.FromJson(v_ReportIndex);
         }
         List<JsonValue> list_Promotions = TaobaoJson.GetJsonList(obj, "promotions");
         for (int i = 0; i < list_Promotions.Count; i = i + 1) {
-            item.Promotions.Add(TaobaoUniversalbpNewReportQueryAdgroupTopPromotionVO.FromJson(list_Promotions[i]));
+            item.Promotions.Add(TaobaoUniversalbpReportQueryAdgroupTopPromotionVo.FromJson(list_Promotions[i]));
         }
         return item;
     }

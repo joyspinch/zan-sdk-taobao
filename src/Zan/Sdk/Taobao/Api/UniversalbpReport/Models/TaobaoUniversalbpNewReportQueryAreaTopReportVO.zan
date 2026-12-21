@@ -65,7 +65,7 @@ public class TaobaoUniversalbpNewReportQueryAreaTopReportVO {
     // 城市名称
     public string CityName = "";
     // 报表指标集合对象
-    public TaobaoUniversalbpNewReportQueryAreaTopReportIndexVO? ReportIndex = null;
+    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo? ReportIndex = null;
 
     public static TaobaoUniversalbpNewReportQueryAreaTopReportVO FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewReportQueryAreaTopReportVO item = new TaobaoUniversalbpNewReportQueryAreaTopReportVO();
@@ -101,7 +101,7 @@ public class TaobaoUniversalbpNewReportQueryAreaTopReportVO {
         item.CityName = TaobaoJson.GetString(obj, "city_name", "");
         JsonValue? v_ReportIndex = TaobaoJson.GetValue(obj, "report_index");
         if (v_ReportIndex != null && v_ReportIndex.IsObject()) {
-            item.ReportIndex = TaobaoUniversalbpNewReportQueryAreaTopReportIndexVO.FromJson(v_ReportIndex);
+            item.ReportIndex = TaobaoUniversalbpReportQueryAreaTopReportIndexVo.FromJson(v_ReportIndex);
         }
         return item;
     }

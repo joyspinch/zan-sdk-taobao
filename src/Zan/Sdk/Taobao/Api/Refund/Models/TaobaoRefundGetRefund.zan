@@ -58,7 +58,7 @@ public class TaobaoRefundGetRefund {
     // 退款阶段，可选值：onsale(售中)/aftersale(售后)
     public string RefundPhase = "";
     // 退款超时结构RefundRemindTimeout
-    public TaobaoRefundGetRefundRemindTimeout? RefundRemindTimeout = null;
+    public RefundRemindTimeout? RefundRemindTimeout = null;
     // 退款版本号（时间戳）
     public long RefundVersion = 0L;
     // 卖家昵称
@@ -122,7 +122,7 @@ public class TaobaoRefundGetRefund {
         item.RefundPhase = TaobaoJson.GetString(obj, "refund_phase", "");
         JsonValue? v_RefundRemindTimeout = TaobaoJson.GetValue(obj, "refund_remind_timeout");
         if (v_RefundRemindTimeout != null && v_RefundRemindTimeout.IsObject()) {
-            item.RefundRemindTimeout = TaobaoRefundGetRefundRemindTimeout.FromJson(v_RefundRemindTimeout);
+            item.RefundRemindTimeout = RefundRemindTimeout.FromJson(v_RefundRemindTimeout);
         }
         item.RefundVersion = TaobaoJson.GetLong(obj, "refund_version", 0L);
         item.SellerNick = TaobaoJson.GetString(obj, "seller_nick", "");

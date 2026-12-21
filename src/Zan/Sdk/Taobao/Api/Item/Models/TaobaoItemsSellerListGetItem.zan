@@ -32,7 +32,7 @@ public class TaobaoItemsSellerListGetItem {
     // 商品描述, 字数要大于5个字符，小于25000个字符
     public string Desc = "";
     // 宝贝描述规范化模块锚点信息
-    public TaobaoItemsSellerListGetDescModuleInfo? DescModuleInfo = null;
+    public DescModuleInfo? DescModuleInfo = null;
     // 商品url
     public string DetailUrl = "";
     // ems费用,格式：5.00；单位：元；精确到：分
@@ -42,7 +42,7 @@ public class TaobaoItemsSellerListGetItem {
     // 宝贝特征值，只有在Top支持的特征值才能保存到宝贝上
     public string Features = "";
     // 食品安全信息，包括：生产许可证编号、产品标准号、厂名、厂址等
-    public TaobaoItemsSellerListGetFoodSecurity? FoodSecurity = null;
+    public FoodSecurity? FoodSecurity = null;
     // 运费承担方式,seller（卖家承担），buyer(买家承担）
     public string FreightPayer = "";
     // 全球购商品采购地信息（地区/国家），代表全球购商品的产地信息。
@@ -84,7 +84,7 @@ public class TaobaoItemsSellerListGetItem {
     // 标示商品是否为新品。值含义：true-是，false-否。
     public bool IsXinpin = false;
     // 商品图片列表(包括主图)。fields中只设置item_img可以返回ItemImg结构体中所有字段，如果设置为item_img.id、item_img.url、item_img.position等形式就只会返回相应的字段
-    public List<TaobaoItemsSellerListGetItemImg> ItemImgs = new List<TaobaoItemsSellerListGetItemImg>();
+    public List<ItemImg> ItemImgs = new List<ItemImg>();
     // 表示商品的体积，用于按体积计费的运费模板。该值的单位为立方米（m3）。该值支持两种格式的设置：格式1：bulk:3,单位为立方米(m3),表示直接设置为商品的体积。格式2：weight:10;breadth:10;height:10，单位为米（m）
     public string ItemSize = "";
     // 商品的重量，用于按重量计费的运费模板。注意：单位为kg
@@ -92,13 +92,13 @@ public class TaobaoItemsSellerListGetItem {
     // 上架时间（上架时间不准确，暂不支持使用）
     public string ListTime = "";
     // 本地生活电子交易凭证业务，目前此字段只涉及到的信息为有效期:如果有效期为起止日期类型，此值为2012-08-06,2012-08-16如果有效期为【购买成功日 至】类型则格式为2012-08-16如果有效期为天数类型则格式为3
-    public TaobaoItemsSellerListGetLocalityLife? LocalityLife = null;
+    public LocalityLife? LocalityLife = null;
     // 商品所在地
-    public TaobaoItemsSellerListGetLocation? Location = null;
+    public TaobaoItemSellerGetLocation? Location = null;
     // 商品修改时间（格式：yyyy-MM-dd HH:mm:ss）
     public string Modified = "";
     // 宝贝主图视频的数据信息，包括：视频ID，视频缩略图URL，视频时长，视频状态等信息。
-    public TaobaoItemsSellerListGetMpicVideo? MpicVideo = null;
+    public MpicVideo? MpicVideo = null;
     // 是否为新消保法中的7天无理由退货
     public string Newprepay = "";
     // 卖家昵称
@@ -114,7 +114,7 @@ public class TaobaoItemsSellerListGetItem {
     // 用户外店装修模板id
     public long OuterShopAuctionTemplateId = 0L;
     // 用于保存拍卖有关的信息
-    public TaobaoItemsSellerListGetPaimaiInfo? PaimaiInfo = null;
+    public TaobaoItemSellerGetPaimaiInfo? PaimaiInfo = null;
     // 周期销售库存
     public long PeriodSoldQuantity = 0L;
     // 商品主图片地址
@@ -130,7 +130,7 @@ public class TaobaoItemsSellerListGetItem {
     // 消保类型，多个类型以,分割。可取以下值：2：假一赔三；4：7天无理由退换货；taobao.items.search和taobao.items.vip.search专用
     public string PromotedService = "";
     // 商品属性图片列表。fields中只设置prop_img可以返回PropImg结构体中所有字段，如果设置为prop_img.id、prop_img.url、prop_img.properties、prop_img.position等形式就只会返回相应的字段
-    public List<TaobaoItemsSellerListGetPropImg> PropImgs = new List<TaobaoItemsSellerListGetPropImg>();
+    public List<TaobaoItemSellerGetPropImg> PropImgs = new List<TaobaoItemSellerGetPropImg>();
     // 属性值别名,比如颜色的自定义名称
     public string PropertyAlias = "";
     // 商品属性 格式：pid:vid;pid:vid
@@ -166,7 +166,7 @@ public class TaobaoItemsSellerListGetItem {
     // 该字段废弃，请勿使用。
     public long VideoId = 0L;
     // 商品视频列表(目前只支持单个视频关联)。fields中只设置video可以返回Video结构体中所有字段，如果设置为video.id、video.video_id、video.url等形式就只会返回相应的字段
-    public List<TaobaoItemsSellerListGetVideo> Videos = new List<TaobaoItemsSellerListGetVideo>();
+    public List<TaobaoItemSellerGetVideo> Videos = new List<TaobaoItemSellerGetVideo>();
     // 商品是否违规，违规：true , 不违规：false
     public bool Violation = false;
     // 对应搜索商品列表页的最近成交量,只有调用商品搜索:taobao.items.get和taobao.items.search的时候才能返回
@@ -184,9 +184,9 @@ public class TaobaoItemsSellerListGetItem {
     // 商品描述模块化，模块列表，由List转化成jsonArray存入，后端逻辑验证通过，拼装成模块内容+锚点导航后存入desc中。数据结构具体参见Item_Desc_Module
     public string DescModules = "";
     // 村淘特有商品级数据结构
-    public TaobaoItemsSellerListGetCuntaoItemSpecific? CuntaoItemSpecific = null;
+    public CuntaoItemSpecific? CuntaoItemSpecific = null;
     // 3:4商品主图
-    public List<TaobaoItemsSellerListGetItemImg> ItemRectangleImgs = new List<TaobaoItemsSellerListGetItemImg>();
+    public List<ItemImg> ItemRectangleImgs = new List<ItemImg>();
 
     public static TaobaoItemsSellerListGetItem FromJson(JsonValue? obj) {
         TaobaoItemsSellerListGetItem item = new TaobaoItemsSellerListGetItem();
@@ -205,7 +205,7 @@ public class TaobaoItemsSellerListGetItem {
         item.Desc = TaobaoJson.GetString(obj, "desc", "");
         JsonValue? v_DescModuleInfo = TaobaoJson.GetValue(obj, "desc_module_info");
         if (v_DescModuleInfo != null && v_DescModuleInfo.IsObject()) {
-            item.DescModuleInfo = TaobaoItemsSellerListGetDescModuleInfo.FromJson(v_DescModuleInfo);
+            item.DescModuleInfo = DescModuleInfo.FromJson(v_DescModuleInfo);
         }
         item.DetailUrl = TaobaoJson.GetString(obj, "detail_url", "");
         item.EmsFee = TaobaoJson.GetString(obj, "ems_fee", "");
@@ -213,7 +213,7 @@ public class TaobaoItemsSellerListGetItem {
         item.Features = TaobaoJson.GetString(obj, "features", "");
         JsonValue? v_FoodSecurity = TaobaoJson.GetValue(obj, "food_security");
         if (v_FoodSecurity != null && v_FoodSecurity.IsObject()) {
-            item.FoodSecurity = TaobaoItemsSellerListGetFoodSecurity.FromJson(v_FoodSecurity);
+            item.FoodSecurity = FoodSecurity.FromJson(v_FoodSecurity);
         }
         item.FreightPayer = TaobaoJson.GetString(obj, "freight_payer", "");
         item.GlobalStockCountry = TaobaoJson.GetString(obj, "global_stock_country", "");
@@ -237,23 +237,23 @@ public class TaobaoItemsSellerListGetItem {
         item.IsXinpin = TaobaoJson.GetBool(obj, "is_xinpin", false);
         List<JsonValue> list_ItemImgs = TaobaoJson.GetJsonList(obj, "item_imgs");
         for (int i = 0; i < list_ItemImgs.Count; i = i + 1) {
-            item.ItemImgs.Add(TaobaoItemsSellerListGetItemImg.FromJson(list_ItemImgs[i]));
+            item.ItemImgs.Add(ItemImg.FromJson(list_ItemImgs[i]));
         }
         item.ItemSize = TaobaoJson.GetString(obj, "item_size", "");
         item.ItemWeight = TaobaoJson.GetString(obj, "item_weight", "");
         item.ListTime = TaobaoJson.GetString(obj, "list_time", "");
         JsonValue? v_LocalityLife = TaobaoJson.GetValue(obj, "locality_life");
         if (v_LocalityLife != null && v_LocalityLife.IsObject()) {
-            item.LocalityLife = TaobaoItemsSellerListGetLocalityLife.FromJson(v_LocalityLife);
+            item.LocalityLife = LocalityLife.FromJson(v_LocalityLife);
         }
         JsonValue? v_Location = TaobaoJson.GetValue(obj, "location");
         if (v_Location != null && v_Location.IsObject()) {
-            item.Location = TaobaoItemsSellerListGetLocation.FromJson(v_Location);
+            item.Location = TaobaoItemSellerGetLocation.FromJson(v_Location);
         }
         item.Modified = TaobaoJson.GetString(obj, "modified", "");
         JsonValue? v_MpicVideo = TaobaoJson.GetValue(obj, "mpic_video");
         if (v_MpicVideo != null && v_MpicVideo.IsObject()) {
-            item.MpicVideo = TaobaoItemsSellerListGetMpicVideo.FromJson(v_MpicVideo);
+            item.MpicVideo = MpicVideo.FromJson(v_MpicVideo);
         }
         item.Newprepay = TaobaoJson.GetString(obj, "newprepay", "");
         item.Nick = TaobaoJson.GetString(obj, "nick", "");
@@ -264,7 +264,7 @@ public class TaobaoItemsSellerListGetItem {
         item.OuterShopAuctionTemplateId = TaobaoJson.GetLong(obj, "outer_shop_auction_template_id", 0L);
         JsonValue? v_PaimaiInfo = TaobaoJson.GetValue(obj, "paimai_info");
         if (v_PaimaiInfo != null && v_PaimaiInfo.IsObject()) {
-            item.PaimaiInfo = TaobaoItemsSellerListGetPaimaiInfo.FromJson(v_PaimaiInfo);
+            item.PaimaiInfo = TaobaoItemSellerGetPaimaiInfo.FromJson(v_PaimaiInfo);
         }
         item.PeriodSoldQuantity = TaobaoJson.GetLong(obj, "period_sold_quantity", 0L);
         item.PicUrl = TaobaoJson.GetString(obj, "pic_url", "");
@@ -275,7 +275,7 @@ public class TaobaoItemsSellerListGetItem {
         item.PromotedService = TaobaoJson.GetString(obj, "promoted_service", "");
         List<JsonValue> list_PropImgs = TaobaoJson.GetJsonList(obj, "prop_imgs");
         for (int i = 0; i < list_PropImgs.Count; i = i + 1) {
-            item.PropImgs.Add(TaobaoItemsSellerListGetPropImg.FromJson(list_PropImgs[i]));
+            item.PropImgs.Add(TaobaoItemSellerGetPropImg.FromJson(list_PropImgs[i]));
         }
         item.PropertyAlias = TaobaoJson.GetString(obj, "property_alias", "");
         item.Props = TaobaoJson.GetString(obj, "props", "");
@@ -299,7 +299,7 @@ public class TaobaoItemsSellerListGetItem {
         item.VideoId = TaobaoJson.GetLong(obj, "video_id", 0L);
         List<JsonValue> list_Videos = TaobaoJson.GetJsonList(obj, "videos");
         for (int i = 0; i < list_Videos.Count; i = i + 1) {
-            item.Videos.Add(TaobaoItemsSellerListGetVideo.FromJson(list_Videos[i]));
+            item.Videos.Add(TaobaoItemSellerGetVideo.FromJson(list_Videos[i]));
         }
         item.Violation = TaobaoJson.GetBool(obj, "violation", false);
         item.Volume = TaobaoJson.GetLong(obj, "volume", 0L);
@@ -311,11 +311,11 @@ public class TaobaoItemsSellerListGetItem {
         item.DescModules = TaobaoJson.GetString(obj, "desc_modules", "");
         JsonValue? v_CuntaoItemSpecific = TaobaoJson.GetValue(obj, "cuntao_item_specific");
         if (v_CuntaoItemSpecific != null && v_CuntaoItemSpecific.IsObject()) {
-            item.CuntaoItemSpecific = TaobaoItemsSellerListGetCuntaoItemSpecific.FromJson(v_CuntaoItemSpecific);
+            item.CuntaoItemSpecific = CuntaoItemSpecific.FromJson(v_CuntaoItemSpecific);
         }
         List<JsonValue> list_ItemRectangleImgs = TaobaoJson.GetJsonList(obj, "item_rectangle_imgs");
         for (int i = 0; i < list_ItemRectangleImgs.Count; i = i + 1) {
-            item.ItemRectangleImgs.Add(TaobaoItemsSellerListGetItemImg.FromJson(list_ItemRectangleImgs[i]));
+            item.ItemRectangleImgs.Add(ItemImg.FromJson(list_ItemRectangleImgs[i]));
         }
         return item;
     }

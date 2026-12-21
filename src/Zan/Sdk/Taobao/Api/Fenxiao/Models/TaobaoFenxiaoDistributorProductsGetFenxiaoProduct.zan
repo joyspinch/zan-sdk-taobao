@@ -84,7 +84,7 @@ public class TaobaoFenxiaoDistributorProductsGetFenxiaoProduct {
     // 产品图片
     public List<TaobaoFenxiaoDistributorProductsGetProductImageList> Images = new List<TaobaoFenxiaoDistributorProductsGetProductImageList>();
     // 产品分销商信息
-    public List<TaobaoFenxiaoDistributorProductsGetPduList> Pdus = new List<TaobaoFenxiaoDistributorProductsGetPduList>();
+    public List<TaobaoFenxiaoProductsGetPduList> Pdus = new List<TaobaoFenxiaoProductsGetPduList>();
     // 查询产品列表时，查询入参增加is_authz:yes|no yes:需要授权 no:不需要授权
     public string IsAuthz = "";
     // 关联的后端商品id
@@ -141,7 +141,7 @@ public class TaobaoFenxiaoDistributorProductsGetFenxiaoProduct {
         }
         List<JsonValue> list_Pdus = TaobaoJson.GetJsonList(obj, "pdus");
         for (int i = 0; i < list_Pdus.Count; i = i + 1) {
-            item.Pdus.Add(TaobaoFenxiaoDistributorProductsGetPduList.FromJson(list_Pdus[i]));
+            item.Pdus.Add(TaobaoFenxiaoProductsGetPduList.FromJson(list_Pdus[i]));
         }
         item.IsAuthz = TaobaoJson.GetString(obj, "is_authz", "");
         item.ScitemId = TaobaoJson.GetLong(obj, "scitem_id", 0L);

@@ -48,13 +48,13 @@ class Program {
         subReq.Require("nick");
 
         // 2. net-auto-only API with shared domain struct: taobao.fuwu.purchase.order.confirm
-        OrderConfirmQueryDtoParam confDto = new OrderConfirmQueryDtoParam().AppKey("k").ItemCode("item1");
-        TaobaoRequest confReq = new TaobaoRequest().Set("param_order_confirm_query_d_t_o", confDto.ToJson());
+        JsonValue confDto = JsonValue.NewObject(); confDto.PutStr("app_key", "k"); confDto.PutStr("item_code", "item1");
+        TaobaoRequest confReq = new TaobaoRequest().SetJson("param_order_confirm_query_d_t_o", confDto);
         confReq.Require("param_order_confirm_query_d_t_o");
 
         // 3. Universalbp struct request: taobao.universalbp.account.get.balance
-        TaobaoUniversalbpAccountGetBalanceTopServiceContextParam balCtx = new TaobaoUniversalbpAccountGetBalanceTopServiceContextParam().BizCode("onebp");
-        TaobaoRequest balReq = new TaobaoRequest().Set("top_service_context", balCtx.ToJson());
+        JsonValue balCtx = JsonValue.NewObject(); balCtx.PutStr("biz_code", "onebp");
+        TaobaoRequest balReq = new TaobaoRequest().SetJson("top_service_context", balCtx);
 
         if (channelApi == null || fenxiaoApi == null || fenxiaoDealerApi == null || fuwuApi == null
             || inventoryApi == null || itemApi == null || miniappApi == null || promotionApi == null

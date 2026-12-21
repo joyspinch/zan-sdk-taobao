@@ -15,9 +15,9 @@ public class TaobaoUniversalbpCrowdHorizontalFindpageCrowdRefVo {
     // 定向状态,0:下线 1:上线
     public long OnlineStatus = 0L;
     // 人群
-    public TaobaoUniversalbpCrowdHorizontalFindpageCrowdVo? Crowd = null;
+    public TaobaoUniversalbpCrowdFindlistCrowdVo? Crowd = null;
     // 出价
-    public TaobaoUniversalbpCrowdHorizontalFindpagePriceVo? Price = null;
+    public TaobaoUniversalbpCrowdFindlistPriceVo? Price = null;
     // 报表数据
     public string ReportInfo = "";
 
@@ -30,11 +30,11 @@ public class TaobaoUniversalbpCrowdHorizontalFindpageCrowdRefVo {
         item.OnlineStatus = TaobaoJson.GetLong(obj, "online_status", 0L);
         JsonValue? v_Crowd = TaobaoJson.GetValue(obj, "crowd");
         if (v_Crowd != null && v_Crowd.IsObject()) {
-            item.Crowd = TaobaoUniversalbpCrowdHorizontalFindpageCrowdVo.FromJson(v_Crowd);
+            item.Crowd = TaobaoUniversalbpCrowdFindlistCrowdVo.FromJson(v_Crowd);
         }
         JsonValue? v_Price = TaobaoJson.GetValue(obj, "price");
         if (v_Price != null && v_Price.IsObject()) {
-            item.Price = TaobaoUniversalbpCrowdHorizontalFindpagePriceVo.FromJson(v_Price);
+            item.Price = TaobaoUniversalbpCrowdFindlistPriceVo.FromJson(v_Price);
         }
         item.ReportInfo = TaobaoJson.GetString(obj, "report_info", "");
         return item;

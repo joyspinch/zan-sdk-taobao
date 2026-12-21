@@ -8,7 +8,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 
 public class TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopBulkData {
     // 批量结果集
-    public List<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopAsyncRptVo> TopAsyncRptVOList = new List<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopAsyncRptVo>();
+    public List<TaobaoUniversalbpReportAsyncDownloadGetUrlTopAsyncRptVo> TopAsyncRptVOList = new List<TaobaoUniversalbpReportAsyncDownloadGetUrlTopAsyncRptVo>();
     // 数量
     public long Count = 0L;
 
@@ -17,7 +17,7 @@ public class TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopBulkData {
         if (obj == null || !obj.IsObject()) { return item; }
         List<JsonValue> list_TopAsyncRptVOList = TaobaoJson.GetJsonList(obj, "top_async_rpt_v_o_list");
         for (int i = 0; i < list_TopAsyncRptVOList.Count; i = i + 1) {
-            item.TopAsyncRptVOList.Add(TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopAsyncRptVo.FromJson(list_TopAsyncRptVOList[i]));
+            item.TopAsyncRptVOList.Add(TaobaoUniversalbpReportAsyncDownloadGetUrlTopAsyncRptVo.FromJson(list_TopAsyncRptVOList[i]));
         }
         item.Count = TaobaoJson.GetLong(obj, "count", 0L);
         return item;

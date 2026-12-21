@@ -22,13 +22,13 @@ public class TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO {
     // 输入框校验上限
     public string ValidateBidMax = "";
     // 建议溢价比例
-    public List<TaobaoUniversalbpNewAlgoGetbidsuggestionAdzoneSuggestDiscountVO> AdzoneSuggestDiscountList = new List<TaobaoUniversalbpNewAlgoGetbidsuggestionAdzoneSuggestDiscountVO>();
+    public List<TaobaoUniversalbpAlgoGetbidsuggestionAdzoneSuggestDiscountVo> AdzoneSuggestDiscountList = new List<TaobaoUniversalbpAlgoGetbidsuggestionAdzoneSuggestDiscountVo>();
     // 资源包关联关系
     public List<TaobaoUniversalbpNewAlgoGetbidsuggestionAdzoneRefVO> AdzoneList = new List<TaobaoUniversalbpNewAlgoGetbidsuggestionAdzoneRefVO>();
     // 人群关系实体
     public List<TaobaoUniversalbpNewAlgoGetbidsuggestionCrowdRefVO> CrowdList = new List<TaobaoUniversalbpNewAlgoGetbidsuggestionCrowdRefVO>();
     // 效果预估数据
-    public TaobaoUniversalbpNewAlgoGetbidsuggestionEffectPredictVO? BidMiddleEffect = null;
+    public TaobaoUniversalbpAlgoGetbidsuggestionEffectPredictVo? BidMiddleEffect = null;
 
     public static TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO FromJson(JsonValue? obj) {
         TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO item = new TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO();
@@ -42,7 +42,7 @@ public class TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO {
         item.ValidateBidMax = TaobaoJson.GetString(obj, "validate_bid_max", "");
         List<JsonValue> list_AdzoneSuggestDiscountList = TaobaoJson.GetJsonList(obj, "adzone_suggest_discount_list");
         for (int i = 0; i < list_AdzoneSuggestDiscountList.Count; i = i + 1) {
-            item.AdzoneSuggestDiscountList.Add(TaobaoUniversalbpNewAlgoGetbidsuggestionAdzoneSuggestDiscountVO.FromJson(list_AdzoneSuggestDiscountList[i]));
+            item.AdzoneSuggestDiscountList.Add(TaobaoUniversalbpAlgoGetbidsuggestionAdzoneSuggestDiscountVo.FromJson(list_AdzoneSuggestDiscountList[i]));
         }
         List<JsonValue> list_AdzoneList = TaobaoJson.GetJsonList(obj, "adzone_list");
         for (int i = 0; i < list_AdzoneList.Count; i = i + 1) {
@@ -54,7 +54,7 @@ public class TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO {
         }
         JsonValue? v_BidMiddleEffect = TaobaoJson.GetValue(obj, "bid_middle_effect");
         if (v_BidMiddleEffect != null && v_BidMiddleEffect.IsObject()) {
-            item.BidMiddleEffect = TaobaoUniversalbpNewAlgoGetbidsuggestionEffectPredictVO.FromJson(v_BidMiddleEffect);
+            item.BidMiddleEffect = TaobaoUniversalbpAlgoGetbidsuggestionEffectPredictVo.FromJson(v_BidMiddleEffect);
         }
         return item;
     }
