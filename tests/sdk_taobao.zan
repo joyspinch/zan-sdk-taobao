@@ -140,16 +140,16 @@ class Program {
             // 3. MD5 + simplify=false envelope unwrapping via typed Facade
             TaobaoClient legacyMode = baseClient.WithSession("sess-b").SignMethod(TaobaoSign.SignMethodMd5).Simplify(false);
             FuwuApi fuwuLegacy = new FuwuApi(legacyMode);
-            TaobaoAppstoreSubscribeGetRequest subReq = new TaobaoAppstoreSubscribeGetRequest()
-                .Nick("tb_user_1")
-                .LeaseId(1001L);
-            TaobaoAppstoreSubscribeGetResponse subResp = await fuwuLegacy.TaobaoAppstoreSubscribeGetAsync(subReq);
-            Console.WriteLine("facade=" + (subResp.UserSubscribe != null ? subResp.UserSubscribe.Status : "") + "|" + Convert.ToString(subResp.UserSubscribe != null ? subResp.UserSubscribe.VersionNo : 0L));
+            TaobaoRequest subReq = new TaobaoRequest()
+                .Set("nick", "tb_user_1")
+                .SetLong("lease_id", 1001L);
+            TaobaoResult<TaobaoAppstoreSubscribeGetUserSubscribe?> subResp = await fuwuLegacy.TaobaoAppstoreSubscribeGetAsync(subReq);
+            Console.WriteLine("facade=" + (subResp.Data != null ? subResp.Data.Status : "") + "|" + Convert.ToString(subResp.Data != null ? subResp.Data.VersionNo : 0L));
 
             // 4. Missing required parameter validation
             string valErr = "";
             try {
-                new TaobaoAppstoreSubscribeGetRequest().Validate();
+                await fuwuLegacy.TaobaoAppstoreSubscribeGetAsync(new TaobaoRequest());
             } catch (TaobaoException ex) {
                 valErr = ex.Code;
             }

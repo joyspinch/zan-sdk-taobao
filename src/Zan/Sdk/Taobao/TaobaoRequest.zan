@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using Zan.Json;
+
+namespace Zan.Sdk.Taobao;
+
+// 淘宝开放平台 TOP 通用请求累加器（收敛键值参数、多媒体文件与必填项预检，取代近 400 个单接口 Request 包装文件）。
+public class TaobaoRequest {
+    private Dictionary<string, string> fields = new Dictionary<string, string>();
+    private Dictionary<string, TaobaoFileItem> files = new Dictionary<string, TaobaoFileItem>();
+
+    public TaobaoRequest Set(string key, string val) {
+        if (key != null && key.Length > 0 && val != null) {
+            if (this.fields.ContainsKey(key)) { this.fields[key] = val; }
+            else { this.fields.Add(key, val); }
+        }
+        return this;
+    }
+
+    public TaobaoRequest SetLong(string key, long val) {
+        return this.Set(key, Convert.ToString(val));
+    }
+
+    public TaobaoRequest SetInt(string key, int val) {
+        return this.Set(key, Convert.ToString(val));
+    }
+
+    public TaobaoRequest SetBool(string key, bool val) {
+        return this.Set(key, val ? "true" : "false");
+    }
+
+    public TaobaoRequest SetDouble(string key, double val) {
+        return this.Set(key, Convert.ToString(val));
+    }
+
+    public TaobaoRequest SetJson(string key, JsonValue val) {
+        if (val != null) { this.Set(key, val.ToJson()); }
+        return this;
+    }
+
+    public TaobaoRequest SetLongList(string key, List<long> values) {
+        if (values != null) { this.Set(key, TaobaoJson.JoinLongList(values)); }
+        return this;
+    }
+
+    public TaobaoRequest SetStringList(string key, List<string> values) {
+        if (values != null) { this.Set(key, TaobaoJson.JoinStringList(values)); }
+        return this;
+    }
+
+    public TaobaoRequest SetBoolList(string key, List<bool> values) {
+        if (values != null) { this.Set(key, TaobaoJson.JoinBoolList(values)); }
+        return this;
+    }
+
+    public TaobaoRequest AddFile(string key, TaobaoFileItem item) {
+        if (key != null && key.Length > 0 && item != null) {
+            if (this.files.ContainsKey(key)) { this.files[key] = item; }
+            else { this.files.Add(key, item); }
+        }
+        return this;
+    }
+
+    public void Require(string key) {
+        if (!this.fields.ContainsKey(key)) {
+            throw new TaobaoException("client.invalidArguments", "缺少必填参数: " + key, 0, "");
+        }
+    }
+
+    public void RequireFile(string key) {
+        if (!this.files.ContainsKey(key)) {
+            throw new TaobaoException("client.invalidArguments", "缺少必填文件参数: " + key, 0, "");
+        }
+    }
+
+    public Dictionary<string, string> BuildParameters() { return this.fields; }
+    public Dictionary<string, TaobaoFileItem> BuildFiles() { return this.files; }
+}
