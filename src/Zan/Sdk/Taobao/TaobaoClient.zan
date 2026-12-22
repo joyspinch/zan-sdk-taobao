@@ -1,14 +1,18 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using System.Threading;
 using Zan.Net.External;
 using Zan.Net.Http;
 using Zan.Net.Http.Client;
-using System.Text;
-using System.Threading;
 using Zan.Sdk.Core.Http;
 
 namespace Zan.Sdk.Taobao;
 
-// 淘宝开放平台（TOP）异步客户端（支持 WithSession 多商家派生、连接池复用、HMAC-SHA256/HMAC-MD5/MD5 签名与限流重试）。
+// 淘宝开放平台（TOP）异步客户端：
+// 基于 zan-sdk-core SdkTransport 实现 WithSession 多商家共享热连接池（配置变更写时分离）、
+// Session 过期单次自动刷新重放、请求追踪钩子、HMAC-SHA256/HMAC-MD5/MD5 签名与限流退避重试。
 public class TaobaoClient : IDisposable {
     public static const string ProductionGateway = "https://eco.taobao.com/router/rest";
     public static const string SandboxGateway = "https://gw.api.tbsandbox.com/router/rest";
@@ -21,20 +25,12 @@ public class TaobaoClient : IDisposable {
     private string session;
     private string targetAppKey;
     private string signMethod;
-    private string serverHost;
-    private int serverPort;
     private string serverPath;
-    private bool useTls;
     private string batchPathOverride;
     private bool simplify;
-    private int timeoutMs;
-    private bool timeoutCustomized;
-    private int maxRetries;
     private int tzOffsetMinutes;
-    private bool plainHttp;
-    private ExternalCallPolicy policy;
     private Dictionary<string, string> sharedSystemParams;
-    private SdkHttpPool httpPool;
+    private SdkTransport transport;
 
     public TaobaoClient(string appKey, string appSecret)
         : this(appKey, appSecret, TaobaoClient.ProductionGateway, ExternalCallPolicy.Default()) {}
@@ -47,53 +43,58 @@ public class TaobaoClient : IDisposable {
         this.session = "";
         this.targetAppKey = "";
         this.signMethod = TaobaoSign.SignMethodHmacSha256;
-        this.simplify = true;
-        this.timeoutMs = 30000;
-        this.timeoutCustomized = false;
-        this.maxRetries = 2;
-        this.tzOffsetMinutes = 480;
-        this.plainHttp = false;
+        this.serverPath = "/router/rest";
         this.batchPathOverride = "";
+        this.simplify = true;
+        this.tzOffsetMinutes = 480;
         this.sharedSystemParams = new Dictionary<string, string>();
-        this.httpPool = new SdkHttpPool();
+        this.transport = new SdkTransport("eco.taobao.com", 443, true, 30000, 2, 500);
         this.WithCallPolicy(policy);
         this.Server(gatewayUrl == null || gatewayUrl.Length == 0 ? TaobaoClient.ProductionGateway : gatewayUrl);
     }
 
+    private TaobaoClient(TaobaoClient parent, string derivedSession) {
+        this.appKey = parent.appKey;
+        this.appSecret = parent.appSecret;
+        this.session = derivedSession;
+        this.targetAppKey = parent.targetAppKey;
+        this.signMethod = parent.signMethod;
+        this.serverPath = parent.serverPath;
+        this.batchPathOverride = parent.batchPathOverride;
+        this.simplify = parent.simplify;
+        this.tzOffsetMinutes = parent.tzOffsetMinutes;
+        this.sharedSystemParams = TaobaoClient.CopyDict(parent.sharedSystemParams);
+        this.transport = parent.transport.ForkSession();
+    }
+
     public void Dispose() {
-        this.httpPool.Dispose();
+        this.transport.Dispose();
     }
 
     public string AppKey { get { return this.appKey; } }
     public string Session { get { return this.session; } }
     public bool IsSimplify { get { return this.simplify; } }
+    public SdkHttpPool ConnectionPool { get { return this.transport.Pool; } }
 
     public TaobaoClient SetSession(string session) {
         this.session = session == null ? "" : session;
         return this;
     }
 
-    // 派生携带独立商家 session 的轻量会话实例，共享底层应用配置与策略。
+    // 派生携带独立商家 session 的轻量会话实例：默认共享父级热连接池，配置变更时自动写时分离。
     public TaobaoClient WithSession(string session) {
         TaobaoClient.RequireValue(session, "session");
-        TaobaoClient copy = new TaobaoClient(this.appKey, this.appSecret);
-        copy.session = session;
-        copy.targetAppKey = this.targetAppKey;
-        copy.signMethod = this.signMethod;
-        copy.serverHost = this.serverHost;
-        copy.serverPort = this.serverPort;
-        copy.serverPath = this.serverPath;
-        copy.useTls = this.useTls;
-        copy.batchPathOverride = this.batchPathOverride;
-        copy.simplify = this.simplify;
-        copy.timeoutMs = this.timeoutMs;
-        copy.timeoutCustomized = this.timeoutCustomized;
-        copy.maxRetries = this.maxRetries;
-        copy.tzOffsetMinutes = this.tzOffsetMinutes;
-        copy.plainHttp = this.plainHttp;
-        copy.policy = this.policy;
-        copy.sharedSystemParams = TaobaoClient.CopyDict(this.sharedSystemParams);
-        return copy;
+        return new TaobaoClient(this, session);
+    }
+
+    public TaobaoClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.SetTokenRefresher(refresher);
+        return this;
+    }
+
+    public TaobaoClient WithTrace(SdkRequestTraceFn traceFn) {
+        this.transport.SetTrace(traceFn);
+        return this;
     }
 
     public TaobaoClient Server(string gatewayUrl) {
@@ -104,11 +105,8 @@ public class TaobaoClient : IDisposable {
         if (!target.IsTls() && !target.IsLoopback()) {
             throw new TaobaoException("client.invalidGateway", "非环回地址必须使用 HTTPS 网关", 0, "");
         }
-        this.serverHost = target.Host();
-        this.serverPort = target.Port();
         this.serverPath = target.Path();
-        this.useTls = target.IsTls();
-        this.httpPool.Invalidate();
+        this.transport.SetEndpoint(target.Host(), target.Port(), target.IsTls());
         return this;
     }
 
@@ -164,22 +162,17 @@ public class TaobaoClient : IDisposable {
     }
 
     public TaobaoClient Timeout(int ms) {
-        if (ms > 0) {
-            this.timeoutMs = ms;
-            this.timeoutCustomized = true;
-            this.httpPool.Invalidate();
-        }
+        this.transport.SetTimeout(ms);
         return this;
     }
 
     public TaobaoClient MaxRetries(int count) {
-        this.maxRetries = count < 0 ? 0 : count;
+        this.transport.SetMaxRetries(count);
         return this;
     }
 
     public TaobaoClient PlainHttpMode() {
-        this.plainHttp = true;
-        this.httpPool.Invalidate();
+        this.transport.SetPlainHttp(true);
         return this;
     }
 
@@ -204,11 +197,10 @@ public class TaobaoClient : IDisposable {
 
     public TaobaoClient WithCallPolicy(ExternalCallPolicy callPolicy) {
         ExternalCallPolicy next = callPolicy == null ? ExternalCallPolicy.Default() : callPolicy;
-        if (next.MaxRedirects() != 0 || next.RetryAttempts() != 0) {
+        if (!SdkTransport.IsSignedCallPolicyValid(next)) {
             throw new TaobaoException("client.invalidPolicy", "淘宝 TOP 请求需要关闭重定向和传输层自动重试", 0, "");
         }
-        this.policy = next;
-        this.httpPool.Invalidate();
+        this.transport.SetCallPolicy(next);
         return this;
     }
 
@@ -231,46 +223,48 @@ public class TaobaoClient : IDisposable {
         TaobaoClient.RequireValue(apiMethod, "method");
         this.EnsurePolicyAndTarget();
 
-        string effectiveSession = (session != null && session.Length > 0) ? session : this.session;
+        bool usingClientSession = session == null || session.Length == 0;
+        string effectiveSession = usingClientSession ? this.session : session;
         string effectiveTarget = (targetAppKeyOverride != null && targetAppKeyOverride.Length > 0)
             ? targetAppKeyOverride
             : this.targetAppKey;
 
+        Dictionary<string, string> bizParams = TaobaoClient.CleanDict(parameters);
+        foreach (string ck in bizParams) {
+            if (TaobaoClient.IsReservedSystemKey(ck)) {
+                throw new TaobaoException("client.invalidArguments", "业务参数不能与系统保留字段冲突: " + ck, 0, "");
+            }
+        }
+
         int attempt = 0;
+        bool refreshedSession = false;
         while (true) {
             Dictionary<string, string> sysParams = this.BuildSystemParams(apiMethod, effectiveSession, effectiveTarget);
-            Dictionary<string, string> bizParams = TaobaoClient.CleanDict(parameters);
-            List<string> checkKeys = bizParams.Keys;
-            for (int ci = 0; ci < checkKeys.Count; ci = ci + 1) {
-                if (TaobaoClient.IsReservedSystemKey(checkKeys[ci])) {
-                    throw new TaobaoException("client.invalidArguments", "业务参数不能与系统保留字段冲突: " + checkKeys[ci], 0, "");
-                }
-            }
-
             Dictionary<string, string> signParams = TaobaoClient.CopyDict(sysParams);
             TaobaoClient.PutAll(signParams, bizParams);
             sysParams.Add("sign", TaobaoSign.Compute(signParams, this.appSecret, this.signMethod));
-
             string reqPath = TaobaoSign.BuildUrlWithQuery(this.serverPath, sysParams);
 
+            long startMs = Stopwatch.GetMilliseconds();
+            int sc = 0;
             try {
-                HttpResponse response;
-                using (SdkHttpLease lease = this.AcquireHttpLease()) {
+                bool targetTls = this.transport.UseTls && !this.transport.IsPlainHttp;
+                using (SdkHttpLease lease = this.transport.AcquireLease(this.transport.Host, this.transport.Port, targetTls)) {
                     HttpClient http = lease.Client;
-                    this.ApplyHeaders(http, headers);
+                    SdkTransport.ApplyHeaders(http, headers);
+                    HttpResponse response;
                     if (files != null && files.Count > 0) {
                         TaobaoMultipart mp = new TaobaoMultipart();
-                        List<string> bKeys = bizParams.Keys;
-                        for (int i = 0; i < bKeys.Count; i = i + 1) {
-                            string k = bKeys[i];
-                            mp.AddField(k, bizParams[k]);
+                        foreach (string k in bizParams) {
+                            string bv = "";
+                            if (bizParams.TryGetValue(k, out bv)) { mp.AddField(k, bv); }
                         }
-                        List<string> fKeys = files.Keys;
-                        for (int i = 0; i < fKeys.Count; i = i + 1) {
-                            string fk = fKeys[i];
-                            mp.AddFile(fk, files[fk]);
+                        foreach (string fk in files) {
+                            TaobaoFileItem fi = null;
+                            if (files.TryGetValue(fk, out fi) && fi != null) { mp.AddFile(fk, fi); }
                         }
-                        int maxReq = this.policy.MaxRequestBytes();
+                        ExternalCallPolicy pol = this.transport.CallPolicy;
+                        int maxReq = pol != null ? pol.MaxRequestBytes() : 0;
                         int mpLimit = (maxReq > 0 && maxReq < 64 * 1024 * 1024) ? maxReq : (64 * 1024 * 1024);
                         byte[] bodyBytes = mp.Body(mpLimit);
                         http.SetHeader("Content-Type", mp.ContentType());
@@ -292,7 +286,6 @@ public class TaobaoClient : IDisposable {
                     if (response == null) {
                         throw new TaobaoException("client.networkError", "淘宝网关未返回 HTTP 响应", 0, "");
                     }
-                    int sc = 0;
                     string rb = "";
                     using (response) {
                         sc = response.statusCode;
@@ -302,15 +295,27 @@ public class TaobaoClient : IDisposable {
                         throw new TaobaoException("client.networkError", "淘宝网关未返回 HTTP 响应", 0, "");
                     }
                     lease.MarkHealthy();
-                    return TaobaoResponse.Parse(sc, rb, this.simplify);
+                    TaobaoResponse parsed = TaobaoResponse.Parse(sc, rb, this.simplify);
+                    this.transport.EmitTrace("POST", apiMethod, sc, Stopwatch.GetMilliseconds() - startMs, attempt, "");
+                    return parsed;
                 }
             } catch (TaobaoException e) {
-                if (!e.IsRateLimited || attempt >= this.maxRetries) {
+                this.transport.EmitTrace("POST", apiMethod, sc, Stopwatch.GetMilliseconds() - startMs, attempt, e.Code);
+                if (e.IsSessionExpired && !refreshedSession) {
+                    refreshedSession = true;
+                    string nextSess = await this.transport.TryRefreshTokenOnceAsync(effectiveSession);
+                    if (nextSess.Length > 0) {
+                        effectiveSession = nextSess;
+                        if (usingClientSession) { this.session = nextSess; }
+                        continue;
+                    }
+                }
+                if (!e.IsRateLimited || attempt >= this.transport.MaxRetries) {
                     throw e;
                 }
             }
             attempt = attempt + 1;
-            await Task.Delay(attempt * 500);
+            await this.transport.DelayBackoffAsync(attempt);
         }
     }
 
@@ -395,15 +400,18 @@ public class TaobaoClient : IDisposable {
             sysParams.Add("sign", TaobaoSign.ComputeWithBody(sysParams, apiBody, this.appSecret, this.signMethod));
             string reqPath = TaobaoSign.BuildUrlWithQuery(batchPath, sysParams);
 
+            long startMs = Stopwatch.GetMilliseconds();
+            int sc = 0;
             try {
-                HttpResponse response;
-                using (SdkHttpLease lease = this.AcquireHttpLease()) {
+                bool targetTls = this.transport.UseTls && !this.transport.IsPlainHttp;
+                using (SdkHttpLease lease = this.transport.AcquireLease(this.transport.Host, this.transport.Port, targetTls)) {
                     HttpClient http = lease.Client;
-                    this.ApplyHeaders(http, batch.HeaderParams);
+                    SdkTransport.ApplyHeaders(http, batch.HeaderParams);
                     if (separator != TaobaoClient.DefaultBatchSplit) {
                         http.SetHeader("top-api-separator", separator);
                     }
                     http.SetHeader("Content-Type", "text/plain;charset=utf-8");
+                    HttpResponse response;
                     try {
                         response = await http.SendAsync("POST", reqPath, apiBody);
                     } catch (Exception e) {
@@ -412,7 +420,6 @@ public class TaobaoClient : IDisposable {
                     if (response == null) {
                         throw new TaobaoException("client.networkError", "淘宝批量网关未返回 HTTP 响应", 0, "");
                     }
-                    int sc = 0;
                     string rb = "";
                     using (response) {
                         sc = response.statusCode;
@@ -422,46 +429,32 @@ public class TaobaoClient : IDisposable {
                         throw new TaobaoException("client.networkError", "淘宝批量网关未返回 HTTP 响应", 0, "");
                     }
                     lease.MarkHealthy();
-                    return TaobaoBatchResponse.Parse(
+                    TaobaoBatchResponse parsed = TaobaoBatchResponse.Parse(
                         sc, rb, separator, batch.Items.Count, this.simplify);
+                    this.transport.EmitTrace("POST", batchPath, sc, Stopwatch.GetMilliseconds() - startMs, attempt, "");
+                    return parsed;
                 }
             } catch (TaobaoException e) {
-                if (!e.IsRateLimited || attempt >= this.maxRetries) {
+                this.transport.EmitTrace("POST", batchPath, sc, Stopwatch.GetMilliseconds() - startMs, attempt, e.Code);
+                if (!e.IsRateLimited || attempt >= this.transport.MaxRetries) {
                     throw e;
                 }
             }
             attempt = attempt + 1;
-            await Task.Delay(attempt * 500);
+            await this.transport.DelayBackoffAsync(attempt);
         }
     }
 
     private void EnsurePolicyAndTarget() {
-        if (this.policy.MaxRedirects() != 0 || this.policy.RetryAttempts() != 0) {
+        ExternalCallPolicy pol = this.transport.CallPolicy != null
+            ? this.transport.CallPolicy
+            : ExternalCallPolicy.Default();
+        if (!SdkTransport.IsSignedCallPolicyValid(pol)) {
             throw new TaobaoException("client.invalidPolicy", "淘宝 TOP 请求需要关闭重定向和传输层自动重试", 0, "");
         }
-        bool effectiveTls = this.useTls && !this.plainHttp;
-        if (!effectiveTls && (!ExternalTargetPolicy.IsLoopback(this.serverHost) || !this.policy.AllowsLoopback() || (!this.plainHttp && !this.policy.AllowsHttp()))) {
+        bool effectiveTls = this.transport.UseTls && !this.transport.IsPlainHttp;
+        if (!effectiveTls && (!ExternalTargetPolicy.IsLoopback(this.transport.Host) || !pol.AllowsLoopback() || (!this.transport.IsPlainHttp && !pol.AllowsHttp()))) {
             throw new TaobaoException("client.invalidGateway", "请提供 HTTPS 网关地址，或使用 PlainHttpMode 并放行环回策略", 0, "");
-        }
-    }
-
-    private SdkHttpLease AcquireHttpLease() {
-        ExternalCallPolicy effectivePolicy = this.timeoutCustomized
-            ? SdkHttpPolicy.CloneWithTimeout(this.policy, this.timeoutMs)
-            : this.policy;
-        return this.httpPool.Acquire(this.serverHost, this.serverPort,
-            this.useTls && !this.plainHttp, this.timeoutMs, effectivePolicy);
-    }
-
-    private void ApplyHeaders(HttpClient http, Dictionary<string, string>? headers) {
-        if (headers == null) { return; }
-        List<string> keys = headers.Keys;
-        for (int i = 0; i < keys.Count; i = i + 1) {
-            string k = keys[i];
-            string v = headers[k];
-            if (k != null && k.Length > 0 && v != null) {
-                http.SetHeader(k, v);
-            }
         }
     }
 
@@ -508,12 +501,12 @@ public class TaobaoClient : IDisposable {
     private static Dictionary<string, string> CleanDict(Dictionary<string, string>? src) {
         Dictionary<string, string> dst = new Dictionary<string, string>();
         if (src == null) { return dst; }
-        List<string> keys = src.Keys;
-        for (int i = 0; i < keys.Count; i = i + 1) {
-            string k = keys[i];
-            string v = src[k];
-            if (k != null && k.Length > 0 && v != null) {
-                dst.Add(k, v);
+        foreach (string k in src) {
+            if (k != null && k.Length > 0) {
+                string v = null;
+                if (src.TryGetValue(k, out v) && v != null) {
+                    dst.Add(k, v);
+                }
             }
         }
         return dst;
@@ -522,25 +515,26 @@ public class TaobaoClient : IDisposable {
     private static Dictionary<string, string> CopyDict(Dictionary<string, string>? src) {
         Dictionary<string, string> dst = new Dictionary<string, string>();
         if (src == null) { return dst; }
-        List<string> keys = src.Keys;
-        for (int i = 0; i < keys.Count; i = i + 1) {
-            string k = keys[i];
-            dst.Add(k, src[k]);
+        foreach (string k in src) {
+            string v = null;
+            if (src.TryGetValue(k, out v)) {
+                dst.Add(k, v);
+            }
         }
         return dst;
     }
 
     private static void PutAll(Dictionary<string, string> dst, Dictionary<string, string>? src) {
         if (src == null) { return; }
-        List<string> keys = src.Keys;
-        for (int i = 0; i < keys.Count; i = i + 1) {
-            string k = keys[i];
-            string v = src[k];
-            if (k != null && k.Length > 0 && v != null) {
-                if (dst.ContainsKey(k)) {
-                    dst[k] = v;
-                } else {
-                    dst.Add(k, v);
+        foreach (string k in src) {
+            if (k != null && k.Length > 0) {
+                string v = null;
+                if (src.TryGetValue(k, out v) && v != null) {
+                    if (dst.ContainsKey(k)) {
+                        dst[k] = v;
+                    } else {
+                        dst.Add(k, v);
+                    }
                 }
             }
         }

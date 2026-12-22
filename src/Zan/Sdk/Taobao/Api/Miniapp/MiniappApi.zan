@@ -25,12 +25,7 @@ public class MiniappApi {
         request.Require("env");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.miniapp.cloud.function.invoke", request.BuildParameters(), request.BuildFiles(), "");
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "data", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "data", "");
     }
 
     public async TaobaoResult<string> TaobaoMiniappCloudFunctionInvokeAsync(string session, TaobaoRequest request) {
@@ -40,12 +35,7 @@ public class MiniappApi {
         request.Require("env");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.miniapp.cloud.function.invoke", request.BuildParameters(), request.BuildFiles(), session);
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "data", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "data", "");
     }
 
     public async TaobaoResponse TaobaoMiniappCloudFunctionInvokeRawAsync(TaobaoRequest request, string session = "") {
@@ -63,15 +53,7 @@ public class MiniappApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.miniapp.userInfo.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoMiniappUserInfoGetResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoMiniappUserInfoGetResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoMiniappUserInfoGetResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoMiniappUserInfoGetResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoMiniappUserInfoGetResult?> TaobaoMiniappUserInfoGetAsync(string session, TaobaoRequest request) {
@@ -79,15 +61,7 @@ public class MiniappApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.miniapp.userInfo.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoMiniappUserInfoGetResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoMiniappUserInfoGetResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoMiniappUserInfoGetResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoMiniappUserInfoGetResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoMiniappUserInfoGetRawAsync(TaobaoRequest request, string session = "") {
@@ -103,15 +77,7 @@ public class MiniappApi {
         request.Require("code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.openlink.session.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoOpenlinkSessionGetResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoOpenlinkSessionGetResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoOpenlinkSessionGetResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoOpenlinkSessionGetResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoOpenlinkSessionGetResult?> TaobaoOpenlinkSessionGetAsync(string session, TaobaoRequest request) {
@@ -119,15 +85,7 @@ public class MiniappApi {
         request.Require("code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.openlink.session.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoOpenlinkSessionGetResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoOpenlinkSessionGetResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoOpenlinkSessionGetResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoOpenlinkSessionGetResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoOpenlinkSessionGetRawAsync(TaobaoRequest request, string session = "") {

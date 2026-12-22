@@ -647,7 +647,7 @@ def zan_type_for_model(f: FieldSpec) -> tuple[str, str]:
         return ("List<string>", "new List<string>()")
     if f.kind == "struct":
         tname = sanitize_ident(f.base_type, True)
-        return (tname + "?", "null")
+        return (tname, "null")
     if f.kind == "struct_list":
         tname = sanitize_ident(f.base_type, True)
         return ("List<" + tname + ">", "new List<" + tname + ">()")
@@ -952,11 +952,27 @@ def emit_standalone_struct_file(module: str, spec: ClassSpec, model_names: set[s
     return "\n".join(lines) + "\n"
 
 
+def to_snake_json(s: str) -> str:
+    out = []
+    for i, ch in enumerate(s):
+        if "A" <= ch <= "Z":
+            if i > 0:
+                prev = s[i - 1]
+                prev_lower_or_digit = ("a" <= prev <= "z") or ("0" <= prev <= "9")
+                next_lower = (i + 1 < len(s)) and ("a" <= s[i + 1] <= "z")
+                if prev_lower_or_digit or ("A" <= prev <= "Z" and next_lower):
+                    if out and out[-1] != "_":
+                        out.append("_")
+            out.append(ch.lower())
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def emit_model_class(cls_name: str, fields: list[FieldSpec], is_response: bool) -> list[str]:
     lines: list[str] = [f"public class {cls_name} {{"]
     used_names = set(MODEL_RESERVED_FIELDS)
     used_names.add(cls_name)
-    resolved_fields: list[tuple[FieldSpec, str, str]] = []
 
     for f in fields:
         fname = f.prop_name
@@ -966,65 +982,12 @@ def emit_model_class(cls_name: str, fields: list[FieldSpec], is_response: bool) 
         zty, dflt = zan_type_for_model(f)
         if f.comment:
             lines.append(f"    // {f.comment}")
+        if f.wire_name and fname != f.wire_name and to_snake_json(fname) != f.wire_name:
+            lines.append(f'    [JsonProperty("{f.wire_name}")]')
         lines.append(f"    public {zty} {fname} = {dflt};")
-        resolved_fields.append((f, fname, zty))
 
     if is_response:
-        lines.append("    public TaobaoResponse? Raw = null;")
-        lines.append("")
-        lines.append(f"    public static {cls_name} FromResponse(TaobaoResponse raw) {{")
-        lines.append(f"        {cls_name} result = (raw != null && raw.Data != null && raw.Data.IsObject())")
-        lines.append(f"            ? {cls_name}.FromJson(raw.Data)")
-        lines.append(f"            : new {cls_name}();")
-        lines.append("        result.Raw = raw;")
-        lines.append("        return result;")
-        lines.append("    }")
-
-    lines.append("")
-    lines.append(f"    public static {cls_name} FromJson(JsonValue? obj) {{")
-    lines.append(f"        {cls_name} item = new {cls_name}();")
-    lines.append("        if (obj == null || !obj.IsObject()) { return item; }")
-    for f, fname, zty in resolved_fields:
-        wire = f.wire_name
-        item_wire = f.item_wire
-        if f.kind == "scalar":
-            if f.base_type == "long":
-                lines.append(f'        item.{fname} = TaobaoJson.GetLong(obj, "{wire}", 0L);')
-            elif f.base_type == "int":
-                lines.append(f'        item.{fname} = TaobaoJson.GetInt(obj, "{wire}", 0);')
-            elif f.base_type == "bool":
-                lines.append(f'        item.{fname} = TaobaoJson.GetBool(obj, "{wire}", false);')
-            elif f.base_type == "double":
-                lines.append(f'        item.{fname} = TaobaoJson.GetDouble(obj, "{wire}", 0.0);')
-            else:
-                lines.append(f'        item.{fname} = TaobaoJson.GetString(obj, "{wire}", "");')
-        elif f.kind == "scalar_list":
-            arg_item = f', "{item_wire}"' if item_wire else ""
-            if f.base_type == "long":
-                lines.append(f'        item.{fname} = TaobaoJson.GetLongList(obj, "{wire}"{arg_item});')
-            elif f.base_type == "int":
-                lines.append(f'        item.{fname} = TaobaoJson.GetIntList(obj, "{wire}"{arg_item});')
-            elif f.base_type == "bool":
-                lines.append(f'        item.{fname} = TaobaoJson.GetBoolList(obj, "{wire}"{arg_item});')
-            elif f.base_type == "double":
-                lines.append(f'        item.{fname} = TaobaoJson.GetDoubleList(obj, "{wire}"{arg_item});')
-            else:
-                lines.append(f'        item.{fname} = TaobaoJson.GetStringList(obj, "{wire}"{arg_item});')
-        elif f.kind == "struct":
-            tname = sanitize_ident(f.base_type, True)
-            lines.append(f'        JsonValue? v_{fname} = TaobaoJson.GetValue(obj, "{wire}");')
-            lines.append(f"        if (v_{fname} != null && v_{fname}.IsObject()) {{")
-            lines.append(f"            item.{fname} = {tname}.FromJson(v_{fname});")
-            lines.append("        }")
-        elif f.kind == "struct_list":
-            tname = sanitize_ident(f.base_type, True)
-            arg_item = f', "{item_wire}"' if item_wire else ""
-            lines.append(f'        List<JsonValue> list_{fname} = TaobaoJson.GetJsonList(obj, "{wire}"{arg_item});')
-            lines.append(f"        for (int i = 0; i < list_{fname}.Count; i = i + 1) {{")
-            lines.append(f"            item.{fname}.Add({tname}.FromJson(list_{fname}[i]));")
-            lines.append("        }")
-    lines.append("        return item;")
-    lines.append("    }")
+        lines.append("    public TaobaoResponse Raw = null;")
     lines.append("}")
     return lines
 
@@ -1033,11 +996,11 @@ def emit_standalone_model_file(module: str, cls_name: str, fields: list[FieldSpe
     body = emit_model_class(cls_name, fields, is_response=is_response)
     body_text = "\n".join(body)
     usings: list[str] = []
-    if re.search(r"\b(List|Dictionary|Exception|Convert|DateTime)\b", body_text):
-        usings.append("using System;")
-    if re.search(r"\b(JsonValue|Json|JsonProperty)\b", body_text):
+    if "List<" in body_text:
+        usings.append("using System.Collections.Generic;")
+    if any(tok in body_text for tok in ("JsonValue", "JsonProperty")):
         usings.append("using Zan.Json;")
-    if re.search(r"\bTaobao[A-Za-z0-9_]*\b", body_text):
+    if "TaobaoResponse" in body_text:
         usings.append("using Zan.Sdk.Taobao;")
     lines: list[str] = ["// Generated by scripts/generate_catalog.py.", ""]
     if usings:
@@ -1065,6 +1028,8 @@ def emit_response_files(api: ApiSpec, emitted_models: set[str]) -> dict[str, str
 
 def emit_shared_domain_file(module: str, spec: ClassSpec, as_struct: bool, as_model: bool) -> str:
     cname = sanitize_ident(spec.name, True)
+    if as_model:
+        return emit_standalone_model_file(module, cname, spec.fields, is_response=False)
     lines: list[str] = [
         "// Generated by scripts/generate_catalog.py.",
         "",
@@ -1075,13 +1040,8 @@ def emit_shared_domain_file(module: str, spec: ClassSpec, as_struct: bool, as_mo
         f"namespace Zan.Sdk.Taobao.Api.{module};",
         "",
     ]
-    if as_model:
-        lines.extend(emit_model_class(cname, spec.fields, is_response=False))
     if as_struct:
-        # Shared domain used in request helper; if also emitted as model, only emit struct methods?
-        # Wait: in net-auto, check if any shared domain is used in BOTH Request and Response!
-        if not as_model:
-            lines.extend(emit_struct_class(ClassSpec(name=cname, fields=spec.fields), module))
+        lines.extend(emit_struct_class(ClassSpec(name=cname, fields=spec.fields), module, set()))
     return "\n".join(lines) + "\n"
 
 
@@ -1117,7 +1077,7 @@ def emit_module_api_file(module: str, apis: list[ApiSpec]) -> str:
         lines.append("        request.Validate();")
         lines.append("        TaobaoResponse raw = await this.client.CallAsync(")
         lines.append("            request.GetApiMethod(), request.BuildParameters(), request.BuildFiles(), \"\");")
-        lines.append(f"        return {resp_cls}.FromResponse(raw);")
+        lines.append(f"        return TaobaoResponse.BindModel<{resp_cls}>(raw);")
         lines.append("    }")
         lines.append("")
         lines.append(f"    public async {resp_cls} {method_name}(string session, {req_cls} request) {{")
@@ -1125,7 +1085,7 @@ def emit_module_api_file(module: str, apis: list[ApiSpec]) -> str:
         lines.append("        request.Validate();")
         lines.append("        TaobaoResponse raw = await this.client.CallAsync(")
         lines.append("            request.GetApiMethod(), request.BuildParameters(), request.BuildFiles(), session);")
-        lines.append(f"        return {resp_cls}.FromResponse(raw);")
+        lines.append(f"        return TaobaoResponse.BindModel<{resp_cls}>(raw);")
         lines.append("    }")
         lines.append("")
         lines.append(f"    public async TaobaoResponse {raw_method_name}({req_cls} request, string session = \"\") {{")

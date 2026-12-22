@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Taobao;
 
@@ -20,6 +22,42 @@ public class TaobaoResponse {
 
     public string DataJson {
         get { return this.Data == null ? "null" : this.Data.ToJson(); }
+    }
+
+    // 零二次序列化直接绑定当前响应 Data 节点。
+    public T Bind<T>() {
+        return SdkEnvelope.Bind<T>(this.Data);
+    }
+
+    // 绑定强类型业务响应模型并自动回填模型上的 `Raw` 字段（替代各 Response 类手写 FromResponse）。
+    public static T BindModel<T>(TaobaoResponse? raw) {
+        return SdkEnvelope.BindObjectWithRaw<T, TaobaoResponse>(raw != null ? raw.Data : null, raw);
+    }
+
+    // 提取响应 Data 指定列表子键（自动兼容 TOP simplify 与非精简 XML 单键数组包裹）并零重解析绑定为 List<T>。
+    public static List<T> BindList<T>(TaobaoResponse? raw, string key, string itemKey = "") {
+        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
+            JsonValue? arr = TaobaoJson.GetArray(raw.Data, key, itemKey);
+            if (arr != null) {
+                return SdkEnvelope.BindArray<T>(arr);
+            }
+        }
+        return new List<T>();
+    }
+
+    public static TaobaoResult<T?> BindObjectResult<T>(TaobaoResponse? raw, string key) {
+        T? val = default(T?);
+        if (raw != null && raw.Data != null && raw.Data.IsObject() && key != null && key.Length > 0) {
+            JsonValue? inner = raw.Data.Get(key);
+            if (inner != null && (inner.IsObject() || inner.IsString())) {
+                val = Json.Bind<T>((JsonValue)inner);
+            }
+        }
+        return TaobaoResult<T?>.Wrap(raw, val);
+    }
+
+    public static TaobaoResult<List<T>> BindListResult<T>(TaobaoResponse? raw, string key, string itemKey = "") {
+        return TaobaoResult<List<T>>.Wrap(raw, TaobaoResponse.BindList<T>(raw, key, itemKey));
     }
 
     public static TaobaoResponse Parse(int statusCode, string body) {

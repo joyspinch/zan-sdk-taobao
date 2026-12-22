@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using Zan.Json;
 
 namespace Zan.Sdk.Taobao;
 
-// 淘宝开放平台统一泛型分页响应信封（收敛各子域重复的列表 + 总数/页码分页响应包装类）。
+// 淘宝开放平台统一泛型分页响应信封（收敛列表解包与总数/页码/has_next 元信息提取）。
 public class TaobaoPage<T> {
     public List<T> Items = new List<T>();
     public long TotalResults = 0L;
@@ -11,7 +12,7 @@ public class TaobaoPage<T> {
     public bool HasNext = false;
     public TaobaoResponse? Raw = null;
 
-    public static TaobaoPage<T> Wrap(TaobaoResponse raw, List<T> items, long total, long pageNum = 0L, long pageSize = 0L, bool hasNext = false) {
+    public static TaobaoPage<T> Wrap(TaobaoResponse? raw, List<T> items, long total, long pageNum = 0L, long pageSize = 0L, bool hasNext = false) {
         TaobaoPage<T> p = new TaobaoPage<T>();
         p.Raw = raw;
         p.Items = items == null ? new List<T>() : items;
@@ -20,5 +21,38 @@ public class TaobaoPage<T> {
         p.PageSize = pageSize;
         p.HasNext = hasNext;
         return p;
+    }
+
+    public static TaobaoPage<T> Bind(TaobaoResponse? raw, string listKey, string totalKey = "total_results") {
+        JsonValue? data = raw != null ? raw.Data : null;
+        return TaobaoPage<T>.Wrap(
+            raw,
+            TaobaoResponse.BindList<T>(raw, listKey),
+            TaobaoJson.GetLong(data, totalKey, 0L),
+            0L,
+            0L,
+            false);
+    }
+
+    public static TaobaoPage<T> BindHasNext(TaobaoResponse? raw, string listKey, string hasNextKey = "has_next") {
+        JsonValue? data = raw != null ? raw.Data : null;
+        return TaobaoPage<T>.Wrap(
+            raw,
+            TaobaoResponse.BindList<T>(raw, listKey),
+            0L,
+            0L,
+            0L,
+            TaobaoJson.GetBool(data, hasNextKey, false));
+    }
+
+    public static TaobaoPage<T> BindPaged(TaobaoResponse? raw, string listKey, string totalKey, string pageNumKey, string pageSizeKey) {
+        JsonValue? data = raw != null ? raw.Data : null;
+        return TaobaoPage<T>.Wrap(
+            raw,
+            TaobaoResponse.BindList<T>(raw, listKey),
+            TaobaoJson.GetLong(data, totalKey, 0L),
+            TaobaoJson.GetLong(data, pageNumKey, 0L),
+            TaobaoJson.GetLong(data, pageSizeKey, 0L),
+            false);
     }
 }

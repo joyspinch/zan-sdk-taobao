@@ -23,15 +23,7 @@ public class TmcApi {
         request.Require("group_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.tmc.queue.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoTmcQueueGetTmcQueueInfo> dataVal = new List<TaobaoTmcQueueGetTmcQueueInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Datas = TaobaoJson.GetJsonList(obj, "datas");
-            for (int i = 0; i < list_Datas.Count; i = i + 1) {
-            dataVal.Add(TaobaoTmcQueueGetTmcQueueInfo.FromJson(list_Datas[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoTmcQueueGetTmcQueueInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoTmcQueueGetTmcQueueInfo>(raw, "datas");
     }
 
     public async TaobaoResult<List<TaobaoTmcQueueGetTmcQueueInfo>> TaobaoTmcQueueGetAsync(string session, TaobaoRequest request) {
@@ -39,15 +31,7 @@ public class TmcApi {
         request.Require("group_name");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.tmc.queue.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoTmcQueueGetTmcQueueInfo> dataVal = new List<TaobaoTmcQueueGetTmcQueueInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Datas = TaobaoJson.GetJsonList(obj, "datas");
-            for (int i = 0; i < list_Datas.Count; i = i + 1) {
-            dataVal.Add(TaobaoTmcQueueGetTmcQueueInfo.FromJson(list_Datas[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoTmcQueueGetTmcQueueInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoTmcQueueGetTmcQueueInfo>(raw, "datas");
     }
 
     public async TaobaoResponse TaobaoTmcQueueGetRawAsync(TaobaoRequest request, string session = "") {
@@ -63,7 +47,7 @@ public class TmcApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.tmc.user.topics.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoTmcUserTopicsGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoTmcUserTopicsGetResponse>(raw);
     }
 
     public async TaobaoTmcUserTopicsGetResponse TaobaoTmcUserTopicsGetAsync(string session, TaobaoRequest request) {
@@ -71,7 +55,7 @@ public class TmcApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.tmc.user.topics.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoTmcUserTopicsGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoTmcUserTopicsGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoTmcUserTopicsGetRawAsync(TaobaoRequest request, string session = "") {

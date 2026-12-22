@@ -23,12 +23,7 @@ public class FenxiaoDealerApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.agree", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderAgreeAsync(string session, TaobaoRequest request) {
@@ -36,12 +31,7 @@ public class FenxiaoDealerApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.agree", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderAgreeRawAsync(TaobaoRequest request, string session = "") {
@@ -59,12 +49,7 @@ public class FenxiaoDealerApi {
         request.Require("reason_detail");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.close", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderCloseAsync(string session, TaobaoRequest request) {
@@ -74,12 +59,7 @@ public class FenxiaoDealerApi {
         request.Require("reason_detail");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.close", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderCloseRawAsync(TaobaoRequest request, string session = "") {
@@ -97,12 +77,7 @@ public class FenxiaoDealerApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.create", request.BuildParameters(), request.BuildFiles(), "");
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "dealer_order_id", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "dealer_order_id", 0L);
     }
 
     public async TaobaoResult<long> TaobaoFenxiaoDealerRequisitionorderCreateAsync(string session, TaobaoRequest request) {
@@ -110,12 +85,7 @@ public class FenxiaoDealerApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.create", request.BuildParameters(), request.BuildFiles(), session);
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "dealer_order_id", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "dealer_order_id", 0L);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderCreateRawAsync(TaobaoRequest request, string session = "") {
@@ -133,7 +103,7 @@ public class FenxiaoDealerApi {
         request.Require("identity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Wrap(raw, TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "dealer_orders")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Bind(raw, "dealer_orders", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> TaobaoFenxiaoDealerRequisitionorderGetAsync(string session, TaobaoRequest request) {
@@ -143,7 +113,7 @@ public class FenxiaoDealerApi {
         request.Require("identity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Wrap(raw, TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "dealer_orders")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Bind(raw, "dealer_orders", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderGetRawAsync(TaobaoRequest request, string session = "") {
@@ -161,15 +131,7 @@ public class FenxiaoDealerApi {
         request.Require("dealer_order_ids");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.query", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> dataVal = new List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_DealerOrders = TaobaoJson.GetJsonList(obj, "dealer_orders");
-            for (int i = 0; i < list_DealerOrders.Count; i = i + 1) {
-            dataVal.Add(TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJson(list_DealerOrders[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>(raw, "dealer_orders");
     }
 
     public async TaobaoResult<List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>> TaobaoFenxiaoDealerRequisitionorderQueryAsync(string session, TaobaoRequest request) {
@@ -177,15 +139,7 @@ public class FenxiaoDealerApi {
         request.Require("dealer_order_ids");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.query", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> dataVal = new List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_DealerOrders = TaobaoJson.GetJsonList(obj, "dealer_orders");
-            for (int i = 0; i < list_DealerOrders.Count; i = i + 1) {
-            dataVal.Add(TaobaoFenxiaoDealerRequisitionorderGetDealerOrder.FromJson(list_DealerOrders[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>(raw, "dealer_orders");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -202,12 +156,7 @@ public class FenxiaoDealerApi {
         request.Require("supplier_memo_flag");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.remark.update", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderRemarkUpdateAsync(string session, TaobaoRequest request) {
@@ -216,12 +165,7 @@ public class FenxiaoDealerApi {
         request.Require("supplier_memo_flag");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.dealer.requisitionorder.remark.update", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderRemarkUpdateRawAsync(TaobaoRequest request, string session = "") {

@@ -25,15 +25,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.get.balance", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountGetBalanceTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetBalanceTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetBalanceTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?> TaobaoUniversalbpAccountGetBalanceAsync(string session, TaobaoRequest request) {
@@ -41,15 +33,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.get.balance", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountGetBalanceTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetBalanceTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetBalanceTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpAccountGetBalanceRawAsync(TaobaoRequest request, string session = "") {
@@ -65,15 +49,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.get.can.use.bizcode", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountGetCanUseBizcodeTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetCanUseBizcodeTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?> TaobaoUniversalbpAccountGetCanUseBizcodeAsync(string session, TaobaoRequest request) {
@@ -81,15 +57,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.get.can.use.bizcode", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountGetCanUseBizcodeTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetCanUseBizcodeTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpAccountGetCanUseBizcodeRawAsync(TaobaoRequest request, string session = "") {
@@ -105,15 +73,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.is.universal.user", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountIsUniversalUserTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountIsUniversalUserTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountIsUniversalUserTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?> TaobaoUniversalbpAccountIsUniversalUserAsync(string session, TaobaoRequest request) {
@@ -121,15 +81,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.account.is.universal.user", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountIsUniversalUserTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountIsUniversalUserTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountIsUniversalUserTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpAccountIsUniversalUserRawAsync(TaobaoRequest request, string session = "") {
@@ -145,15 +97,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.diagnose.highlight", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpDiagnoseHighlightTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpDiagnoseHighlightTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpDiagnoseHighlightTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?> TaobaoUniversalbpDiagnoseHighlightAsync(string session, TaobaoRequest request) {
@@ -161,15 +105,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.diagnose.highlight", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpDiagnoseHighlightTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpDiagnoseHighlightTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpDiagnoseHighlightTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpDiagnoseHighlightRawAsync(TaobaoRequest request, string session = "") {
@@ -185,15 +121,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.member.findbrandinfolist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpMemberFindbrandinfolistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpMemberFindbrandinfolistTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?> TaobaoUniversalbpMemberFindbrandinfolistAsync(string session, TaobaoRequest request) {
@@ -201,15 +129,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.member.findbrandinfolist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpMemberFindbrandinfolistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpMemberFindbrandinfolistTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpMemberFindbrandinfolistRawAsync(TaobaoRequest request, string session = "") {
@@ -225,15 +145,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.get.balance", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountGetBalanceTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetBalanceTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetBalanceTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?> TaobaoUniversalbpNewAccountGetBalanceAsync(string session, TaobaoRequest request) {
@@ -241,15 +153,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.get.balance", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountGetBalanceTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetBalanceTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetBalanceTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAccountGetBalanceRawAsync(TaobaoRequest request, string session = "") {
@@ -265,15 +169,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.get.can.use.bizcode", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountGetCanUseBizcodeTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetCanUseBizcodeTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?> TaobaoUniversalbpNewAccountGetCanUseBizcodeAsync(string session, TaobaoRequest request) {
@@ -281,15 +177,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.get.can.use.bizcode", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountGetCanUseBizcodeTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountGetCanUseBizcodeTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetCanUseBizcodeTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAccountGetCanUseBizcodeRawAsync(TaobaoRequest request, string session = "") {
@@ -305,15 +193,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.is.universal.user", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAccountIsUniversalUserTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountIsUniversalUserTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountIsUniversalUserTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?> TaobaoUniversalbpNewAccountIsUniversalUserAsync(string session, TaobaoRequest request) {
@@ -321,15 +201,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.account.is.universal.user", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAccountIsUniversalUserTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAccountIsUniversalUserTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAccountIsUniversalUserTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountIsUniversalUserTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAccountIsUniversalUserRawAsync(TaobaoRequest request, string session = "") {
@@ -345,15 +217,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.check.complete.scene", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain?> TaobaoUniversalbpNewCheckCompleteSceneAsync(string session, TaobaoRequest request) {
@@ -361,15 +225,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.check.complete.scene", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCheckCompleteSceneRawAsync(TaobaoRequest request, string session = "") {
@@ -386,15 +242,7 @@ public class UniversalbpAccountApi {
         request.Require("universal_merge_role_query_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.check.universal.role", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain?> TaobaoUniversalbpNewCheckUniversalRoleAsync(string session, TaobaoRequest request) {
@@ -403,15 +251,7 @@ public class UniversalbpAccountApi {
         request.Require("universal_merge_role_query_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.check.universal.role", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCheckUniversalRoleTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCheckUniversalRoleRawAsync(TaobaoRequest request, string session = "") {
@@ -429,15 +269,7 @@ public class UniversalbpAccountApi {
         request.Require("adgroup_id_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.adgroup.faultlist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult?> TaobaoUniversalbpNewDiagnoseAdgroupFaultlistAsync(string session, TaobaoRequest request) {
@@ -446,15 +278,7 @@ public class UniversalbpAccountApi {
         request.Require("adgroup_id_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.adgroup.faultlist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewDiagnoseAdgroupFaultlistRawAsync(TaobaoRequest request, string session = "") {
@@ -472,15 +296,7 @@ public class UniversalbpAccountApi {
         request.Require("campaign_id_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.campaign.faultlist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult?> TaobaoUniversalbpNewDiagnoseCampaignFaultlistAsync(string session, TaobaoRequest request) {
@@ -489,15 +305,7 @@ public class UniversalbpAccountApi {
         request.Require("campaign_id_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.campaign.faultlist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewDiagnoseCampaignFaultlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewDiagnoseCampaignFaultlistRawAsync(TaobaoRequest request, string session = "") {
@@ -514,15 +322,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.highlight", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpDiagnoseHighlightTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpDiagnoseHighlightTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpDiagnoseHighlightTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?> TaobaoUniversalbpNewDiagnoseHighlightAsync(string session, TaobaoRequest request) {
@@ -530,15 +330,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.diagnose.highlight", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpDiagnoseHighlightTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpDiagnoseHighlightTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpDiagnoseHighlightTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpDiagnoseHighlightTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewDiagnoseHighlightRawAsync(TaobaoRequest request, string session = "") {
@@ -554,15 +346,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.findbrandinfolist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpMemberFindbrandinfolistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpMemberFindbrandinfolistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?> TaobaoUniversalbpNewMemberFindbrandinfolistAsync(string session, TaobaoRequest request) {
@@ -570,15 +354,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.findbrandinfolist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpMemberFindbrandinfolistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpMemberFindbrandinfolistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpMemberFindbrandinfolistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewMemberFindbrandinfolistRawAsync(TaobaoRequest request, string session = "") {
@@ -594,15 +370,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.judge.sign.bp.protocol", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?> TaobaoUniversalbpNewMemberJudgeSignBpProtocolAsync(string session, TaobaoRequest request) {
@@ -610,15 +378,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.judge.sign.bp.protocol", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewMemberJudgeSignBpProtocolRawAsync(TaobaoRequest request, string session = "") {
@@ -635,15 +395,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.judge.signprotocol", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?> TaobaoUniversalbpNewMemberJudgeSignprotocolAsync(string session, TaobaoRequest request) {
@@ -652,15 +404,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.judge.signprotocol", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewMemberJudgeSignprotocolTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewMemberJudgeSignprotocolRawAsync(TaobaoRequest request, string session = "") {
@@ -678,15 +422,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.sign.protocol", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAdgroupDeleteTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?> TaobaoUniversalbpNewMemberSignProtocolAsync(string session, TaobaoRequest request) {
@@ -695,15 +431,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.member.sign.protocol", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpAdgroupDeleteTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpAdgroupDeleteTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpAdgroupDeleteTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAdgroupDeleteTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewMemberSignProtocolRawAsync(TaobaoRequest request, string session = "") {
@@ -721,15 +449,7 @@ public class UniversalbpAccountApi {
         request.Require("solution_command_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.solution.addlist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpSolutionAddlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpSolutionAddlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpSolutionAddlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?> TaobaoUniversalbpNewSolutionAddlistAsync(string session, TaobaoRequest request) {
@@ -738,15 +458,7 @@ public class UniversalbpAccountApi {
         request.Require("solution_command_list_v_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.solution.addlist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpSolutionAddlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpSolutionAddlistTopResult.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpSolutionAddlistTopResult>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewSolutionAddlistRawAsync(TaobaoRequest request, string session = "") {
@@ -764,15 +476,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.solution.modify", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpNewSolutionModifyTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewSolutionModifyTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewSolutionModifyTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewSolutionModifyTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewSolutionModifyTopResultDomain?> TaobaoUniversalbpNewSolutionModifyAsync(string session, TaobaoRequest request) {
@@ -781,15 +485,7 @@ public class UniversalbpAccountApi {
         request.Require("top_service_context");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.new.solution.modify", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpNewSolutionModifyTopResultDomain? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_TopResult = TaobaoJson.GetValue(obj, "top_result");
-            if (v_TopResult != null && v_TopResult.IsObject()) {
-            dataVal = TaobaoUniversalbpNewSolutionModifyTopResultDomain.FromJson(v_TopResult);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpNewSolutionModifyTopResultDomain?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewSolutionModifyTopResultDomain>(raw, "top_result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewSolutionModifyRawAsync(TaobaoRequest request, string session = "") {
@@ -806,15 +502,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.solution.addlist", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoUniversalbpSolutionAddlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpSolutionAddlistTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpSolutionAddlistTopResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?> TaobaoUniversalbpSolutionAddlistAsync(string session, TaobaoRequest request) {
@@ -822,15 +510,7 @@ public class UniversalbpAccountApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.universalbp.solution.addlist", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoUniversalbpSolutionAddlistTopResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoUniversalbpSolutionAddlistTopResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoUniversalbpSolutionAddlistTopResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpSolutionAddlistTopResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoUniversalbpSolutionAddlistRawAsync(TaobaoRequest request, string session = "") {

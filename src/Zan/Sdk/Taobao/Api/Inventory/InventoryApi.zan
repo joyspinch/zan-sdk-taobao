@@ -25,7 +25,7 @@ public class InventoryApi {
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.external", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryAdjustTradeResponse>(raw);
     }
 
     public async TaobaoInventoryAdjustTradeResponse TaobaoInventoryAdjustExternalAsync(string session, TaobaoRequest request) {
@@ -35,7 +35,7 @@ public class InventoryApi {
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.external", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryAdjustTradeResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoInventoryAdjustExternalRawAsync(TaobaoRequest request, string session = "") {
@@ -53,7 +53,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.trade", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryAdjustTradeResponse>(raw);
     }
 
     public async TaobaoInventoryAdjustTradeResponse TaobaoInventoryAdjustTradeAsync(string session, TaobaoRequest request) {
@@ -61,7 +61,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.adjust.trade", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoInventoryAdjustTradeResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryAdjustTradeResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoInventoryAdjustTradeRawAsync(TaobaoRequest request, string session = "") {
@@ -78,15 +78,7 @@ public class InventoryApi {
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
-            for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoInventoryQueryTipInfo>(raw, "tip_infos");
     }
 
     public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialAsync(string session, TaobaoRequest request) {
@@ -95,15 +87,7 @@ public class InventoryApi {
         request.Require("items");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
-            for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoInventoryQueryTipInfo>(raw, "tip_infos");
     }
 
     public async TaobaoResponse TaobaoInventoryInitialRawAsync(TaobaoRequest request, string session = "") {
@@ -121,15 +105,7 @@ public class InventoryApi {
         request.Require("store_inventorys");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial.item", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
-            for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoInventoryQueryTipInfo>(raw, "tip_infos");
     }
 
     public async TaobaoResult<List<TaobaoInventoryQueryTipInfo>> TaobaoInventoryInitialItemAsync(string session, TaobaoRequest request) {
@@ -138,15 +114,7 @@ public class InventoryApi {
         request.Require("store_inventorys");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.initial.item", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoInventoryQueryTipInfo> dataVal = new List<TaobaoInventoryQueryTipInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_TipInfos = TaobaoJson.GetJsonList(obj, "tip_infos");
-            for (int i = 0; i < list_TipInfos.Count; i = i + 1) {
-            dataVal.Add(TaobaoInventoryQueryTipInfo.FromJson(list_TipInfos[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoInventoryQueryTipInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoInventoryQueryTipInfo>(raw, "tip_infos");
     }
 
     public async TaobaoResponse TaobaoInventoryInitialItemRawAsync(TaobaoRequest request, string session = "") {
@@ -163,15 +131,7 @@ public class InventoryApi {
         request.Require("inventory_check");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.merchant.adjust", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoInventoryMerchantAdjustSingleResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryMerchantAdjustSingleResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryMerchantAdjustSingleResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryMerchantAdjustSingleResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoInventoryMerchantAdjustSingleResult?> TaobaoInventoryMerchantAdjustAsync(string session, TaobaoRequest request) {
@@ -179,15 +139,7 @@ public class InventoryApi {
         request.Require("inventory_check");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.merchant.adjust", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoInventoryMerchantAdjustSingleResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryMerchantAdjustSingleResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryMerchantAdjustSingleResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryMerchantAdjustSingleResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoInventoryMerchantAdjustRawAsync(TaobaoRequest request, string session = "") {
@@ -203,7 +155,7 @@ public class InventoryApi {
         request.Require("sc_item_ids");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoInventoryQueryResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryQueryResponse>(raw);
     }
 
     public async TaobaoInventoryQueryResponse TaobaoInventoryQueryAsync(string session, TaobaoRequest request) {
@@ -211,7 +163,7 @@ public class InventoryApi {
         request.Require("sc_item_ids");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoInventoryQueryResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoInventoryQueryResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoInventoryQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -227,15 +179,7 @@ public class InventoryApi {
         request.Require("ware_house_dto");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.warehouse.manage", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoInventoryWarehouseManageResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryWarehouseManageResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryWarehouseManageResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryWarehouseManageResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoInventoryWarehouseManageResult?> TaobaoInventoryWarehouseManageAsync(string session, TaobaoRequest request) {
@@ -243,15 +187,7 @@ public class InventoryApi {
         request.Require("ware_house_dto");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.warehouse.manage", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoInventoryWarehouseManageResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryWarehouseManageResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryWarehouseManageResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryWarehouseManageResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoInventoryWarehouseManageRawAsync(TaobaoRequest request, string session = "") {
@@ -268,15 +204,7 @@ public class InventoryApi {
         request.Require("page_size");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.warehouse.query", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoInventoryWarehouseQueryPaginationResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryWarehouseQueryPaginationResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryWarehouseQueryPaginationResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryWarehouseQueryPaginationResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoInventoryWarehouseQueryPaginationResult?> TaobaoInventoryWarehouseQueryAsync(string session, TaobaoRequest request) {
@@ -285,15 +213,7 @@ public class InventoryApi {
         request.Require("page_size");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.inventory.warehouse.query", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoInventoryWarehouseQueryPaginationResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoInventoryWarehouseQueryPaginationResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoInventoryWarehouseQueryPaginationResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoInventoryWarehouseQueryPaginationResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoInventoryWarehouseQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -310,7 +230,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.location.relation.edit", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoLocationRelationEditResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoLocationRelationEditResponse>(raw);
     }
 
     public async TaobaoLocationRelationEditResponse TaobaoLocationRelationEditAsync(string session, TaobaoRequest request) {
@@ -318,7 +238,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.location.relation.edit", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoLocationRelationEditResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoLocationRelationEditResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoLocationRelationEditRawAsync(TaobaoRequest request, string session = "") {
@@ -334,15 +254,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.location.relation.query", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoLocationRelationQuerySingleResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoLocationRelationQuerySingleResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoLocationRelationQuerySingleResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoLocationRelationQuerySingleResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoLocationRelationQuerySingleResult?> TaobaoLocationRelationQueryAsync(string session, TaobaoRequest request) {
@@ -350,15 +262,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.location.relation.query", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoLocationRelationQuerySingleResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoLocationRelationQuerySingleResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoLocationRelationQuerySingleResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoLocationRelationQuerySingleResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoLocationRelationQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -375,15 +279,7 @@ public class InventoryApi {
         request.Require("outer_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.add", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoScitemAddScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemAddScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemAddScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemAddScItem>(raw, "sc_item");
     }
 
     public async TaobaoResult<TaobaoScitemAddScItem?> TaobaoScitemAddAsync(string session, TaobaoRequest request) {
@@ -392,15 +288,7 @@ public class InventoryApi {
         request.Require("outer_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.add", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoScitemAddScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemAddScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemAddScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemAddScItem>(raw, "sc_item");
     }
 
     public async TaobaoResponse TaobaoScitemAddRawAsync(TaobaoRequest request, string session = "") {
@@ -417,15 +305,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoScitemGetScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemGetScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemGetScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemGetScItem>(raw, "sc_item");
     }
 
     public async TaobaoResult<TaobaoScitemGetScItem?> TaobaoScitemGetAsync(string session, TaobaoRequest request) {
@@ -433,15 +313,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoScitemGetScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemGetScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemGetScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemGetScItem>(raw, "sc_item");
     }
 
     public async TaobaoResponse TaobaoScitemGetRawAsync(TaobaoRequest request, string session = "") {
@@ -457,12 +329,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.add", request.BuildParameters(), request.BuildFiles(), "");
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "outer_code", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "outer_code", "");
     }
 
     public async TaobaoResult<string> TaobaoScitemMapAddAsync(string session, TaobaoRequest request) {
@@ -470,12 +337,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.add", request.BuildParameters(), request.BuildFiles(), session);
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "outer_code", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "outer_code", "");
     }
 
     public async TaobaoResponse TaobaoScitemMapAddRawAsync(TaobaoRequest request, string session = "") {
@@ -491,12 +353,7 @@ public class InventoryApi {
         request.Require("sc_item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.delete", request.BuildParameters(), request.BuildFiles(), "");
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "module", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "module", 0L);
     }
 
     public async TaobaoResult<long> TaobaoScitemMapDeleteAsync(string session, TaobaoRequest request) {
@@ -504,12 +361,7 @@ public class InventoryApi {
         request.Require("sc_item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.delete", request.BuildParameters(), request.BuildFiles(), session);
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "module", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "module", 0L);
     }
 
     public async TaobaoResponse TaobaoScitemMapDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -525,15 +377,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.query", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoScitemMapQueryScItemMap> dataVal = new List<TaobaoScitemMapQueryScItemMap>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ScItemMaps = TaobaoJson.GetJsonList(obj, "sc_item_maps");
-            for (int i = 0; i < list_ScItemMaps.Count; i = i + 1) {
-            dataVal.Add(TaobaoScitemMapQueryScItemMap.FromJson(list_ScItemMaps[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoScitemMapQueryScItemMap>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoScitemMapQueryScItemMap>(raw, "sc_item_maps");
     }
 
     public async TaobaoResult<List<TaobaoScitemMapQueryScItemMap>> TaobaoScitemMapQueryAsync(string session, TaobaoRequest request) {
@@ -541,15 +385,7 @@ public class InventoryApi {
         request.Require("item_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.map.query", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoScitemMapQueryScItemMap> dataVal = new List<TaobaoScitemMapQueryScItemMap>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ScItemMaps = TaobaoJson.GetJsonList(obj, "sc_item_maps");
-            for (int i = 0; i < list_ScItemMaps.Count; i = i + 1) {
-            dataVal.Add(TaobaoScitemMapQueryScItemMap.FromJson(list_ScItemMaps[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoScitemMapQueryScItemMap>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoScitemMapQueryScItemMap>(raw, "sc_item_maps");
     }
 
     public async TaobaoResponse TaobaoScitemMapQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -565,15 +401,7 @@ public class InventoryApi {
         request.Require("outer_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.outercode.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoScitemGetScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemGetScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemGetScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemGetScItem>(raw, "sc_item");
     }
 
     public async TaobaoResult<TaobaoScitemGetScItem?> TaobaoScitemOutercodeGetAsync(string session, TaobaoRequest request) {
@@ -581,15 +409,7 @@ public class InventoryApi {
         request.Require("outer_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.outercode.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoScitemGetScItem? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ScItem = TaobaoJson.GetValue(obj, "sc_item");
-            if (v_ScItem != null && v_ScItem.IsObject()) {
-            dataVal = TaobaoScitemGetScItem.FromJson(v_ScItem);
-            }
-        }
-        return TaobaoResult<TaobaoScitemGetScItem?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoScitemGetScItem>(raw, "sc_item");
     }
 
     public async TaobaoResponse TaobaoScitemOutercodeGetRawAsync(TaobaoRequest request, string session = "") {
@@ -605,7 +425,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoScitemQueryResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoScitemQueryResponse>(raw);
     }
 
     public async TaobaoScitemQueryResponse TaobaoScitemQueryAsync(string session, TaobaoRequest request) {
@@ -613,7 +433,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoScitemQueryResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoScitemQueryResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoScitemQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -629,12 +449,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.update", request.BuildParameters(), request.BuildFiles(), "");
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "update_rows", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "update_rows", 0L);
     }
 
     public async TaobaoResult<long> TaobaoScitemUpdateAsync(string session, TaobaoRequest request) {
@@ -642,12 +457,7 @@ public class InventoryApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.scitem.update", request.BuildParameters(), request.BuildFiles(), session);
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "update_rows", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "update_rows", 0L);
     }
 
     public async TaobaoResponse TaobaoScitemUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -663,7 +473,7 @@ public class InventoryApi {
         request.Require("param_list");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.inventory.query.forstore", request.BuildParameters(), request.BuildFiles(), "");
-        return TmallInventoryQueryForstoreResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TmallInventoryQueryForstoreResponse>(raw);
     }
 
     public async TmallInventoryQueryForstoreResponse TmallInventoryQueryForstoreAsync(string session, TaobaoRequest request) {
@@ -671,7 +481,7 @@ public class InventoryApi {
         request.Require("param_list");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.inventory.query.forstore", request.BuildParameters(), request.BuildFiles(), session);
-        return TmallInventoryQueryForstoreResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TmallInventoryQueryForstoreResponse>(raw);
     }
 
     public async TaobaoResponse TmallInventoryQueryForstoreRawAsync(TaobaoRequest request, string session = "") {

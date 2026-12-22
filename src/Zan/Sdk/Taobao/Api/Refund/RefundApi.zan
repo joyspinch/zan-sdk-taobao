@@ -24,15 +24,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.detail.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoRefundDetailGetRefundDetail? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Detail = TaobaoJson.GetValue(obj, "detail");
-            if (v_Detail != null && v_Detail.IsObject()) {
-            dataVal = TaobaoRefundDetailGetRefundDetail.FromJson(v_Detail);
-            }
-        }
-        return TaobaoResult<TaobaoRefundDetailGetRefundDetail?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundDetailGetRefundDetail>(raw, "detail");
     }
 
     public async TaobaoResult<TaobaoRefundDetailGetRefundDetail?> TaobaoRefundDetailGetAsync(string session, TaobaoRequest request) {
@@ -41,15 +33,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.detail.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoRefundDetailGetRefundDetail? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Detail = TaobaoJson.GetValue(obj, "detail");
-            if (v_Detail != null && v_Detail.IsObject()) {
-            dataVal = TaobaoRefundDetailGetRefundDetail.FromJson(v_Detail);
-            }
-        }
-        return TaobaoResult<TaobaoRefundDetailGetRefundDetail?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundDetailGetRefundDetail>(raw, "detail");
     }
 
     public async TaobaoResponse TaobaoRefundDetailGetRawAsync(TaobaoRequest request, string session = "") {
@@ -66,7 +50,7 @@ public class RefundApi {
         request.Require("seller_proof_strategy_param");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.dispute.seller.proof.strategy", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundDisputeSellerProofStrategyResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundDisputeSellerProofStrategyResponse>(raw);
     }
 
     public async TaobaoRefundDisputeSellerProofStrategyResponse TaobaoRefundDisputeSellerProofStrategyAsync(string session, TaobaoRequest request) {
@@ -74,7 +58,7 @@ public class RefundApi {
         request.Require("seller_proof_strategy_param");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.dispute.seller.proof.strategy", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundDisputeSellerProofStrategyResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundDisputeSellerProofStrategyResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundDisputeSellerProofStrategyRawAsync(TaobaoRequest request, string session = "") {
@@ -91,15 +75,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoRefundGetRefund? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Refund = TaobaoJson.GetValue(obj, "refund");
-            if (v_Refund != null && v_Refund.IsObject()) {
-            dataVal = TaobaoRefundGetRefund.FromJson(v_Refund);
-            }
-        }
-        return TaobaoResult<TaobaoRefundGetRefund?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundGetRefund>(raw, "refund");
     }
 
     public async TaobaoResult<TaobaoRefundGetRefund?> TaobaoRefundGetAsync(string session, TaobaoRequest request) {
@@ -108,15 +84,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoRefundGetRefund? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Refund = TaobaoJson.GetValue(obj, "refund");
-            if (v_Refund != null && v_Refund.IsObject()) {
-            dataVal = TaobaoRefundGetRefund.FromJson(v_Refund);
-            }
-        }
-        return TaobaoResult<TaobaoRefundGetRefund?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundGetRefund>(raw, "refund");
     }
 
     public async TaobaoResponse TaobaoRefundGetRawAsync(TaobaoRequest request, string session = "") {
@@ -135,15 +103,7 @@ public class RefundApi {
         request.RequireFile("image");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.message.add", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoRefundMessageAddRefundMessage? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_RefundMessage = TaobaoJson.GetValue(obj, "refund_message");
-            if (v_RefundMessage != null && v_RefundMessage.IsObject()) {
-            dataVal = TaobaoRefundMessageAddRefundMessage.FromJson(v_RefundMessage);
-            }
-        }
-        return TaobaoResult<TaobaoRefundMessageAddRefundMessage?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundMessageAddRefundMessage>(raw, "refund_message");
     }
 
     public async TaobaoResult<TaobaoRefundMessageAddRefundMessage?> TaobaoRefundMessageAddAsync(string session, TaobaoRequest request) {
@@ -153,15 +113,7 @@ public class RefundApi {
         request.RequireFile("image");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.message.add", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoRefundMessageAddRefundMessage? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_RefundMessage = TaobaoJson.GetValue(obj, "refund_message");
-            if (v_RefundMessage != null && v_RefundMessage.IsObject()) {
-            dataVal = TaobaoRefundMessageAddRefundMessage.FromJson(v_RefundMessage);
-            }
-        }
-        return TaobaoResult<TaobaoRefundMessageAddRefundMessage?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundMessageAddRefundMessage>(raw, "refund_message");
     }
 
     public async TaobaoResponse TaobaoRefundMessageAddRawAsync(TaobaoRequest request, string session = "") {
@@ -180,7 +132,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.messages.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Wrap(raw, TaobaoRefundMessagesGetRefundMessage.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_messages")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Bind(raw, "refund_messages", "total_results");
     }
 
     public async TaobaoPage<TaobaoRefundMessagesGetRefundMessage> TaobaoRefundMessagesGetAsync(string session, TaobaoRequest request) {
@@ -189,7 +141,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.messages.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Wrap(raw, TaobaoRefundMessagesGetRefundMessage.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_messages")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoRefundMessagesGetRefundMessage>.Bind(raw, "refund_messages", "total_results");
     }
 
     public async TaobaoResponse TaobaoRefundMessagesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -206,7 +158,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiate.canapply", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundNegotiateCanapplyResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiateCanapplyResponse>(raw);
     }
 
     public async TaobaoRefundNegotiateCanapplyResponse TaobaoRefundNegotiateCanapplyAsync(string session, TaobaoRequest request) {
@@ -214,7 +166,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiate.canapply", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundNegotiateCanapplyResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiateCanapplyResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundNegotiateCanapplyRawAsync(TaobaoRequest request, string session = "") {
@@ -230,7 +182,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiate.validate", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundNegotiateValidateResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiateValidateResponse>(raw);
     }
 
     public async TaobaoRefundNegotiateValidateResponse TaobaoRefundNegotiateValidateAsync(string session, TaobaoRequest request) {
@@ -238,7 +190,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiate.validate", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundNegotiateValidateResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiateValidateResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundNegotiateValidateRawAsync(TaobaoRequest request, string session = "") {
@@ -281,7 +233,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiatereturn.render", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundNegotiatereturnRenderResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiatereturnRenderResponse>(raw);
     }
 
     public async TaobaoRefundNegotiatereturnRenderResponse TaobaoRefundNegotiatereturnRenderAsync(string session, TaobaoRequest request) {
@@ -289,7 +241,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.negotiatereturn.render", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundNegotiatereturnRenderResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundNegotiatereturnRenderResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundNegotiatereturnRenderRawAsync(TaobaoRequest request, string session = "") {
@@ -306,7 +258,7 @@ public class RefundApi {
         request.Require("refuse_message");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.refuse", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundRefuseResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundRefuseResponse>(raw);
     }
 
     public async TaobaoRefundRefuseResponse TaobaoRefundRefuseAsync(string session, TaobaoRequest request) {
@@ -315,7 +267,7 @@ public class RefundApi {
         request.Require("refuse_message");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.refuse", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundRefuseResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundRefuseResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundRefuseRawAsync(TaobaoRequest request, string session = "") {
@@ -332,7 +284,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.deliveryintercept.feedback", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundSmartDeliveryinterceptFeedbackResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartDeliveryinterceptFeedbackResponse>(raw);
     }
 
     public async TaobaoRefundSmartDeliveryinterceptFeedbackResponse TaobaoRefundSmartDeliveryinterceptFeedbackAsync(string session, TaobaoRequest request) {
@@ -340,7 +292,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.deliveryintercept.feedback", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundSmartDeliveryinterceptFeedbackResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartDeliveryinterceptFeedbackResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundSmartDeliveryinterceptFeedbackRawAsync(TaobaoRequest request, string session = "") {
@@ -356,7 +308,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.negotiation.status.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundSmartNegotiationStatusGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartNegotiationStatusGetResponse>(raw);
     }
 
     public async TaobaoRefundSmartNegotiationStatusGetResponse TaobaoRefundSmartNegotiationStatusGetAsync(string session, TaobaoRequest request) {
@@ -364,7 +316,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.negotiation.status.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundSmartNegotiationStatusGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartNegotiationStatusGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundSmartNegotiationStatusGetRawAsync(TaobaoRequest request, string session = "") {
@@ -382,7 +334,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.negotiation.submit", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundSmartNegotiationSubmitResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartNegotiationSubmitResponse>(raw);
     }
 
     public async TaobaoRefundSmartNegotiationSubmitResponse TaobaoRefundSmartNegotiationSubmitAsync(string session, TaobaoRequest request) {
@@ -392,7 +344,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.negotiation.submit", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundSmartNegotiationSubmitResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartNegotiationSubmitResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundSmartNegotiationSubmitRawAsync(TaobaoRequest request, string session = "") {
@@ -410,7 +362,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.support.negotiationtypes.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundSmartSupportNegotiationtypesGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartSupportNegotiationtypesGetResponse>(raw);
     }
 
     public async TaobaoRefundSmartSupportNegotiationtypesGetResponse TaobaoRefundSmartSupportNegotiationtypesGetAsync(string session, TaobaoRequest request) {
@@ -418,7 +370,7 @@ public class RefundApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.smart.support.negotiationtypes.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundSmartSupportNegotiationtypesGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundSmartSupportNegotiationtypesGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundSmartSupportNegotiationtypesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -434,15 +386,7 @@ public class RefundApi {
         request.Require("query_param");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.status.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoRefundStatusGetResultSet? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ResultPackage = TaobaoJson.GetValue(obj, "result_package");
-            if (v_ResultPackage != null && v_ResultPackage.IsObject()) {
-            dataVal = TaobaoRefundStatusGetResultSet.FromJson(v_ResultPackage);
-            }
-        }
-        return TaobaoResult<TaobaoRefundStatusGetResultSet?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundStatusGetResultSet>(raw, "result_package");
     }
 
     public async TaobaoResult<TaobaoRefundStatusGetResultSet?> TaobaoRefundStatusGetAsync(string session, TaobaoRequest request) {
@@ -450,15 +394,7 @@ public class RefundApi {
         request.Require("query_param");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refund.status.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoRefundStatusGetResultSet? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_ResultPackage = TaobaoJson.GetValue(obj, "result_package");
-            if (v_ResultPackage != null && v_ResultPackage.IsObject()) {
-            dataVal = TaobaoRefundStatusGetResultSet.FromJson(v_ResultPackage);
-            }
-        }
-        return TaobaoResult<TaobaoRefundStatusGetResultSet?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRefundStatusGetResultSet>(raw, "result_package");
     }
 
     public async TaobaoResponse TaobaoRefundStatusGetRawAsync(TaobaoRequest request, string session = "") {
@@ -474,7 +410,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.apply.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Wrap(raw, TaobaoRefundsApplyGetRefund.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refunds")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Bind(raw, "refunds", "total_results");
     }
 
     public async TaobaoPage<TaobaoRefundsApplyGetRefund> TaobaoRefundsApplyGetAsync(string session, TaobaoRequest request) {
@@ -482,7 +418,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.apply.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Wrap(raw, TaobaoRefundsApplyGetRefund.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refunds")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoRefundsApplyGetRefund>.Bind(raw, "refunds", "total_results");
     }
 
     public async TaobaoResponse TaobaoRefundsApplyGetRawAsync(TaobaoRequest request, string session = "") {
@@ -498,7 +434,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.receive.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoRefundsReceiveGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundsReceiveGetResponse>(raw);
     }
 
     public async TaobaoRefundsReceiveGetResponse TaobaoRefundsReceiveGetAsync(string session, TaobaoRequest request) {
@@ -506,7 +442,7 @@ public class RefundApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.refunds.receive.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoRefundsReceiveGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoRefundsReceiveGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoRefundsReceiveGetRawAsync(TaobaoRequest request, string session = "") {

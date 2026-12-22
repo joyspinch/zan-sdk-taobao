@@ -24,15 +24,7 @@ public class SubuserApi {
         request.Require("name");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.role.add", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoSellercenterRoleAddRole? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Role = TaobaoJson.GetValue(obj, "role");
-            if (v_Role != null && v_Role.IsObject()) {
-            dataVal = TaobaoSellercenterRoleAddRole.FromJson(v_Role);
-            }
-        }
-        return TaobaoResult<TaobaoSellercenterRoleAddRole?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSellercenterRoleAddRole>(raw, "role");
     }
 
     public async TaobaoResult<TaobaoSellercenterRoleAddRole?> TaobaoSellercenterRoleAddAsync(string session, TaobaoRequest request) {
@@ -41,15 +33,7 @@ public class SubuserApi {
         request.Require("name");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.role.add", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoSellercenterRoleAddRole? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Role = TaobaoJson.GetValue(obj, "role");
-            if (v_Role != null && v_Role.IsObject()) {
-            dataVal = TaobaoSellercenterRoleAddRole.FromJson(v_Role);
-            }
-        }
-        return TaobaoResult<TaobaoSellercenterRoleAddRole?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSellercenterRoleAddRole>(raw, "role");
     }
 
     public async TaobaoResponse TaobaoSellercenterRoleAddRawAsync(TaobaoRequest request, string session = "") {
@@ -66,15 +50,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.roles.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSellercenterRolesGetRole> dataVal = new List<TaobaoSellercenterRolesGetRole>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Roles = TaobaoJson.GetJsonList(obj, "roles");
-            for (int i = 0; i < list_Roles.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterRolesGetRole.FromJson(list_Roles[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterRolesGetRole>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterRolesGetRole>(raw, "roles");
     }
 
     public async TaobaoResult<List<TaobaoSellercenterRolesGetRole>> TaobaoSellercenterRolesGetAsync(string session, TaobaoRequest request) {
@@ -82,15 +58,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.roles.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSellercenterRolesGetRole> dataVal = new List<TaobaoSellercenterRolesGetRole>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Roles = TaobaoJson.GetJsonList(obj, "roles");
-            for (int i = 0; i < list_Roles.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterRolesGetRole.FromJson(list_Roles[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterRolesGetRole>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterRolesGetRole>(raw, "roles");
     }
 
     public async TaobaoResponse TaobaoSellercenterRolesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -106,15 +74,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subuser.permissions.roles.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_SubuserPermission = TaobaoJson.GetValue(obj, "subuser_permission");
-            if (v_SubuserPermission != null && v_SubuserPermission.IsObject()) {
-            dataVal = TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission.FromJson(v_SubuserPermission);
-            }
-        }
-        return TaobaoResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission>(raw, "subuser_permission");
     }
 
     public async TaobaoResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission?> TaobaoSellercenterSubuserPermissionsRolesGetAsync(string session, TaobaoRequest request) {
@@ -122,15 +82,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subuser.permissions.roles.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_SubuserPermission = TaobaoJson.GetValue(obj, "subuser_permission");
-            if (v_SubuserPermission != null && v_SubuserPermission.IsObject()) {
-            dataVal = TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission.FromJson(v_SubuserPermission);
-            }
-        }
-        return TaobaoResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission>(raw, "subuser_permission");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubuserPermissionsRolesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -146,15 +98,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSellercenterSubusersGetSubUserInfo> dataVal = new List<TaobaoSellercenterSubusersGetSubUserInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Subusers = TaobaoJson.GetJsonList(obj, "subusers");
-            for (int i = 0; i < list_Subusers.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterSubusersGetSubUserInfo.FromJson(list_Subusers[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterSubusersGetSubUserInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterSubusersGetSubUserInfo>(raw, "subusers");
     }
 
     public async TaobaoResult<List<TaobaoSellercenterSubusersGetSubUserInfo>> TaobaoSellercenterSubusersGetAsync(string session, TaobaoRequest request) {
@@ -162,15 +106,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSellercenterSubusersGetSubUserInfo> dataVal = new List<TaobaoSellercenterSubusersGetSubUserInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Subusers = TaobaoJson.GetJsonList(obj, "subusers");
-            for (int i = 0; i < list_Subusers.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterSubusersGetSubUserInfo.FromJson(list_Subusers[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterSubusersGetSubUserInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterSubusersGetSubUserInfo>(raw, "subusers");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubusersGetRawAsync(TaobaoRequest request, string session = "") {
@@ -186,7 +122,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.Wrap(raw, TaobaoSellercenterSubusersGetSubUserInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subusers")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.BindPaged(raw, "subusers", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo> TaobaoSellercenterSubusersPageAsync(string session, TaobaoRequest request) {
@@ -194,7 +130,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.Wrap(raw, TaobaoSellercenterSubusersGetSubUserInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subusers")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.BindPaged(raw, "subusers", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubusersPageRawAsync(TaobaoRequest request, string session = "") {
@@ -210,15 +146,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSellercenterRoleAddPermission> dataVal = new List<TaobaoSellercenterRoleAddPermission>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Permissions = TaobaoJson.GetJsonList(obj, "permissions");
-            for (int i = 0; i < list_Permissions.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterRoleAddPermission.FromJson(list_Permissions[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterRoleAddPermission>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterRoleAddPermission>(raw, "permissions");
     }
 
     public async TaobaoResult<List<TaobaoSellercenterRoleAddPermission>> TaobaoSellercenterUserPermissionsGetAsync(string session, TaobaoRequest request) {
@@ -226,15 +154,7 @@ public class SubuserApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSellercenterRoleAddPermission> dataVal = new List<TaobaoSellercenterRoleAddPermission>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Permissions = TaobaoJson.GetJsonList(obj, "permissions");
-            for (int i = 0; i < list_Permissions.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercenterRoleAddPermission.FromJson(list_Permissions[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercenterRoleAddPermission>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercenterRoleAddPermission>(raw, "permissions");
     }
 
     public async TaobaoResponse TaobaoSellercenterUserPermissionsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -250,15 +170,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.departments.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSubuserDepartmentsGetDepartment> dataVal = new List<TaobaoSubuserDepartmentsGetDepartment>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Departments = TaobaoJson.GetJsonList(obj, "departments");
-            for (int i = 0; i < list_Departments.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubuserDepartmentsGetDepartment.FromJson(list_Departments[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubuserDepartmentsGetDepartment>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubuserDepartmentsGetDepartment>(raw, "departments");
     }
 
     public async TaobaoResult<List<TaobaoSubuserDepartmentsGetDepartment>> TaobaoSubuserDepartmentsGetAsync(string session, TaobaoRequest request) {
@@ -266,15 +178,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.departments.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSubuserDepartmentsGetDepartment> dataVal = new List<TaobaoSubuserDepartmentsGetDepartment>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Departments = TaobaoJson.GetJsonList(obj, "departments");
-            for (int i = 0; i < list_Departments.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubuserDepartmentsGetDepartment.FromJson(list_Departments[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubuserDepartmentsGetDepartment>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubuserDepartmentsGetDepartment>(raw, "departments");
     }
 
     public async TaobaoResponse TaobaoSubuserDepartmentsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -290,15 +194,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.dutys.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSubuserDutysGetDuty> dataVal = new List<TaobaoSubuserDutysGetDuty>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Dutys = TaobaoJson.GetJsonList(obj, "dutys");
-            for (int i = 0; i < list_Dutys.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubuserDutysGetDuty.FromJson(list_Dutys[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubuserDutysGetDuty>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubuserDutysGetDuty>(raw, "dutys");
     }
 
     public async TaobaoResult<List<TaobaoSubuserDutysGetDuty>> TaobaoSubuserDutysGetAsync(string session, TaobaoRequest request) {
@@ -306,15 +202,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.dutys.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSubuserDutysGetDuty> dataVal = new List<TaobaoSubuserDutysGetDuty>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Dutys = TaobaoJson.GetJsonList(obj, "dutys");
-            for (int i = 0; i < list_Dutys.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubuserDutysGetDuty.FromJson(list_Dutys[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubuserDutysGetDuty>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubuserDutysGetDuty>(raw, "dutys");
     }
 
     public async TaobaoResponse TaobaoSubuserDutysGetRawAsync(TaobaoRequest request, string session = "") {
@@ -330,15 +218,7 @@ public class SubuserApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.fullinfo.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoSubuserFullinfoGetSubUserFullInfo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_SubFullinfo = TaobaoJson.GetValue(obj, "sub_fullinfo");
-            if (v_SubFullinfo != null && v_SubFullinfo.IsObject()) {
-            dataVal = TaobaoSubuserFullinfoGetSubUserFullInfo.FromJson(v_SubFullinfo);
-            }
-        }
-        return TaobaoResult<TaobaoSubuserFullinfoGetSubUserFullInfo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSubuserFullinfoGetSubUserFullInfo>(raw, "sub_fullinfo");
     }
 
     public async TaobaoResult<TaobaoSubuserFullinfoGetSubUserFullInfo?> TaobaoSubuserFullinfoGetAsync(string session, TaobaoRequest request) {
@@ -346,15 +226,7 @@ public class SubuserApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.fullinfo.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoSubuserFullinfoGetSubUserFullInfo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_SubFullinfo = TaobaoJson.GetValue(obj, "sub_fullinfo");
-            if (v_SubFullinfo != null && v_SubFullinfo.IsObject()) {
-            dataVal = TaobaoSubuserFullinfoGetSubUserFullInfo.FromJson(v_SubFullinfo);
-            }
-        }
-        return TaobaoResult<TaobaoSubuserFullinfoGetSubUserFullInfo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSubuserFullinfoGetSubUserFullInfo>(raw, "sub_fullinfo");
     }
 
     public async TaobaoResponse TaobaoSubuserFullinfoGetRawAsync(TaobaoRequest request, string session = "") {
@@ -370,12 +242,7 @@ public class SubuserApi {
         request.Require("sub_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.info.update", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoSubuserInfoUpdateAsync(string session, TaobaoRequest request) {
@@ -383,12 +250,7 @@ public class SubuserApi {
         request.Require("sub_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subuser.info.update", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoSubuserInfoUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -404,15 +266,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSubusersGetSubAccountInfo> dataVal = new List<TaobaoSubusersGetSubAccountInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Subaccounts = TaobaoJson.GetJsonList(obj, "subaccounts");
-            for (int i = 0; i < list_Subaccounts.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubusersGetSubAccountInfo.FromJson(list_Subaccounts[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubusersGetSubAccountInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubusersGetSubAccountInfo>(raw, "subaccounts");
     }
 
     public async TaobaoResult<List<TaobaoSubusersGetSubAccountInfo>> TaobaoSubusersGetAsync(string session, TaobaoRequest request) {
@@ -420,15 +274,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSubusersGetSubAccountInfo> dataVal = new List<TaobaoSubusersGetSubAccountInfo>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_Subaccounts = TaobaoJson.GetJsonList(obj, "subaccounts");
-            for (int i = 0; i < list_Subaccounts.Count; i = i + 1) {
-            dataVal.Add(TaobaoSubusersGetSubAccountInfo.FromJson(list_Subaccounts[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSubusersGetSubAccountInfo>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSubusersGetSubAccountInfo>(raw, "subaccounts");
     }
 
     public async TaobaoResponse TaobaoSubusersGetRawAsync(TaobaoRequest request, string session = "") {
@@ -444,15 +290,7 @@ public class SubuserApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.info.query", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoSubusersInfoQuerySubUserDO? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoSubusersInfoQuerySubUserDO.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoSubusersInfoQuerySubUserDO?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSubusersInfoQuerySubUserDO>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoSubusersInfoQuerySubUserDO?> TaobaoSubusersInfoQueryAsync(string session, TaobaoRequest request) {
@@ -460,15 +298,7 @@ public class SubuserApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.info.query", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoSubusersInfoQuerySubUserDO? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoSubusersInfoQuerySubUserDO.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoSubusersInfoQuerySubUserDO?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoSubusersInfoQuerySubUserDO>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoSubusersInfoQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -484,7 +314,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.Wrap(raw, TaobaoSubusersGetSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoPage<TaobaoSubusersGetSubAccountInfo> TaobaoSubusersPageAsync(string session, TaobaoRequest request) {
@@ -492,7 +322,7 @@ public class SubuserApi {
         request.Require("user_nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.Wrap(raw, TaobaoSubusersGetSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoResponse TaobaoSubusersPageRawAsync(TaobaoRequest request, string session = "") {
@@ -509,7 +339,7 @@ public class SubuserApi {
         request.Require("filter_key");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.Wrap(raw, TaobaoSubusersSubaccountSearchSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> TaobaoSubusersSubaccountSearchAsync(string session, TaobaoRequest request) {
@@ -518,7 +348,7 @@ public class SubuserApi {
         request.Require("filter_key");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.Wrap(raw, TaobaoSubusersSubaccountSearchSubAccountInfo.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "subaccounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_count", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_num", 0L), TaobaoJson.GetLong(raw != null ? raw.Data : null, "page_size", 0L), false);
+        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
     }
 
     public async TaobaoResponse TaobaoSubusersSubaccountSearchRawAsync(TaobaoRequest request, string session = "") {

@@ -23,7 +23,7 @@ public class ChannelApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Wrap(raw, TmallChannelProductsGetTopProductDO.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Bind(raw, "products", "total_results");
     }
 
     public async TaobaoPage<TmallChannelProductsGetTopProductDO> TmallChannelProductsGetAsync(string session, TaobaoRequest request) {
@@ -31,7 +31,7 @@ public class ChannelApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Wrap(raw, TmallChannelProductsGetTopProductDO.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Bind(raw, "products", "total_results");
     }
 
     public async TaobaoResponse TmallChannelProductsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -48,15 +48,7 @@ public class ChannelApi {
         request.Require("page_num");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.query", request.BuildParameters(), request.BuildFiles(), "");
-        TmallChannelProductsQueryPageResultDto? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TmallChannelProductsQueryPageResultDto.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TmallChannelProductsQueryPageResultDto?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TmallChannelProductsQueryPageResultDto>(raw, "result");
     }
 
     public async TaobaoResult<TmallChannelProductsQueryPageResultDto?> TmallChannelProductsQueryAsync(string session, TaobaoRequest request) {
@@ -65,15 +57,7 @@ public class ChannelApi {
         request.Require("page_num");
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.products.query", request.BuildParameters(), request.BuildFiles(), session);
-        TmallChannelProductsQueryPageResultDto? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TmallChannelProductsQueryPageResultDto.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TmallChannelProductsQueryPageResultDto?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TmallChannelProductsQueryPageResultDto>(raw, "result");
     }
 
     public async TaobaoResponse TmallChannelProductsQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -90,12 +74,7 @@ public class ChannelApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.trade.order.create", request.BuildParameters(), request.BuildFiles(), "");
-        List<string> dataVal = new List<string>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetStringList(obj, "main_purchase_order_list");
-        }
-        return TaobaoResult<List<string>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<string>(raw, "main_purchase_order_list");
     }
 
     public async TaobaoResult<List<string>> TmallChannelTradeOrderCreateAsync(string session, TaobaoRequest request) {
@@ -103,12 +82,7 @@ public class ChannelApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "tmall.channel.trade.order.create", request.BuildParameters(), request.BuildFiles(), session);
-        List<string> dataVal = new List<string>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetStringList(obj, "main_purchase_order_list");
-        }
-        return TaobaoResult<List<string>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<string>(raw, "main_purchase_order_list");
     }
 
     public async TaobaoResponse TmallChannelTradeOrderCreateRawAsync(TaobaoRequest request, string session = "") {

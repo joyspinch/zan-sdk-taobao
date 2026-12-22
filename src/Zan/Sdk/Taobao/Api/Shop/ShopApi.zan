@@ -25,15 +25,7 @@ public class ShopApi {
         request.Require("sale_region_level");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.region.sale.query", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoRegionSaleQueryBaseResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoRegionSaleQueryBaseResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoRegionSaleQueryBaseResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRegionSaleQueryBaseResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoRegionSaleQueryBaseResult?> TaobaoRegionSaleQueryAsync(string session, TaobaoRequest request) {
@@ -43,15 +35,7 @@ public class ShopApi {
         request.Require("sale_region_level");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.region.sale.query", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoRegionSaleQueryBaseResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoRegionSaleQueryBaseResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoRegionSaleQueryBaseResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoRegionSaleQueryBaseResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoRegionSaleQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -69,15 +53,7 @@ public class ShopApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercats.list.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoSellercatsListGetSellerCat> dataVal = new List<TaobaoSellercatsListGetSellerCat>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_SellerCats = TaobaoJson.GetJsonList(obj, "seller_cats");
-            for (int i = 0; i < list_SellerCats.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercatsListGetSellerCat.FromJson(list_SellerCats[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercatsListGetSellerCat>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercatsListGetSellerCat>(raw, "seller_cats");
     }
 
     public async TaobaoResult<List<TaobaoSellercatsListGetSellerCat>> TaobaoSellercatsListGetAsync(string session, TaobaoRequest request) {
@@ -85,15 +61,7 @@ public class ShopApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.sellercats.list.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoSellercatsListGetSellerCat> dataVal = new List<TaobaoSellercatsListGetSellerCat>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_SellerCats = TaobaoJson.GetJsonList(obj, "seller_cats");
-            for (int i = 0; i < list_SellerCats.Count; i = i + 1) {
-            dataVal.Add(TaobaoSellercatsListGetSellerCat.FromJson(list_SellerCats[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoSellercatsListGetSellerCat>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoSellercatsListGetSellerCat>(raw, "seller_cats");
     }
 
     public async TaobaoResponse TaobaoSellercatsListGetRawAsync(TaobaoRequest request, string session = "") {
@@ -109,15 +77,7 @@ public class ShopApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.shop.seller.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoShopSellerGetShop? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Shop = TaobaoJson.GetValue(obj, "shop");
-            if (v_Shop != null && v_Shop.IsObject()) {
-            dataVal = TaobaoShopSellerGetShop.FromJson(v_Shop);
-            }
-        }
-        return TaobaoResult<TaobaoShopSellerGetShop?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoShopSellerGetShop>(raw, "shop");
     }
 
     public async TaobaoResult<TaobaoShopSellerGetShop?> TaobaoShopSellerGetAsync(string session, TaobaoRequest request) {
@@ -125,15 +85,7 @@ public class ShopApi {
         request.Require("fields");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.shop.seller.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoShopSellerGetShop? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Shop = TaobaoJson.GetValue(obj, "shop");
-            if (v_Shop != null && v_Shop.IsObject()) {
-            dataVal = TaobaoShopSellerGetShop.FromJson(v_Shop);
-            }
-        }
-        return TaobaoResult<TaobaoShopSellerGetShop?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoShopSellerGetShop>(raw, "shop");
     }
 
     public async TaobaoResponse TaobaoShopSellerGetRawAsync(TaobaoRequest request, string session = "") {
@@ -149,15 +101,7 @@ public class ShopApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.shopcats.list.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoShopcatsListGetShopCat> dataVal = new List<TaobaoShopcatsListGetShopCat>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ShopCats = TaobaoJson.GetJsonList(obj, "shop_cats");
-            for (int i = 0; i < list_ShopCats.Count; i = i + 1) {
-            dataVal.Add(TaobaoShopcatsListGetShopCat.FromJson(list_ShopCats[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoShopcatsListGetShopCat>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoShopcatsListGetShopCat>(raw, "shop_cats");
     }
 
     public async TaobaoResult<List<TaobaoShopcatsListGetShopCat>> TaobaoShopcatsListGetAsync(string session, TaobaoRequest request) {
@@ -165,15 +109,7 @@ public class ShopApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.shopcats.list.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoShopcatsListGetShopCat> dataVal = new List<TaobaoShopcatsListGetShopCat>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ShopCats = TaobaoJson.GetJsonList(obj, "shop_cats");
-            for (int i = 0; i < list_ShopCats.Count; i = i + 1) {
-            dataVal.Add(TaobaoShopcatsListGetShopCat.FromJson(list_ShopCats[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoShopcatsListGetShopCat>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoShopcatsListGetShopCat>(raw, "shop_cats");
     }
 
     public async TaobaoResponse TaobaoShopcatsListGetRawAsync(TaobaoRequest request, string session = "") {

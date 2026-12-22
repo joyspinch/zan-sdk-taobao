@@ -23,15 +23,7 @@ public class FuwuApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.appstore.subscribe.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoAppstoreSubscribeGetUserSubscribe? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_UserSubscribe = TaobaoJson.GetValue(obj, "user_subscribe");
-            if (v_UserSubscribe != null && v_UserSubscribe.IsObject()) {
-            dataVal = TaobaoAppstoreSubscribeGetUserSubscribe.FromJson(v_UserSubscribe);
-            }
-        }
-        return TaobaoResult<TaobaoAppstoreSubscribeGetUserSubscribe?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoAppstoreSubscribeGetUserSubscribe>(raw, "user_subscribe");
     }
 
     public async TaobaoResult<TaobaoAppstoreSubscribeGetUserSubscribe?> TaobaoAppstoreSubscribeGetAsync(string session, TaobaoRequest request) {
@@ -39,15 +31,7 @@ public class FuwuApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.appstore.subscribe.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoAppstoreSubscribeGetUserSubscribe? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_UserSubscribe = TaobaoJson.GetValue(obj, "user_subscribe");
-            if (v_UserSubscribe != null && v_UserSubscribe.IsObject()) {
-            dataVal = TaobaoAppstoreSubscribeGetUserSubscribe.FromJson(v_UserSubscribe);
-            }
-        }
-        return TaobaoResult<TaobaoAppstoreSubscribeGetUserSubscribe?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoAppstoreSubscribeGetUserSubscribe>(raw, "user_subscribe");
     }
 
     public async TaobaoResponse TaobaoAppstoreSubscribeGetRawAsync(TaobaoRequest request, string session = "") {
@@ -63,12 +47,7 @@ public class FuwuApi {
         request.Require("param_order_confirm_query_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.purchase.order.confirm", request.BuildParameters(), request.BuildFiles(), "");
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResult<string> TaobaoFuwuPurchaseOrderConfirmAsync(string session, TaobaoRequest request) {
@@ -76,12 +55,7 @@ public class FuwuApi {
         request.Require("param_order_confirm_query_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.purchase.order.confirm", request.BuildParameters(), request.BuildFiles(), session);
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResponse TaobaoFuwuPurchaseOrderConfirmRawAsync(TaobaoRequest request, string session = "") {
@@ -97,12 +71,7 @@ public class FuwuApi {
         request.Require("appkey");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.purchase.order.pay", request.BuildParameters(), request.BuildFiles(), "");
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResult<string> TaobaoFuwuPurchaseOrderPayAsync(string session, TaobaoRequest request) {
@@ -110,12 +79,7 @@ public class FuwuApi {
         request.Require("appkey");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.purchase.order.pay", request.BuildParameters(), request.BuildFiles(), session);
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResponse TaobaoFuwuPurchaseOrderPayRawAsync(TaobaoRequest request, string session = "") {
@@ -131,12 +95,7 @@ public class FuwuApi {
         request.Require("param_str");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sale.link.gen", request.BuildParameters(), request.BuildFiles(), "");
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResult<string> TaobaoFuwuSaleLinkGenAsync(string session, TaobaoRequest request) {
@@ -144,12 +103,7 @@ public class FuwuApi {
         request.Require("param_str");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sale.link.gen", request.BuildParameters(), request.BuildFiles(), session);
-        string dataVal = "";
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetString(obj, "url", "");
-        }
-        return TaobaoResult<string>.Wrap(raw, dataVal);
+        return TaobaoResult<string>.BindScalar(raw, "url", "");
     }
 
     public async TaobaoResponse TaobaoFuwuSaleLinkGenRawAsync(TaobaoRequest request, string session = "") {
@@ -166,15 +120,7 @@ public class FuwuApi {
         request.Require("current_page");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.scores.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoFuwuScoresGetScoreResult> dataVal = new List<TaobaoFuwuScoresGetScoreResult>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ScoreResult = TaobaoJson.GetJsonList(obj, "score_result");
-            for (int i = 0; i < list_ScoreResult.Count; i = i + 1) {
-            dataVal.Add(TaobaoFuwuScoresGetScoreResult.FromJson(list_ScoreResult[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFuwuScoresGetScoreResult>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFuwuScoresGetScoreResult>(raw, "score_result");
     }
 
     public async TaobaoResult<List<TaobaoFuwuScoresGetScoreResult>> TaobaoFuwuScoresGetAsync(string session, TaobaoRequest request) {
@@ -183,15 +129,7 @@ public class FuwuApi {
         request.Require("current_page");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.scores.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoFuwuScoresGetScoreResult> dataVal = new List<TaobaoFuwuScoresGetScoreResult>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ScoreResult = TaobaoJson.GetJsonList(obj, "score_result");
-            for (int i = 0; i < list_ScoreResult.Count; i = i + 1) {
-            dataVal.Add(TaobaoFuwuScoresGetScoreResult.FromJson(list_ScoreResult[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFuwuScoresGetScoreResult>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFuwuScoresGetScoreResult>(raw, "score_result");
     }
 
     public async TaobaoResponse TaobaoFuwuScoresGetRawAsync(TaobaoRequest request, string session = "") {
@@ -209,15 +147,7 @@ public class FuwuApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sku.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFuwuSkuGetArticleViewResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFuwuSkuGetArticleViewResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFuwuSkuGetArticleViewResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFuwuSkuGetArticleViewResult>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoFuwuSkuGetArticleViewResult?> TaobaoFuwuSkuGetAsync(string session, TaobaoRequest request) {
@@ -226,15 +156,7 @@ public class FuwuApi {
         request.Require("nick");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sku.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFuwuSkuGetArticleViewResult? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFuwuSkuGetArticleViewResult.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFuwuSkuGetArticleViewResult?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFuwuSkuGetArticleViewResult>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoFuwuSkuGetRawAsync(TaobaoRequest request, string session = "") {
@@ -251,12 +173,7 @@ public class FuwuApi {
         request.Require("param_bill_record_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sp.billreord.add", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "add_result", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "add_result", false);
     }
 
     public async TaobaoResult<bool> TaobaoFuwuSpBillreordAddAsync(string session, TaobaoRequest request) {
@@ -264,12 +181,7 @@ public class FuwuApi {
         request.Require("param_bill_record_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sp.billreord.add", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "add_result", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "add_result", false);
     }
 
     public async TaobaoResponse TaobaoFuwuSpBillreordAddRawAsync(TaobaoRequest request, string session = "") {
@@ -285,12 +197,7 @@ public class FuwuApi {
         request.Require("param_income_confirm_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sp.confirm.apply", request.BuildParameters(), request.BuildFiles(), "");
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "apply_result", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "apply_result", 0L);
     }
 
     public async TaobaoResult<long> TaobaoFuwuSpConfirmApplyAsync(string session, TaobaoRequest request) {
@@ -298,12 +205,7 @@ public class FuwuApi {
         request.Require("param_income_confirm_d_t_o");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fuwu.sp.confirm.apply", request.BuildParameters(), request.BuildFiles(), session);
-        long dataVal = 0L;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetLong(obj, "apply_result", 0L);
-        }
-        return TaobaoResult<long>.Wrap(raw, dataVal);
+        return TaobaoResult<long>.BindScalar(raw, "apply_result", 0L);
     }
 
     public async TaobaoResponse TaobaoFuwuSpConfirmApplyRawAsync(TaobaoRequest request, string session = "") {
@@ -319,7 +221,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.order.search", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoVasOrderSearchResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoVasOrderSearchResponse>(raw);
     }
 
     public async TaobaoVasOrderSearchResponse TaobaoVasOrderSearchAsync(string session, TaobaoRequest request) {
@@ -327,7 +229,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.order.search", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoVasOrderSearchResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoVasOrderSearchResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoVasOrderSearchRawAsync(TaobaoRequest request, string session = "") {
@@ -343,7 +245,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.subsc.search", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoVasSubscSearchResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoVasSubscSearchResponse>(raw);
     }
 
     public async TaobaoVasSubscSearchResponse TaobaoVasSubscSearchAsync(string session, TaobaoRequest request) {
@@ -351,7 +253,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.subsc.search", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoVasSubscSearchResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoVasSubscSearchResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoVasSubscSearchRawAsync(TaobaoRequest request, string session = "") {
@@ -368,15 +270,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.subscribe.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoVasSubscribeGetArticleUserSubscribe> dataVal = new List<TaobaoVasSubscribeGetArticleUserSubscribe>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ArticleUserSubscribes = TaobaoJson.GetJsonList(obj, "article_user_subscribes");
-            for (int i = 0; i < list_ArticleUserSubscribes.Count; i = i + 1) {
-            dataVal.Add(TaobaoVasSubscribeGetArticleUserSubscribe.FromJson(list_ArticleUserSubscribes[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoVasSubscribeGetArticleUserSubscribe>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoVasSubscribeGetArticleUserSubscribe>(raw, "article_user_subscribes");
     }
 
     public async TaobaoResult<List<TaobaoVasSubscribeGetArticleUserSubscribe>> TaobaoVasSubscribeGetAsync(string session, TaobaoRequest request) {
@@ -385,15 +279,7 @@ public class FuwuApi {
         request.Require("article_code");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.vas.subscribe.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoVasSubscribeGetArticleUserSubscribe> dataVal = new List<TaobaoVasSubscribeGetArticleUserSubscribe>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_ArticleUserSubscribes = TaobaoJson.GetJsonList(obj, "article_user_subscribes");
-            for (int i = 0; i < list_ArticleUserSubscribes.Count; i = i + 1) {
-            dataVal.Add(TaobaoVasSubscribeGetArticleUserSubscribe.FromJson(list_ArticleUserSubscribes[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoVasSubscribeGetArticleUserSubscribe>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoVasSubscribeGetArticleUserSubscribe>(raw, "article_user_subscribes");
     }
 
     public async TaobaoResponse TaobaoVasSubscribeGetRawAsync(TaobaoRequest request, string session = "") {

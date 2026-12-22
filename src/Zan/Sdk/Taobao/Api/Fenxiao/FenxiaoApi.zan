@@ -23,7 +23,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.cooperation.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoCooperationGetCooperation>.Wrap(raw, TaobaoFenxiaoCooperationGetCooperation.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "cooperations")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoCooperationGetCooperation>.Bind(raw, "cooperations", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoCooperationGetCooperation> TaobaoFenxiaoCooperationGetAsync(string session, TaobaoRequest request) {
@@ -31,7 +31,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.cooperation.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoCooperationGetCooperation>.Wrap(raw, TaobaoFenxiaoCooperationGetCooperation.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "cooperations")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoCooperationGetCooperation>.Bind(raw, "cooperations", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoCooperationGetRawAsync(TaobaoRequest request, string session = "") {
@@ -47,12 +47,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.cooperation.update", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoCooperationUpdateAsync(string session, TaobaoRequest request) {
@@ -60,12 +55,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.cooperation.update", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoCooperationUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -81,7 +71,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.discounts.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoDiscountsGetDiscount>.Wrap(raw, TaobaoFenxiaoDiscountsGetDiscount.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "discounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDiscountsGetDiscount>.Bind(raw, "discounts", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoDiscountsGetDiscount> TaobaoFenxiaoDiscountsGetAsync(string session, TaobaoRequest request) {
@@ -89,7 +79,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.discounts.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoDiscountsGetDiscount>.Wrap(raw, TaobaoFenxiaoDiscountsGetDiscount.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "discounts")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDiscountsGetDiscount>.Bind(raw, "discounts", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDiscountsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -105,7 +95,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.items.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord>.Wrap(raw, TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "records")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord>.Bind(raw, "records", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord> TaobaoFenxiaoDistributorItemsGetAsync(string session, TaobaoRequest request) {
@@ -113,7 +103,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.items.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord>.Wrap(raw, TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "records")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoDistributorItemsGetFenxiaoItemRecord>.Bind(raw, "records", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDistributorItemsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -129,15 +119,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.product.quantity.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoDistributorProductQuantityGetResultDTO? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoDistributorProductQuantityGetResultDTO.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoDistributorProductQuantityGetResultDTO?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoDistributorProductQuantityGetResultDTO>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoFenxiaoDistributorProductQuantityGetResultDTO?> TaobaoFenxiaoDistributorProductQuantityGetAsync(string session, TaobaoRequest request) {
@@ -145,15 +127,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.product.quantity.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoDistributorProductQuantityGetResultDTO? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoDistributorProductQuantityGetResultDTO.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoDistributorProductQuantityGetResultDTO?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoDistributorProductQuantityGetResultDTO>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDistributorProductQuantityGetRawAsync(TaobaoRequest request, string session = "") {
@@ -169,7 +143,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.products.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoDistributorProductsGetFenxiaoProduct>.Wrap(raw, TaobaoFenxiaoDistributorProductsGetFenxiaoProduct.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), 0L, 0L, 0L, TaobaoJson.GetBool(raw != null ? raw.Data : null, "has_next", false));
+        return TaobaoPage<TaobaoFenxiaoDistributorProductsGetFenxiaoProduct>.BindHasNext(raw, "products", "has_next");
     }
 
     public async TaobaoPage<TaobaoFenxiaoDistributorProductsGetFenxiaoProduct> TaobaoFenxiaoDistributorProductsGetAsync(string session, TaobaoRequest request) {
@@ -177,7 +151,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.distributor.products.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoDistributorProductsGetFenxiaoProduct>.Wrap(raw, TaobaoFenxiaoDistributorProductsGetFenxiaoProduct.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), 0L, 0L, 0L, TaobaoJson.GetBool(raw != null ? raw.Data : null, "has_next", false));
+        return TaobaoPage<TaobaoFenxiaoDistributorProductsGetFenxiaoProduct>.BindHasNext(raw, "products", "has_next");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDistributorProductsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -193,15 +167,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.grades.get", request.BuildParameters(), request.BuildFiles(), "");
-        List<TaobaoFenxiaoGradesGetFenxiaoGrade> dataVal = new List<TaobaoFenxiaoGradesGetFenxiaoGrade>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_FenxiaoGrades = TaobaoJson.GetJsonList(obj, "fenxiao_grades");
-            for (int i = 0; i < list_FenxiaoGrades.Count; i = i + 1) {
-            dataVal.Add(TaobaoFenxiaoGradesGetFenxiaoGrade.FromJson(list_FenxiaoGrades[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFenxiaoGradesGetFenxiaoGrade>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFenxiaoGradesGetFenxiaoGrade>(raw, "fenxiao_grades");
     }
 
     public async TaobaoResult<List<TaobaoFenxiaoGradesGetFenxiaoGrade>> TaobaoFenxiaoGradesGetAsync(string session, TaobaoRequest request) {
@@ -209,15 +175,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.grades.get", request.BuildParameters(), request.BuildFiles(), session);
-        List<TaobaoFenxiaoGradesGetFenxiaoGrade> dataVal = new List<TaobaoFenxiaoGradesGetFenxiaoGrade>();
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            List<JsonValue> list_FenxiaoGrades = TaobaoJson.GetJsonList(obj, "fenxiao_grades");
-            for (int i = 0; i < list_FenxiaoGrades.Count; i = i + 1) {
-            dataVal.Add(TaobaoFenxiaoGradesGetFenxiaoGrade.FromJson(list_FenxiaoGrades[i]));
-            }
-        }
-        return TaobaoResult<List<TaobaoFenxiaoGradesGetFenxiaoGrade>>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindListResult<TaobaoFenxiaoGradesGetFenxiaoGrade>(raw, "fenxiao_grades");
     }
 
     public async TaobaoResponse TaobaoFenxiaoGradesGetRawAsync(TaobaoRequest request, string session = "") {
@@ -233,15 +191,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.login.user.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoLoginUserGetLoginUser? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_LoginUser = TaobaoJson.GetValue(obj, "login_user");
-            if (v_LoginUser != null && v_LoginUser.IsObject()) {
-            dataVal = TaobaoFenxiaoLoginUserGetLoginUser.FromJson(v_LoginUser);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoLoginUserGetLoginUser?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoLoginUserGetLoginUser>(raw, "login_user");
     }
 
     public async TaobaoResult<TaobaoFenxiaoLoginUserGetLoginUser?> TaobaoFenxiaoLoginUserGetAsync(string session, TaobaoRequest request) {
@@ -249,15 +199,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.login.user.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoLoginUserGetLoginUser? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_LoginUser = TaobaoJson.GetValue(obj, "login_user");
-            if (v_LoginUser != null && v_LoginUser.IsObject()) {
-            dataVal = TaobaoFenxiaoLoginUserGetLoginUser.FromJson(v_LoginUser);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoLoginUserGetLoginUser?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoLoginUserGetLoginUser>(raw, "login_user");
     }
 
     public async TaobaoResponse TaobaoFenxiaoLoginUserGetRawAsync(TaobaoRequest request, string session = "") {
@@ -274,7 +216,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.cancel", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoOrderCancelAsync(string session, TaobaoRequest request) {
@@ -283,7 +225,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.cancel", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoOrderCancelRawAsync(TaobaoRequest request, string session = "") {
@@ -300,12 +242,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.confirm.paid", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoOrderConfirmPaidAsync(string session, TaobaoRequest request) {
@@ -313,12 +250,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.confirm.paid", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoOrderConfirmPaidRawAsync(TaobaoRequest request, string session = "") {
@@ -334,7 +266,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.ship", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoOrderShipAsync(string session, TaobaoRequest request) {
@@ -342,7 +274,7 @@ public class FenxiaoApi {
         request.Require("purchase_order_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.order.ship", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoOrderShipRawAsync(TaobaoRequest request, string session = "") {
@@ -367,7 +299,7 @@ public class FenxiaoApi {
         request.Require("city");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductAddResponse TaobaoFenxiaoProductAddAsync(string session, TaobaoRequest request) {
@@ -384,7 +316,7 @@ public class FenxiaoApi {
         request.Require("city");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductAddRawAsync(TaobaoRequest request, string session = "") {
@@ -409,7 +341,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.gradeprice.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductGradepriceGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductGradepriceGetResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductGradepriceGetResponse TaobaoFenxiaoProductGradepriceGetAsync(string session, TaobaoRequest request) {
@@ -417,7 +349,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.gradeprice.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductGradepriceGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductGradepriceGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductGradepriceGetRawAsync(TaobaoRequest request, string session = "") {
@@ -436,12 +368,7 @@ public class FenxiaoApi {
         request.Require("prices");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.gradeprice.update", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoProductGradepriceUpdateAsync(string session, TaobaoRequest request) {
@@ -452,12 +379,7 @@ public class FenxiaoApi {
         request.Require("prices");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.gradeprice.update", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductGradepriceUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -477,7 +399,7 @@ public class FenxiaoApi {
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageDeleteAsync(string session, TaobaoRequest request) {
@@ -486,7 +408,7 @@ public class FenxiaoApi {
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductImageDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -504,7 +426,7 @@ public class FenxiaoApi {
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.upload", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductImageUploadAsync(string session, TaobaoRequest request) {
@@ -513,7 +435,7 @@ public class FenxiaoApi {
         request.Require("position");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.image.upload", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductImageUploadRawAsync(TaobaoRequest request, string session = "") {
@@ -532,7 +454,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.import.from.auction", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductImportFromAuctionResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductImportFromAuctionResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductImportFromAuctionResponse TaobaoFenxiaoProductImportFromAuctionAsync(string session, TaobaoRequest request) {
@@ -542,7 +464,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.import.from.auction", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductImportFromAuctionResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductImportFromAuctionResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductImportFromAuctionRawAsync(TaobaoRequest request, string session = "") {
@@ -560,12 +482,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.map.add", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoProductMapAddAsync(string session, TaobaoRequest request) {
@@ -573,12 +490,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.map.add", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductMapAddRawAsync(TaobaoRequest request, string session = "") {
@@ -595,7 +507,7 @@ public class FenxiaoApi {
         request.Require("quantity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.quantity.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductQuantityUpdateAsync(string session, TaobaoRequest request) {
@@ -604,7 +516,7 @@ public class FenxiaoApi {
         request.Require("quantity");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductQuantityUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -623,7 +535,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuAddAsync(string session, TaobaoRequest request) {
@@ -633,7 +545,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkuAddRawAsync(TaobaoRequest request, string session = "") {
@@ -652,7 +564,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuDeleteAsync(string session, TaobaoRequest request) {
@@ -661,7 +573,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkuDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -679,7 +591,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductSkuAddResponse TaobaoFenxiaoProductSkuUpdateAsync(string session, TaobaoRequest request) {
@@ -688,7 +600,7 @@ public class FenxiaoApi {
         request.Require("properties");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.sku.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductSkuAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductSkuAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkuUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -705,7 +617,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.skus.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoProductSkusGetFenxiaoSku>.Wrap(raw, TaobaoFenxiaoProductSkusGetFenxiaoSku.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "skus")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductSkusGetFenxiaoSku>.Bind(raw, "skus", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoProductSkusGetFenxiaoSku> TaobaoFenxiaoProductSkusGetAsync(string session, TaobaoRequest request) {
@@ -713,7 +625,7 @@ public class FenxiaoApi {
         request.Require("product_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.skus.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoProductSkusGetFenxiaoSku>.Wrap(raw, TaobaoFenxiaoProductSkusGetFenxiaoSku.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "skus")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductSkusGetFenxiaoSku>.Bind(raw, "skus", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductSkusGetRawAsync(TaobaoRequest request, string session = "") {
@@ -756,7 +668,7 @@ public class FenxiaoApi {
         request.Require("pid");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductUpdateResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductUpdateResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductUpdateResponse TaobaoFenxiaoProductUpdateAsync(string session, TaobaoRequest request) {
@@ -764,7 +676,7 @@ public class FenxiaoApi {
         request.Require("pid");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.product.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductUpdateResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductUpdateResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -784,7 +696,7 @@ public class FenxiaoApi {
         request.Require("dealer_cost_percent");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoProductcatAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductcatAddResponse>(raw);
     }
 
     public async TaobaoFenxiaoProductcatAddResponse TaobaoFenxiaoProductcatAddAsync(string session, TaobaoRequest request) {
@@ -796,7 +708,7 @@ public class FenxiaoApi {
         request.Require("dealer_cost_percent");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoProductcatAddResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoProductcatAddResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductcatAddRawAsync(TaobaoRequest request, string session = "") {
@@ -816,12 +728,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.delete", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoProductcatDeleteAsync(string session, TaobaoRequest request) {
@@ -829,12 +736,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.delete", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductcatDeleteRawAsync(TaobaoRequest request, string session = "") {
@@ -850,12 +752,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.update", request.BuildParameters(), request.BuildFiles(), "");
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoProductcatUpdateAsync(string session, TaobaoRequest request) {
@@ -863,12 +760,7 @@ public class FenxiaoApi {
         request.Require("product_line_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcat.update", request.BuildParameters(), request.BuildFiles(), session);
-        bool dataVal = false;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            dataVal = TaobaoJson.GetBool(obj, "is_success", false);
-        }
-        return TaobaoResult<bool>.Wrap(raw, dataVal);
+        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductcatUpdateRawAsync(TaobaoRequest request, string session = "") {
@@ -884,7 +776,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcats.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoProductcatsGetProductCat>.Wrap(raw, TaobaoFenxiaoProductcatsGetProductCat.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "productcats")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductcatsGetProductCat>.Bind(raw, "productcats", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoProductcatsGetProductCat> TaobaoFenxiaoProductcatsGetAsync(string session, TaobaoRequest request) {
@@ -892,7 +784,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.productcats.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoProductcatsGetProductCat>.Wrap(raw, TaobaoFenxiaoProductcatsGetProductCat.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "productcats")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductcatsGetProductCat>.Bind(raw, "productcats", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductcatsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -908,7 +800,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.products.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoProductsGetFenxiaoProduct>.Wrap(raw, TaobaoFenxiaoProductsGetFenxiaoProduct.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductsGetFenxiaoProduct>.Bind(raw, "products", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoProductsGetFenxiaoProduct> TaobaoFenxiaoProductsGetAsync(string session, TaobaoRequest request) {
@@ -916,7 +808,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.products.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoProductsGetFenxiaoProduct>.Wrap(raw, TaobaoFenxiaoProductsGetFenxiaoProduct.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "products")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoProductsGetFenxiaoProduct>.Bind(raw, "products", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoProductsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -932,15 +824,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.get", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoRefundQueryRefundDetail? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_RefundDetail = TaobaoJson.GetValue(obj, "refund_detail");
-            if (v_RefundDetail != null && v_RefundDetail.IsObject()) {
-            dataVal = TaobaoFenxiaoRefundQueryRefundDetail.FromJson(v_RefundDetail);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoRefundQueryRefundDetail>(raw, "refund_detail");
     }
 
     public async TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?> TaobaoFenxiaoRefundGetAsync(string session, TaobaoRequest request) {
@@ -948,15 +832,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.get", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoRefundQueryRefundDetail? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_RefundDetail = TaobaoJson.GetValue(obj, "refund_detail");
-            if (v_RefundDetail != null && v_RefundDetail.IsObject()) {
-            dataVal = TaobaoFenxiaoRefundQueryRefundDetail.FromJson(v_RefundDetail);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoRefundQueryRefundDetail?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoRefundQueryRefundDetail>(raw, "refund_detail");
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundGetRawAsync(TaobaoRequest request, string session = "") {
@@ -973,7 +849,7 @@ public class FenxiaoApi {
         request.Require("end_date");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoRefundQueryRefundDetail>.Wrap(raw, TaobaoFenxiaoRefundQueryRefundDetail.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_list")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoRefundQueryRefundDetail>.Bind(raw, "refund_list", "total_results");
     }
 
     public async TaobaoPage<TaobaoFenxiaoRefundQueryRefundDetail> TaobaoFenxiaoRefundQueryAsync(string session, TaobaoRequest request) {
@@ -982,7 +858,7 @@ public class FenxiaoApi {
         request.Require("end_date");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoRefundQueryRefundDetail>.Wrap(raw, TaobaoFenxiaoRefundQueryRefundDetail.FromJsonArray(TaobaoJson.GetJsonList(raw != null ? raw.Data : null, "refund_list")), TaobaoJson.GetLong(raw != null ? raw.Data : null, "total_results", 0L), 0L, 0L, false);
+        return TaobaoPage<TaobaoFenxiaoRefundQueryRefundDetail>.Bind(raw, "refund_list", "total_results");
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundQueryRawAsync(TaobaoRequest request, string session = "") {
@@ -999,7 +875,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.agree", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupAgreeAsync(string session, TaobaoRequest request) {
@@ -1007,7 +883,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.agree", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundSupAgreeRawAsync(TaobaoRequest request, string session = "") {
@@ -1023,7 +899,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.refuse", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoRefundSupRefuseAsync(string session, TaobaoRequest request) {
@@ -1031,7 +907,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.refund.sup.refuse", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRefundSupRefuseRawAsync(TaobaoRequest request, string session = "") {
@@ -1047,7 +923,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.requisitions.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoRequisitionsGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoRequisitionsGetResponse>(raw);
     }
 
     public async TaobaoFenxiaoRequisitionsGetResponse TaobaoFenxiaoRequisitionsGetAsync(string session, TaobaoRequest request) {
@@ -1055,7 +931,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.requisitions.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoRequisitionsGetResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoRequisitionsGetResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoRequisitionsGetRawAsync(TaobaoRequest request, string session = "") {
@@ -1071,7 +947,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.agree", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupAgreeAsync(string session, TaobaoRequest request) {
@@ -1079,7 +955,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.agree", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupAgreeRawAsync(TaobaoRequest request, string session = "") {
@@ -1095,7 +971,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.confirmgoods", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsAsync(string session, TaobaoRequest request) {
@@ -1103,7 +979,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.confirmgoods", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupConfirmgoodsRawAsync(TaobaoRequest request, string session = "") {
@@ -1119,7 +995,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuse", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseAsync(string session, TaobaoRequest request) {
@@ -1127,7 +1003,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuse", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupRefuseRawAsync(TaobaoRequest request, string session = "") {
@@ -1143,7 +1019,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuseconfirm", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoFenxiaoOrderShipResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmAsync(string session, TaobaoRequest request) {
@@ -1151,7 +1027,7 @@ public class FenxiaoApi {
         request.Require("refund_id");
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.returngoods.sup.refuseconfirm", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoFenxiaoOrderShipResponse.FromResponse(raw);
+        return TaobaoResponse.BindModel<TaobaoFenxiaoOrderShipResponse>(raw);
     }
 
     public async TaobaoResponse TaobaoFenxiaoReturngoodsSupRefuseconfirmRawAsync(TaobaoRequest request, string session = "") {
@@ -1167,15 +1043,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.add", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?> TaobaoFenxiaoTradePrepayOfflineAddAsync(string session, TaobaoRequest request) {
@@ -1183,15 +1051,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.add", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoFenxiaoTradePrepayOfflineAddRawAsync(TaobaoRequest request, string session = "") {
@@ -1207,15 +1067,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.reduce", request.BuildParameters(), request.BuildFiles(), "");
-        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo>(raw, "result");
     }
 
     public async TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?> TaobaoFenxiaoTradePrepayOfflineReduceAsync(string session, TaobaoRequest request) {
@@ -1223,15 +1075,7 @@ public class FenxiaoApi {
         
         TaobaoResponse raw = await this.client.CallAsync(
             "taobao.fenxiao.trade.prepay.offline.reduce", request.BuildParameters(), request.BuildFiles(), session);
-        TaobaoFenxiaoTradePrepayOfflineAddResultTopDo? dataVal = null;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue? obj = raw.Data;
-            JsonValue? v_Result = TaobaoJson.GetValue(obj, "result");
-            if (v_Result != null && v_Result.IsObject()) {
-            dataVal = TaobaoFenxiaoTradePrepayOfflineAddResultTopDo.FromJson(v_Result);
-            }
-        }
-        return TaobaoResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo?>.Wrap(raw, dataVal);
+        return TaobaoResponse.BindObjectResult<TaobaoFenxiaoTradePrepayOfflineAddResultTopDo>(raw, "result");
     }
 
     public async TaobaoResponse TaobaoFenxiaoTradePrepayOfflineReduceRawAsync(TaobaoRequest request, string session = "") {

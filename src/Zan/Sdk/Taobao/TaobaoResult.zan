@@ -1,14 +1,35 @@
+using Zan.Json;
+using Zan.Sdk.Core;
+
 namespace Zan.Sdk.Taobao;
 
-// 淘宝开放平台单字段结果统一泛型信封，消除 325 个单字段 *Response 包装类。
+// 淘宝开放平台单字段结果统一泛型信封，配合零二次序列化 BindObject / BindScalar 消除各模型手写 FromJson。
 public class TaobaoResult<T> {
     public T Data;
     public TaobaoResponse? Raw = null;
 
-    public static TaobaoResult<T> Wrap(TaobaoResponse raw, T data) {
+    public static TaobaoResult<T> Wrap(TaobaoResponse? raw, T data) {
         TaobaoResult<T> res = new TaobaoResult<T>();
         res.Data = data;
         res.Raw = raw;
         return res;
+    }
+
+    public static TaobaoResult<T> BindObject(TaobaoResponse? raw, string key) {
+        T val = default(T);
+        if (raw != null && raw.Data != null && raw.Data.IsObject() && key != null && key.Length > 0) {
+            JsonValue? inner = raw.Data.Get(key);
+            if (inner != null && (inner.IsObject() || inner.IsString())) {
+                val = Json.Bind<T>(inner);
+            }
+        }
+        return TaobaoResult<T>.Wrap(raw, val);
+    }
+
+    public static TaobaoResult<T> BindScalar(TaobaoResponse? raw, string key, T fallback) {
+        T val = (raw != null && raw.Data != null)
+            ? SdkEnvelope.BindKey<T>(raw.Data, key, fallback)
+            : fallback;
+        return TaobaoResult<T>.Wrap(raw, val);
     }
 }

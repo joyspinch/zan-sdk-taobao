@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using Zan.Json;
+using Zan.Sdk.Taobao;
+using Zan.Sdk.Taobao.Api.Item;
+using Zan.Sdk.Taobao.Api.Subuser;
+using Zan.Sdk.Taobao.Api.UniversalbpAccount;
+
+class Program {
+    static int failures = 0;
+
+    static void Check(bool cond, string msg) {
+        if (!cond) {
+            Console.WriteLine("FAIL: " + msg);
+            failures = failures + 1;
+        }
+    }
+
+    static void Main() {
+        // 1. WithSession 共享热连接池与配置变更写时分离验证
+        using (TaobaoClient root = new TaobaoClient("k1", "s1")) {
+            using (TaobaoClient tenantA = root.WithSession("sess_a")) {
+                using (TaobaoClient tenantB = root.WithSession("sess_b")) {
+                    Check((object)root.ConnectionPool == (object)tenantA.ConnectionPool, "tenantA shares root pool");
+                    Check((object)root.ConnectionPool == (object)tenantB.ConnectionPool, "tenantB shares root pool");
+                    tenantB.Timeout(12000);
+                    Check((object)root.ConnectionPool != (object)tenantB.ConnectionPool, "tenantB detaches pool on Timeout CoW");
+                    Check((object)root.ConnectionPool == (object)tenantA.ConnectionPool, "tenantA still shares root pool");
+                }
+            }
+        }
+        // 2. 非精简信封解包 + [JsonProperty] 特殊键名 (is_3D, delivery_time) + XML 单键嵌套数组自动解包验证
+        string itemEnvelope = "{\"item_get_response\":{\"item\":{\"num_iid\":\"998877665544\",\"title\":\"旗舰手机\",\"is_3D\":\"true\",\"delivery_time\":{\"need_delivery_time\":\"true\",\"delivery_time\":\"48小时发货\"},\"item_imgs\":{\"item_img\":[{\"id\":11,\"url\":\"https://img.tb/1.png\",\"position\":0},{\"id\":12,\"url\":\"https://img.tb/2.png\",\"position\":1}]},\"item_wireless_imgs\":{}},\"request_id\":\"req-tb-item\"}}";
+        TaobaoResponse itemRaw = TaobaoResponse.Parse(200, itemEnvelope, false);
+        Check(itemRaw.RequestId == "req-tb-item", "request_id extracted");
+        TaobaoResult<Item?> itemRes = TaobaoResponse.BindObjectResult<Item>(itemRaw, "item");
+        Check((object)itemRes.Raw == (object)itemRaw, "TaobaoResult.Raw preserved");
+        Check(itemRes.Data != null, "item bound");
+        if (itemRes.Data != null) {
+            Item boundItem = (Item)itemRes.Data;
+            Check(boundItem.NumIid == 998877665544L, "string-coerced int64 num_iid");
+            Check(boundItem.Is3D == true, "[JsonProperty(\"is_3D\")] bound");
+            if (boundItem.DeliveryTime != null) {
+                DeliveryTime dt = (DeliveryTime)boundItem.DeliveryTime;
+                Check(dt.DeliveryTime_ == "48小时发货", "[JsonProperty(\"delivery_time\")] DeliveryTime_ bound");
+            } else {
+                Check(false, "DeliveryTime bound");
+            }
+            Check(boundItem.ItemImgs.Count == 2 && boundItem.ItemImgs[1].Id == 12L,
+                "TOP XML single-key wrapped list item_imgs.item_img unwrapped");
+            Check(boundItem.ItemWirelessImgs.Count == 0, "empty TOP XML list wrapper {} unwrapped to empty list");
+        }
+        // 3. Universalbp 缩写词字段 ([JsonProperty("top_account_balance_v_o")]) 零重解析绑定验证
+        string ubpJson = "{\"result\":{\"top_account_balance_v_o\":{\"rt_cash_balance\":\"128.50\"}},\"request_id\":\"req-ubp\"}";
+        TaobaoResponse ubpRaw = TaobaoResponse.Parse(200, ubpJson, true);
+        TaobaoResult<TaobaoUniversalbpAccountGetBalanceTopResult?> ubpRes =
+            TaobaoResponse.BindObjectResult<TaobaoUniversalbpAccountGetBalanceTopResult>(ubpRaw, "result");
+        if (ubpRes.Data != null) {
+            TaobaoUniversalbpAccountGetBalanceTopResult ubpData = (TaobaoUniversalbpAccountGetBalanceTopResult)ubpRes.Data;
+            if (ubpData.TopAccountBalanceVO != null) {
+                TaobaoUniversalbpAccountGetBalanceTopAccountBalanceVo vo = (TaobaoUniversalbpAccountGetBalanceTopAccountBalanceVo)ubpData.TopAccountBalanceVO;
+                Check(vo.RtCashBalance == "128.50", "Universalbp VO acronym wire key bound");
+            } else {
+                Check(false, "TopAccountBalanceVO bound");
+            }
+        } else {
+            Check(false, "ubpRes.Data bound");
+        }
+        // 4. BindModel + Raw 自动回填 + BindScalar + TaobaoPage.Bind / BindPaged 验证
+        string catSearchJson = "{\"cat_search_result\":\"<schema/>\",\"total\":\"42\",\"request_id\":\"req-cat\"}";
+        TaobaoResponse catRaw = TaobaoResponse.Parse(200, catSearchJson, true);
+        AlibabaGpuSchemaCatsearchResponse catModel = TaobaoResponse.BindModel<AlibabaGpuSchemaCatsearchResponse>(catRaw);
+        Check(catModel.CatSearchResult == "<schema/>" && catModel.Total == 42L && (object)catModel.Raw == (object)catRaw,
+            "BindModel populated fields and Raw");
+
+        TaobaoResult<string> ruleRes = TaobaoResult<string>.BindScalar(catRaw, "cat_search_result", "");
+        Check(ruleRes.Data == "<schema/>", "BindScalar string");
+
+        string pageJson = "{\"items\":{\"item\":[{\"num_iid\":1001,\"title\":\"A\",\"has_discount\":\"true\"},{\"num_iid\":1002,\"title\":\"B\",\"has_discount\":false}]},\"total_results\":25,\"request_id\":\"req-page\"}";
+        TaobaoResponse pageRaw = TaobaoResponse.Parse(200, pageJson, true);
+        TaobaoPage<TaobaoItemsOnsaleGetItem> page = TaobaoPage<TaobaoItemsOnsaleGetItem>.Bind(pageRaw, "items", "total_results");
+        Check(page.TotalResults == 25L && page.Items.Count == 2 && page.Items[0].NumIid == 1001L && page.Items[0].HasDiscount,
+            "TaobaoPage.Bind unwrapped items.item and total_results");
+
+        string subPageJson = "{\"subaccounts\":[{\"sub_id\":501,\"sub_nick\":\"旗舰店:客服1\"}],\"total_count\":1,\"page_num\":2,\"page_size\":20}";
+        TaobaoResponse subRaw = TaobaoResponse.Parse(200, subPageJson, true);
+        TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> subPage =
+            TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.BindPaged(subRaw, "subaccounts", "total_count", "page_num", "page_size");
+        Check(subPage.TotalResults == 1L && subPage.PageNum == 2L && subPage.PageSize == 20L && subPage.Items.Count == 1 && subPage.Items[0].SubId == 501L,
+            "TaobaoPage.BindPaged bound full pagination metadata");
+
+        if (failures > 0) {
+            Environment.Exit(1);
+        }
+        Console.WriteLine("sdk_taobao_pipeline_ok");
+    }
+}
