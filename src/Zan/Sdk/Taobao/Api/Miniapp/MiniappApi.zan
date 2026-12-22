@@ -19,79 +19,40 @@ public class MiniappApi {
 
     // 外部触发云函数 (taobao.miniapp.cloud.function.invoke)
     public async TaobaoResult<string> TaobaoMiniappCloudFunctionInvokeAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("name");
-        request.Require("handler");
-        request.Require("env");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.miniapp.cloud.function.invoke", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "data", "");
+        return await this.TaobaoMiniappCloudFunctionInvokeAsync("", request);
     }
 
     public async TaobaoResult<string> TaobaoMiniappCloudFunctionInvokeAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("name");
-        request.Require("handler");
-        request.Require("env");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.miniapp.cloud.function.invoke", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "data", "");
+        return await this.client.ExecuteScalarAsync<string>("taobao.miniapp.cloud.function.invoke", request, "data", "", session, "name,handler,env");
     }
 
     public async TaobaoResponse TaobaoMiniappCloudFunctionInvokeRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("name");
-        request.Require("handler");
-        request.Require("env");
-        return await this.client.CallAsync(
-            "taobao.miniapp.cloud.function.invoke", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.miniapp.cloud.function.invoke", request, session, "name,handler,env");
     }
 
     // 用户开放信息获取 (taobao.miniapp.userInfo.get)
     public async TaobaoResult<TaobaoMiniappUserInfoGetResult?> TaobaoMiniappUserInfoGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.miniapp.userInfo.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoMiniappUserInfoGetResult>(raw, "result");
+        return await this.TaobaoMiniappUserInfoGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoMiniappUserInfoGetResult?> TaobaoMiniappUserInfoGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.miniapp.userInfo.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoMiniappUserInfoGetResult>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TaobaoMiniappUserInfoGetResult>("taobao.miniapp.userInfo.get", request, "result", session);
     }
 
     public async TaobaoResponse TaobaoMiniappUserInfoGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.miniapp.userInfo.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.miniapp.userInfo.get", request, session);
     }
 
     // 获取授权session信息 (taobao.openlink.session.get)
     public async TaobaoResult<TaobaoOpenlinkSessionGetResult?> TaobaoOpenlinkSessionGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("code");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.openlink.session.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoOpenlinkSessionGetResult>(raw, "result");
+        return await this.TaobaoOpenlinkSessionGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoOpenlinkSessionGetResult?> TaobaoOpenlinkSessionGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("code");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.openlink.session.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoOpenlinkSessionGetResult>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TaobaoOpenlinkSessionGetResult>("taobao.openlink.session.get", request, "result", session, "code");
     }
 
     public async TaobaoResponse TaobaoOpenlinkSessionGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("code");
-        return await this.client.CallAsync(
-            "taobao.openlink.session.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.openlink.session.get", request, session, "code");
     }
 }

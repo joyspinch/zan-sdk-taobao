@@ -19,49 +19,27 @@ public class TmcApi {
 
     // 获取消息队列积压情况 (taobao.tmc.queue.get)
     public async TaobaoResult<List<TaobaoTmcQueueGetTmcQueueInfo>> TaobaoTmcQueueGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("group_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.tmc.queue.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoTmcQueueGetTmcQueueInfo>(raw, "datas");
+        return await this.TaobaoTmcQueueGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoTmcQueueGetTmcQueueInfo>> TaobaoTmcQueueGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("group_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.tmc.queue.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoTmcQueueGetTmcQueueInfo>(raw, "datas");
+        return await this.client.ExecuteListAsync<TaobaoTmcQueueGetTmcQueueInfo>("taobao.tmc.queue.get", request, "datas", session, "group_name");
     }
 
     public async TaobaoResponse TaobaoTmcQueueGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("group_name");
-        return await this.client.CallAsync(
-            "taobao.tmc.queue.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.tmc.queue.get", request, session, "group_name");
     }
 
     // 获取用户开通的topic列表 (taobao.tmc.user.topics.get)
     public async TaobaoTmcUserTopicsGetResponse TaobaoTmcUserTopicsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.tmc.user.topics.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TaobaoTmcUserTopicsGetResponse>(raw);
+        return await this.TaobaoTmcUserTopicsGetAsync("", request);
     }
 
     public async TaobaoTmcUserTopicsGetResponse TaobaoTmcUserTopicsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.tmc.user.topics.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TaobaoTmcUserTopicsGetResponse>(raw);
+        return await this.client.ExecuteModelAsync<TaobaoTmcUserTopicsGetResponse>("taobao.tmc.user.topics.get", request, session);
     }
 
     public async TaobaoResponse TaobaoTmcUserTopicsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.tmc.user.topics.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.tmc.user.topics.get", request, session);
     }
 }

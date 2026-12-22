@@ -19,552 +19,271 @@ public partial class UniversalbpReportApi {
 
     // 获取出价建议 (taobao.universalbp.algo.getbidsuggestion)
     public async TaobaoResult<TaobaoUniversalbpAlgoGetbidsuggestionTopResult?> TaobaoUniversalbpAlgoGetbidsuggestionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAlgoGetbidsuggestionTopResult>(raw, "result");
+        return await this.TaobaoUniversalbpAlgoGetbidsuggestionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpAlgoGetbidsuggestionTopResult?> TaobaoUniversalbpAlgoGetbidsuggestionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpAlgoGetbidsuggestionTopResult>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpAlgoGetbidsuggestionTopResult>("taobao.universalbp.algo.getbidsuggestion", request, "result", session);
     }
 
     public async TaobaoResponse TaobaoUniversalbpAlgoGetbidsuggestionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.universalbp.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.algo.getbidsuggestion", request, session);
     }
 
     // 查询地域码表 (taobao.universalbp.commonapi.getcodeconfig)
     public async TaobaoResult<TaobaoUniversalbpCommonapiGetcodeconfigTopResult?> TaobaoUniversalbpCommonapiGetcodeconfigAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpCommonapiGetcodeconfigTopResult>(raw, "result");
+        return await this.TaobaoUniversalbpCommonapiGetcodeconfigAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpCommonapiGetcodeconfigTopResult?> TaobaoUniversalbpCommonapiGetcodeconfigAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpCommonapiGetcodeconfigTopResult>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpCommonapiGetcodeconfigTopResult>("taobao.universalbp.commonapi.getcodeconfig", request, "result", session);
     }
 
     public async TaobaoResponse TaobaoUniversalbpCommonapiGetcodeconfigRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.universalbp.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.commonapi.getcodeconfig", request, session);
     }
 
     // 批量获取出价建议 (taobao.universalbp.new.algo.getbatchbidsuggestion)
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbatchbidsuggestionTopResult?> TaobaoUniversalbpNewAlgoGetbatchbidsuggestionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_list_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbatchbidsuggestion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbatchbidsuggestionTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewAlgoGetbatchbidsuggestionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbatchbidsuggestionTopResult?> TaobaoUniversalbpNewAlgoGetbatchbidsuggestionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_list_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbatchbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbatchbidsuggestionTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewAlgoGetbatchbidsuggestionTopResult>("taobao.universalbp.new.algo.getbatchbidsuggestion", request, "top_result", session, "top_service_context,algo_query_list_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAlgoGetbatchbidsuggestionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_list_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbatchbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.algo.getbatchbidsuggestion", request, session, "top_service_context,algo_query_list_v_o");
     }
 
     // 获取出价建议 (taobao.universalbp.new.algo.getbidsuggestion)
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbidsuggestionTopResult?> TaobaoUniversalbpNewAlgoGetbidsuggestionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbidsuggestionTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewAlgoGetbidsuggestionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbidsuggestionTopResult?> TaobaoUniversalbpNewAlgoGetbidsuggestionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbidsuggestionTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewAlgoGetbidsuggestionTopResult>("taobao.universalbp.new.algo.getbidsuggestion", request, "top_result", session, "top_service_context,algo_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAlgoGetbidsuggestionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("algo_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbidsuggestion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.algo.getbidsuggestion", request, session, "top_service_context,algo_query_v_o");
     }
 
     // taobao.universalbp.new.algo.getbudgetsuggestion (taobao.universalbp.new.algo.getbudgetsuggestion)
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain?> TaobaoUniversalbpNewAlgoGetbudgetsuggestionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbudgetsuggestion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewAlgoGetbudgetsuggestionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain?> TaobaoUniversalbpNewAlgoGetbudgetsuggestionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbudgetsuggestion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain>("taobao.universalbp.new.algo.getbudgetsuggestion", request, "top_result", session, "algo_query_v_o,top_service_context");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAlgoGetbudgetsuggestionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.algo.getbudgetsuggestion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.algo.getbudgetsuggestion", request, session, "algo_query_v_o,top_service_context");
     }
 
     // taobao.universalbp.new.algo.geteffectprediction (taobao.universalbp.new.algo.geteffectprediction)
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain?> TaobaoUniversalbpNewAlgoGeteffectpredictionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.geteffectprediction", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewAlgoGeteffectpredictionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain?> TaobaoUniversalbpNewAlgoGeteffectpredictionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.algo.geteffectprediction", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain>("taobao.universalbp.new.algo.geteffectprediction", request, "top_result", session, "algo_query_v_o,top_service_context");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewAlgoGeteffectpredictionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("algo_query_v_o");
-        request.Require("top_service_context");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.algo.geteffectprediction", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.algo.geteffectprediction", request, session, "algo_query_v_o,top_service_context");
     }
 
     // 查询地域码表 (taobao.universalbp.new.commonapi.getcodeconfig)
     public async TaobaoResult<TaobaoUniversalbpNewCommonapiGetcodeconfigTopResult?> TaobaoUniversalbpNewCommonapiGetcodeconfigAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCommonapiGetcodeconfigTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewCommonapiGetcodeconfigAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewCommonapiGetcodeconfigTopResult?> TaobaoUniversalbpNewCommonapiGetcodeconfigAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewCommonapiGetcodeconfigTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewCommonapiGetcodeconfigTopResult>("taobao.universalbp.new.commonapi.getcodeconfig", request, "top_result", session, "top_service_context");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewCommonapiGetcodeconfigRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.commonapi.getcodeconfig", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.commonapi.getcodeconfig", request, session, "top_service_context");
     }
 
     // 创建异步下载任务 (taobao.universalbp.new.report.async.create.download.task)
     public async TaobaoResult<TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult?> TaobaoUniversalbpNewReportAsyncCreateDownloadTaskAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.create.download.task", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportAsyncCreateDownloadTaskAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult?> TaobaoUniversalbpNewReportAsyncCreateDownloadTaskAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.create.download.task", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult>("taobao.universalbp.new.report.async.create.download.task", request, "top_result", session, "top_service_context,report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportAsyncCreateDownloadTaskRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.create.download.task", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.async.create.download.task", request, session, "top_service_context,report_query_v_o");
     }
 
     // 查询异步下载任务列表 (taobao.universalbp.new.report.async.download.find.task.page)
     public async TaobaoResult<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopResult?> TaobaoUniversalbpNewReportAsyncDownloadFindTaskPageAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.find.task.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportAsyncDownloadFindTaskPageAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopResult?> TaobaoUniversalbpNewReportAsyncDownloadFindTaskPageAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.find.task.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpReportAsyncDownloadFindTaskPageTopResult>("taobao.universalbp.new.report.async.download.find.task.page", request, "top_result", session, "top_service_context,async_rpt_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportAsyncDownloadFindTaskPageRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.find.task.page", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.async.download.find.task.page", request, session, "top_service_context,async_rpt_query_v_o");
     }
 
     // 获取下载链接 (taobao.universalbp.new.report.async.download.get.url)
     public async TaobaoResult<TaobaoUniversalbpReportAsyncDownloadGetUrlTopResult?> TaobaoUniversalbpNewReportAsyncDownloadGetUrlAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.get.url", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncDownloadGetUrlTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportAsyncDownloadGetUrlAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpReportAsyncDownloadGetUrlTopResult?> TaobaoUniversalbpNewReportAsyncDownloadGetUrlAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.get.url", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportAsyncDownloadGetUrlTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpReportAsyncDownloadGetUrlTopResult>("taobao.universalbp.new.report.async.download.get.url", request, "top_result", session, "top_service_context,async_rpt_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportAsyncDownloadGetUrlRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("async_rpt_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.async.download.get.url", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.async.download.get.url", request, session, "top_service_context,async_rpt_query_v_o");
     }
 
     // 账户花费数据汇总 (taobao.universalbp.new.report.chargesum)
     public async TaobaoResult<TaobaoUniversalbpReportChargesumTopResult?> TaobaoUniversalbpNewReportChargesumAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.chargesum", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportChargesumTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportChargesumAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpReportChargesumTopResult?> TaobaoUniversalbpNewReportChargesumAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.chargesum", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpReportChargesumTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpReportChargesumTopResult>("taobao.universalbp.new.report.chargesum", request, "top_result", session, "top_service_context,report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportChargesumRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.chargesum", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.chargesum", request, session, "top_service_context,report_query_v_o");
     }
 
     // 账户报表查询 (taobao.universalbp.new.report.query.account)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryAccountAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_account_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.account", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryAccountAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryAccountAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_account_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.account", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.account", request, "top_result", session, "top_service_context,top_account_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryAccountRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_account_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.account", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.account", request, session, "top_service_context,top_account_report_query_v_o");
     }
 
     // 单元报表查询 (taobao.universalbp.new.report.query.adgroup)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult?> TaobaoUniversalbpNewReportQueryAdgroupAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_adgroup_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.adgroup", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryAdgroupAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult?> TaobaoUniversalbpNewReportQueryAdgroupAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_adgroup_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.adgroup", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAdgroupTopResult>("taobao.universalbp.new.report.query.adgroup", request, "top_result", session, "top_service_context,top_adgroup_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryAdgroupRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_adgroup_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.adgroup", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.adgroup", request, session, "top_service_context,top_adgroup_report_query_v_o");
     }
 
     // 地域报表查询 (taobao.universalbp.new.report.query.area)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryAreaAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_area_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.area", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryAreaAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryAreaAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_area_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.area", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.area", request, "top_result", session, "top_service_context,top_area_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryAreaRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_area_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.area", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.area", request, session, "top_service_context,top_area_report_query_v_o");
     }
 
     // 关键词报表查询 (taobao.universalbp.new.report.query.bidword)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryBidwordAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_bid_word_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.bidword", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryBidwordAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryBidwordAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_bid_word_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.bidword", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.bidword", request, "top_result", session, "top_service_context,top_bid_word_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryBidwordRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_bid_word_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.bidword", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.bidword", request, session, "top_service_context,top_bid_word_report_query_v_o");
     }
 
     // 计划报表查询 (taobao.universalbp.new.report.query.campaign)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult?> TaobaoUniversalbpNewReportQueryCampaignAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_campaign_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.campaign", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryCampaignAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult?> TaobaoUniversalbpNewReportQueryCampaignAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_campaign_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.campaign", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAdgroupTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAdgroupTopResult>("taobao.universalbp.new.report.query.campaign", request, "top_result", session, "top_service_context,top_campaign_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryCampaignRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_campaign_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.campaign", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.campaign", request, session, "top_service_context,top_campaign_report_query_v_o");
     }
 
     // 创意报表查询 (taobao.universalbp.new.report.query.creative)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryCreativeAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_creative_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.creative", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryCreativeAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryCreativeAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_creative_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.creative", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.creative", request, "top_result", session, "top_service_context,top_creative_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryCreativeRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_creative_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.creative", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.creative", request, session, "top_service_context,top_creative_report_query_v_o");
     }
 
     // 人群报表查询 (taobao.universalbp.new.report.query.crowd)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryCrowdAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_crowd_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.crowd", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryCrowdAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryCrowdAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_crowd_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.crowd", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.crowd", request, "top_result", session, "top_service_context,top_crowd_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryCrowdRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_crowd_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.crowd", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.crowd", request, session, "top_service_context,top_crowd_report_query_v_o");
     }
 
     // 宝贝主体报表查询 (taobao.universalbp.new.report.query.item.promotion)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryItemPromotionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_item_promotion_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.item.promotion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryItemPromotionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryItemPromotionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_item_promotion_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.item.promotion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.item.promotion", request, "top_result", session, "top_service_context,top_item_promotion_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryItemPromotionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_item_promotion_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.item.promotion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.item.promotion", request, session, "top_service_context,top_item_promotion_report_query_v_o");
     }
 
     // 其他主体报表查询 (taobao.universalbp.new.report.query.not.item.promotion)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryNotItemPromotionAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_other_promotion_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.not.item.promotion", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryNotItemPromotionAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryNotItemPromotionAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_other_promotion_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.not.item.promotion", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.not.item.promotion", request, "top_result", session, "top_service_context,top_other_promotion_report_query_v_o");
     }
 
     public async TaobaoResponse TaobaoUniversalbpNewReportQueryNotItemPromotionRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_other_promotion_report_query_v_o");
-        return await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.not.item.promotion", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.universalbp.new.report.query.not.item.promotion", request, session, "top_service_context,top_other_promotion_report_query_v_o");
     }
 
     // 实时报表查询 (taobao.universalbp.new.report.query.realtime)
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryRealtimeAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_real_time_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.realtime", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.TaobaoUniversalbpNewReportQueryRealtimeAsync("", request);
     }
 
     public async TaobaoResult<TaobaoUniversalbpNewReportQueryAreaTopResult?> TaobaoUniversalbpNewReportQueryRealtimeAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("top_service_context");
-        request.Require("top_real_time_report_query_v_o");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.universalbp.new.report.query.realtime", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoUniversalbpNewReportQueryAreaTopResult>(raw, "top_result");
+        return await this.client.ExecuteObjectAsync<TaobaoUniversalbpNewReportQueryAreaTopResult>("taobao.universalbp.new.report.query.realtime", request, "top_result", session, "top_service_context,top_real_time_report_query_v_o");
     }
 
 }

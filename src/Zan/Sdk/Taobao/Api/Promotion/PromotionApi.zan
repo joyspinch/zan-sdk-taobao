@@ -19,124 +19,66 @@ public class PromotionApi {
 
     // 定向优惠活动名称与描述违禁词检查 (taobao.marketing.promotion.kfc)
     public async TaobaoResult<bool> TaobaoMarketingPromotionKfcAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("promotion_title");
-        request.Require("promotion_desc");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.marketing.promotion.kfc", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.TaobaoMarketingPromotionKfcAsync("", request);
     }
 
     public async TaobaoResult<bool> TaobaoMarketingPromotionKfcAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("promotion_title");
-        request.Require("promotion_desc");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.marketing.promotion.kfc", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.client.ExecuteScalarAsync<bool>("taobao.marketing.promotion.kfc", request, "is_success", false, session, "promotion_title,promotion_desc");
     }
 
     public async TaobaoResponse TaobaoMarketingPromotionKfcRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("promotion_title");
-        request.Require("promotion_desc");
-        return await this.client.CallAsync(
-            "taobao.marketing.promotion.kfc", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.marketing.promotion.kfc", request, session, "promotion_title,promotion_desc");
     }
 
     // 查询某个卖家的店铺优惠券领取活动 (taobao.promotion.activity.get)
     public async TaobaoResult<List<TaobaoPromotionActivityGetActivity>> TaobaoPromotionActivityGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.activity.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoPromotionActivityGetActivity>(raw, "activitys");
+        return await this.TaobaoPromotionActivityGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoPromotionActivityGetActivity>> TaobaoPromotionActivityGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.activity.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoPromotionActivityGetActivity>(raw, "activitys");
+        return await this.client.ExecuteListAsync<TaobaoPromotionActivityGetActivity>("taobao.promotion.activity.get", request, "activitys", session);
     }
 
     public async TaobaoResponse TaobaoPromotionActivityGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.promotion.activity.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.promotion.activity.get", request, session);
     }
 
     // 查询卖家优惠券 (taobao.promotion.coupons.get)
     public async TaobaoPage<TaobaoPromotionCouponsGetCoupon> TaobaoPromotionCouponsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.coupons.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoPromotionCouponsGetCoupon>.Bind(raw, "coupons", "total_results");
+        return await this.TaobaoPromotionCouponsGetAsync("", request);
     }
 
     public async TaobaoPage<TaobaoPromotionCouponsGetCoupon> TaobaoPromotionCouponsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.coupons.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoPromotionCouponsGetCoupon>.Bind(raw, "coupons", "total_results");
+        return await this.client.ExecutePageAsync<TaobaoPromotionCouponsGetCoupon>("taobao.promotion.coupons.get", request, "coupons", "total_results", session);
     }
 
     public async TaobaoResponse TaobaoPromotionCouponsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.promotion.coupons.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.promotion.coupons.get", request, session);
     }
 
     // 限时打折详情查询 (taobao.promotion.limitdiscount.detail.get)
     public async TaobaoResult<List<TaobaoPromotionLimitdiscountDetailGetLimitDiscountDetail>> TaobaoPromotionLimitdiscountDetailGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("limit_discount_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.limitdiscount.detail.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoPromotionLimitdiscountDetailGetLimitDiscountDetail>(raw, "item_discount_detail_list");
+        return await this.TaobaoPromotionLimitdiscountDetailGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoPromotionLimitdiscountDetailGetLimitDiscountDetail>> TaobaoPromotionLimitdiscountDetailGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("limit_discount_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.limitdiscount.detail.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoPromotionLimitdiscountDetailGetLimitDiscountDetail>(raw, "item_discount_detail_list");
+        return await this.client.ExecuteListAsync<TaobaoPromotionLimitdiscountDetailGetLimitDiscountDetail>("taobao.promotion.limitdiscount.detail.get", request, "item_discount_detail_list", session, "limit_discount_id");
     }
 
     public async TaobaoResponse TaobaoPromotionLimitdiscountDetailGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("limit_discount_id");
-        return await this.client.CallAsync(
-            "taobao.promotion.limitdiscount.detail.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.promotion.limitdiscount.detail.get", request, session, "limit_discount_id");
     }
 
     // 搭配套餐查询 (taobao.promotion.meal.get)
     public async TaobaoResult<List<TaobaoPromotionMealGetMeal>> TaobaoPromotionMealGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.meal.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoPromotionMealGetMeal>(raw, "meal_list");
+        return await this.TaobaoPromotionMealGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoPromotionMealGetMeal>> TaobaoPromotionMealGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.promotion.meal.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoPromotionMealGetMeal>(raw, "meal_list");
+        return await this.client.ExecuteListAsync<TaobaoPromotionMealGetMeal>("taobao.promotion.meal.get", request, "meal_list", session);
     }
 
     public async TaobaoResponse TaobaoPromotionMealGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.promotion.meal.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.promotion.meal.get", request, session);
     }
 }

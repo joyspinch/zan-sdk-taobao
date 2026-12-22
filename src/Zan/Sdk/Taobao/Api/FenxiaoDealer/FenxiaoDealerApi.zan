@@ -19,160 +19,79 @@ public class FenxiaoDealerApi {
 
     // 供应商/分销商通过采购申请/经销采购单申请 (taobao.fenxiao.dealer.requisitionorder.agree)
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderAgreeAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.agree", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.TaobaoFenxiaoDealerRequisitionorderAgreeAsync("", request);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderAgreeAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.agree", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.client.ExecuteScalarAsync<bool>("taobao.fenxiao.dealer.requisitionorder.agree", request, "is_success", false, session);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderAgreeRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.agree", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.agree", request, session);
     }
 
     // 供应商/分销商关闭采购申请/经销采购单 (taobao.fenxiao.dealer.requisitionorder.close)
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderCloseAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("reason");
-        request.Require("reason_detail");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.close", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.TaobaoFenxiaoDealerRequisitionorderCloseAsync("", request);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderCloseAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("reason");
-        request.Require("reason_detail");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.close", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.client.ExecuteScalarAsync<bool>("taobao.fenxiao.dealer.requisitionorder.close", request, "is_success", false, session, "dealer_order_id,reason,reason_detail");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderCloseRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("reason");
-        request.Require("reason_detail");
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.close", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.close", request, session, "dealer_order_id,reason,reason_detail");
     }
 
     // 创建经销采购申请 (taobao.fenxiao.dealer.requisitionorder.create)
     public async TaobaoResult<long> TaobaoFenxiaoDealerRequisitionorderCreateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.create", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<long>.BindScalar(raw, "dealer_order_id", 0L);
+        return await this.TaobaoFenxiaoDealerRequisitionorderCreateAsync("", request);
     }
 
     public async TaobaoResult<long> TaobaoFenxiaoDealerRequisitionorderCreateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.create", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<long>.BindScalar(raw, "dealer_order_id", 0L);
+        return await this.client.ExecuteScalarAsync<long>("taobao.fenxiao.dealer.requisitionorder.create", request, "dealer_order_id", 0L, session);
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderCreateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.create", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.create", request, session);
     }
 
     // 批量查询采购申请/经销采购单 (taobao.fenxiao.dealer.requisitionorder.get)
     public async TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> TaobaoFenxiaoDealerRequisitionorderGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_date");
-        request.Require("end_date");
-        request.Require("identity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Bind(raw, "dealer_orders", "total_results");
+        return await this.TaobaoFenxiaoDealerRequisitionorderGetAsync("", request);
     }
 
     public async TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder> TaobaoFenxiaoDealerRequisitionorderGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_date");
-        request.Require("end_date");
-        request.Require("identity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>.Bind(raw, "dealer_orders", "total_results");
+        return await this.client.ExecutePageAsync<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>("taobao.fenxiao.dealer.requisitionorder.get", request, "dealer_orders", "total_results", session, "start_date,end_date,identity");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_date");
-        request.Require("end_date");
-        request.Require("identity");
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.get", request, session, "start_date,end_date,identity");
     }
 
     // 按编号查询采购申请/经销采购单 (taobao.fenxiao.dealer.requisitionorder.query)
     public async TaobaoResult<List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>> TaobaoFenxiaoDealerRequisitionorderQueryAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_ids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>(raw, "dealer_orders");
+        return await this.TaobaoFenxiaoDealerRequisitionorderQueryAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>> TaobaoFenxiaoDealerRequisitionorderQueryAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_ids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>(raw, "dealer_orders");
+        return await this.client.ExecuteListAsync<TaobaoFenxiaoDealerRequisitionorderGetDealerOrder>("taobao.fenxiao.dealer.requisitionorder.query", request, "dealer_orders", session, "dealer_order_ids");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderQueryRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_ids");
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.query", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.query", request, session, "dealer_order_ids");
     }
 
     // 修改经销采购单备注 (taobao.fenxiao.dealer.requisitionorder.remark.update)
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderRemarkUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("supplier_memo_flag");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.remark.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.TaobaoFenxiaoDealerRequisitionorderRemarkUpdateAsync("", request);
     }
 
     public async TaobaoResult<bool> TaobaoFenxiaoDealerRequisitionorderRemarkUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("supplier_memo_flag");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.remark.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.client.ExecuteScalarAsync<bool>("taobao.fenxiao.dealer.requisitionorder.remark.update", request, "is_success", false, session, "dealer_order_id,supplier_memo_flag");
     }
 
     public async TaobaoResponse TaobaoFenxiaoDealerRequisitionorderRemarkUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("dealer_order_id");
-        request.Require("supplier_memo_flag");
-        return await this.client.CallAsync(
-            "taobao.fenxiao.dealer.requisitionorder.remark.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.fenxiao.dealer.requisitionorder.remark.update", request, session, "dealer_order_id,supplier_memo_flag");
     }
 }

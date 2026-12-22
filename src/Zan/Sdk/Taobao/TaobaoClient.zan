@@ -545,4 +545,58 @@ public class TaobaoClient : IDisposable {
             throw new TaobaoException("client.invalidArguments", field + " 不能为空", 0, "");
         }
     }
+
+    public async TaobaoResponse ExecuteRawAsync(string apiMethod, TaobaoRequest request,
+                                                string session = "", string requiredCsv = "") {
+        TaobaoRequest req = TaobaoRequest.RequireValidated(request, requiredCsv);
+        return await this.CallAsync(apiMethod, req.BuildParameters(), req.BuildFiles(), session);
+    }
+
+    public async T ExecuteModelAsync<T>(string apiMethod, TaobaoRequest request,
+                                        string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoResponse.BindModel<T>(raw);
+    }
+
+    public async TaobaoResult<T?> ExecuteObjectAsync<T>(string apiMethod, TaobaoRequest request,
+                                                        string key, string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoResponse.BindObjectResult<T>(raw, key);
+    }
+
+    public async TaobaoResult<List<T>> ExecuteListAsync<T>(string apiMethod, TaobaoRequest request,
+                                                           string key, string session = "",
+                                                           string requiredCsv = "", string itemKey = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoResponse.BindListResult<T>(raw, key, itemKey);
+    }
+
+    public async TaobaoPage<T> ExecutePageAsync<T>(string apiMethod, TaobaoRequest request,
+                                                   string listKey, string totalKey = "total_results",
+                                                   string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoPage<T>.Bind(raw, listKey, totalKey);
+    }
+
+    public async TaobaoPage<T> ExecutePageHasNextAsync<T>(string apiMethod, TaobaoRequest request,
+                                                          string listKey, string hasNextKey = "has_next",
+                                                          string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoPage<T>.BindHasNext(raw, listKey, hasNextKey);
+    }
+
+    public async TaobaoPage<T> ExecutePagedAsync<T>(string apiMethod, TaobaoRequest request,
+                                                    string listKey, string totalKey,
+                                                    string pageNumKey, string pageSizeKey,
+                                                    string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoPage<T>.BindPaged(raw, listKey, totalKey, pageNumKey, pageSizeKey);
+    }
+
+    public async TaobaoResult<T> ExecuteScalarAsync<T>(string apiMethod, TaobaoRequest request,
+                                                       string key, T fallback,
+                                                       string session = "", string requiredCsv = "") {
+        TaobaoResponse raw = await this.ExecuteRawAsync(apiMethod, request, session, requiredCsv);
+        return TaobaoResult<T>.BindScalar(raw, key, fallback);
+    }
 }

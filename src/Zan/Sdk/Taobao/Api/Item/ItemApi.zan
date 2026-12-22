@@ -19,1246 +19,612 @@ public class ItemApi {
 
     // 获取产品发布规则接口 (alibaba.gpu.add.schema.get)
     public async TaobaoResult<string> AlibabaGpuAddSchemaGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.add.schema.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "add_product_rule", "");
+        return await this.AlibabaGpuAddSchemaGetAsync("", request);
     }
 
     public async TaobaoResult<string> AlibabaGpuAddSchemaGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.add.schema.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "add_product_rule", "");
+        return await this.client.ExecuteScalarAsync<string>("alibaba.gpu.add.schema.get", request, "add_product_rule", "", session, "leaf_cat_id,provider_id");
     }
 
     public async TaobaoResponse AlibabaGpuAddSchemaGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("provider_id");
-        return await this.client.CallAsync(
-            "alibaba.gpu.add.schema.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("alibaba.gpu.add.schema.get", request, session, "leaf_cat_id,provider_id");
     }
 
     // 使用schema文件发布产品 (alibaba.gpu.schema.add)
     public async TaobaoResult<string> AlibabaGpuSchemaAddAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "add_product_result", "");
+        return await this.AlibabaGpuSchemaAddAsync("", request);
     }
 
     public async TaobaoResult<string> AlibabaGpuSchemaAddAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "add_product_result", "");
+        return await this.client.ExecuteScalarAsync<string>("alibaba.gpu.schema.add", request, "add_product_result", "", session, "leaf_cat_id,schema_xml_fields,provider_id");
     }
 
     public async TaobaoResponse AlibabaGpuSchemaAddRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        return await this.client.CallAsync(
-            "alibaba.gpu.schema.add", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("alibaba.gpu.schema.add", request, session, "leaf_cat_id,schema_xml_fields,provider_id");
     }
 
     // 按类目查询spu接口 (alibaba.gpu.schema.catsearch)
     public async AlibabaGpuSchemaCatsearchResponse AlibabaGpuSchemaCatsearchAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("current_page");
-        request.Require("page_size");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.catsearch", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<AlibabaGpuSchemaCatsearchResponse>(raw);
+        return await this.AlibabaGpuSchemaCatsearchAsync("", request);
     }
 
     public async AlibabaGpuSchemaCatsearchResponse AlibabaGpuSchemaCatsearchAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("current_page");
-        request.Require("page_size");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.catsearch", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<AlibabaGpuSchemaCatsearchResponse>(raw);
+        return await this.client.ExecuteModelAsync<AlibabaGpuSchemaCatsearchResponse>("alibaba.gpu.schema.catsearch", request, session, "leaf_cat_id,current_page,page_size,provider_id");
     }
 
     public async TaobaoResponse AlibabaGpuSchemaCatsearchRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("leaf_cat_id");
-        request.Require("current_page");
-        request.Require("page_size");
-        request.Require("provider_id");
-        return await this.client.CallAsync(
-            "alibaba.gpu.schema.catsearch", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("alibaba.gpu.schema.catsearch", request, session, "leaf_cat_id,current_page,page_size,provider_id");
     }
 
     // 产品更新接口 (alibaba.gpu.schema.update)
     public async TaobaoResult<string> AlibabaGpuSchemaUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "update_product_result", "");
+        return await this.AlibabaGpuSchemaUpdateAsync("", request);
     }
 
     public async TaobaoResult<string> AlibabaGpuSchemaUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.schema.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "update_product_result", "");
+        return await this.client.ExecuteScalarAsync<string>("alibaba.gpu.schema.update", request, "update_product_result", "", session, "product_id,schema_xml_fields,provider_id");
     }
 
     public async TaobaoResponse AlibabaGpuSchemaUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("schema_xml_fields");
-        request.Require("provider_id");
-        return await this.client.CallAsync(
-            "alibaba.gpu.schema.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("alibaba.gpu.schema.update", request, session, "product_id,schema_xml_fields,provider_id");
     }
 
     // 获取产品编辑schema规则的接口 (alibaba.gpu.update.schema.get)
     public async TaobaoResult<string> AlibabaGpuUpdateSchemaGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.update.schema.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "update_product_rule", "");
+        return await this.AlibabaGpuUpdateSchemaGetAsync("", request);
     }
 
     public async TaobaoResult<string> AlibabaGpuUpdateSchemaGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("provider_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "alibaba.gpu.update.schema.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "update_product_rule", "");
+        return await this.client.ExecuteScalarAsync<string>("alibaba.gpu.update.schema.get", request, "update_product_rule", "", session, "product_id,provider_id");
     }
 
     public async TaobaoResponse AlibabaGpuUpdateSchemaGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("product_id");
-        request.Require("provider_id");
-        return await this.client.CallAsync(
-            "alibaba.gpu.update.schema.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("alibaba.gpu.update.schema.get", request, session, "product_id,provider_id");
     }
 
     // taobao.item.anchor.get (taobao.item.anchor.get)
     public async TaobaoItemAnchorGetResponse TaobaoItemAnchorGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("type");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.anchor.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TaobaoItemAnchorGetResponse>(raw);
+        return await this.TaobaoItemAnchorGetAsync("", request);
     }
 
     public async TaobaoItemAnchorGetResponse TaobaoItemAnchorGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("type");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.anchor.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TaobaoItemAnchorGetResponse>(raw);
+        return await this.client.ExecuteModelAsync<TaobaoItemAnchorGetResponse>("taobao.item.anchor.get", request, session, "cat_id,type");
     }
 
     public async TaobaoResponse TaobaoItemAnchorGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("type");
-        return await this.client.CallAsync(
-            "taobao.item.anchor.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.anchor.get", request, session, "cat_id,type");
     }
 
     // taobao.item.barcode.update (taobao.item.barcode.update)
     public async TaobaoResult<Item?> TaobaoItemBarcodeUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.barcode.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoItemBarcodeUpdateAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoItemBarcodeUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.barcode.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.item.barcode.update", request, "item", session, "item_id");
     }
 
     public async TaobaoResponse TaobaoItemBarcodeUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        return await this.client.CallAsync(
-            "taobao.item.barcode.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.barcode.update", request, session, "item_id");
     }
 
     // taobao.item.delete (taobao.item.delete)
     public async TaobaoResult<Item?> TaobaoItemDeleteAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoItemDeleteAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoItemDeleteAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.item.delete", request, "item", session, "num_iid");
     }
 
     public async TaobaoResponse TaobaoItemDeleteRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.delete", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.delete", request, session, "num_iid");
     }
 
     // taobao.item.img.delete (taobao.item.img.delete)
     public async TaobaoResult<ItemImg?> TaobaoItemImgDeleteAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.img.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.TaobaoItemImgDeleteAsync("", request);
     }
 
     public async TaobaoResult<ItemImg?> TaobaoItemImgDeleteAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.img.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.client.ExecuteObjectAsync<ItemImg>("taobao.item.img.delete", request, "item_img", session, "id,num_iid");
     }
 
     public async TaobaoResponse TaobaoItemImgDeleteRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.img.delete", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.img.delete", request, session, "id,num_iid");
     }
 
     // taobao.item.img.upload (taobao.item.img.upload)
     public async TaobaoResult<ItemImg?> TaobaoItemImgUploadAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.img.upload", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.TaobaoItemImgUploadAsync("", request);
     }
 
     public async TaobaoResult<ItemImg?> TaobaoItemImgUploadAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.img.upload", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.client.ExecuteObjectAsync<ItemImg>("taobao.item.img.upload", request, "item_img", session, "num_iid");
     }
 
     public async TaobaoResponse TaobaoItemImgUploadRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.img.upload", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.img.upload", request, session, "num_iid");
     }
 
     // taobao.item.joint.img (taobao.item.joint.img)
     public async TaobaoResult<ItemImg?> TaobaoItemJointImgAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.joint.img", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.TaobaoItemJointImgAsync("", request);
     }
 
     public async TaobaoResult<ItemImg?> TaobaoItemJointImgAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.joint.img", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<ItemImg>(raw, "item_img");
+        return await this.client.ExecuteObjectAsync<ItemImg>("taobao.item.joint.img", request, "item_img", session, "num_iid,pic_path");
     }
 
     public async TaobaoResponse TaobaoItemJointImgRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        return await this.client.CallAsync(
-            "taobao.item.joint.img", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.joint.img", request, session, "num_iid,pic_path");
     }
 
     // taobao.item.joint.propimg (taobao.item.joint.propimg)
     public async TaobaoResult<PropImg?> TaobaoItemJointPropimgAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.joint.propimg", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.TaobaoItemJointPropimgAsync("", request);
     }
 
     public async TaobaoResult<PropImg?> TaobaoItemJointPropimgAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.joint.propimg", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.client.ExecuteObjectAsync<PropImg>("taobao.item.joint.propimg", request, "prop_img", session, "num_iid,pic_path,properties");
     }
 
     public async TaobaoResponse TaobaoItemJointPropimgRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("pic_path");
-        request.Require("properties");
-        return await this.client.CallAsync(
-            "taobao.item.joint.propimg", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.joint.propimg", request, session, "num_iid,pic_path,properties");
     }
 
     // taobao.item.promotion.rule.get (taobao.item.promotion.rule.get)
     public async TaobaoItemPromotionRuleGetResponse TaobaoItemPromotionRuleGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.promotion.rule.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TaobaoItemPromotionRuleGetResponse>(raw);
+        return await this.TaobaoItemPromotionRuleGetAsync("", request);
     }
 
     public async TaobaoItemPromotionRuleGetResponse TaobaoItemPromotionRuleGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.promotion.rule.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TaobaoItemPromotionRuleGetResponse>(raw);
+        return await this.client.ExecuteModelAsync<TaobaoItemPromotionRuleGetResponse>("taobao.item.promotion.rule.get", request, session, "item_id");
     }
 
     public async TaobaoResponse TaobaoItemPromotionRuleGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        return await this.client.CallAsync(
-            "taobao.item.promotion.rule.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.promotion.rule.get", request, session, "item_id");
     }
 
     // taobao.item.propimg.delete (taobao.item.propimg.delete)
     public async TaobaoResult<PropImg?> TaobaoItemPropimgDeleteAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.propimg.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.TaobaoItemPropimgDeleteAsync("", request);
     }
 
     public async TaobaoResult<PropImg?> TaobaoItemPropimgDeleteAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.propimg.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.client.ExecuteObjectAsync<PropImg>("taobao.item.propimg.delete", request, "prop_img", session, "id,num_iid");
     }
 
     public async TaobaoResponse TaobaoItemPropimgDeleteRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.propimg.delete", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.propimg.delete", request, session, "id,num_iid");
     }
 
     // taobao.item.propimg.upload (taobao.item.propimg.upload)
     public async TaobaoResult<PropImg?> TaobaoItemPropimgUploadAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.propimg.upload", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.TaobaoItemPropimgUploadAsync("", request);
     }
 
     public async TaobaoResult<PropImg?> TaobaoItemPropimgUploadAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.propimg.upload", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<PropImg>(raw, "prop_img");
+        return await this.client.ExecuteObjectAsync<PropImg>("taobao.item.propimg.upload", request, "prop_img", session, "num_iid,properties");
     }
 
     public async TaobaoResponse TaobaoItemPropimgUploadRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        return await this.client.CallAsync(
-            "taobao.item.propimg.upload", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.propimg.upload", request, session, "num_iid,properties");
     }
 
     // taobao.item.quantity.update (taobao.item.quantity.update)
     public async TaobaoResult<Item?> TaobaoItemQuantityUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("quantity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.quantity.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoItemQuantityUpdateAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoItemQuantityUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("quantity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.item.quantity.update", request, "item", session, "num_iid,quantity");
     }
 
     public async TaobaoResponse TaobaoItemQuantityUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("quantity");
-        return await this.client.CallAsync(
-            "taobao.item.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.quantity.update", request, session, "num_iid,quantity");
     }
 
     // 获取单个商品详细信息 (taobao.item.seller.get)
     public async TaobaoResult<TaobaoItemSellerGetItem?> TaobaoItemSellerGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.seller.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoItemSellerGetItem>(raw, "item");
+        return await this.TaobaoItemSellerGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoItemSellerGetItem?> TaobaoItemSellerGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.seller.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoItemSellerGetItem>(raw, "item");
+        return await this.client.ExecuteObjectAsync<TaobaoItemSellerGetItem>("taobao.item.seller.get", request, "item", session, "fields,num_iid");
     }
 
     public async TaobaoResponse TaobaoItemSellerGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.seller.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.seller.get", request, session, "fields,num_iid");
     }
 
     // taobao.item.sizemapping.ocr (taobao.item.sizemapping.ocr)
     public async TaobaoResult<string> TaobaoItemSizemappingOcrAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("selected_sizes");
-        request.Require("size_group");
-        request.Require("url_list");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sizemapping.ocr", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "additional_data", "");
+        return await this.TaobaoItemSizemappingOcrAsync("", request);
     }
 
     public async TaobaoResult<string> TaobaoItemSizemappingOcrAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("selected_sizes");
-        request.Require("size_group");
-        request.Require("url_list");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sizemapping.ocr", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "additional_data", "");
+        return await this.client.ExecuteScalarAsync<string>("taobao.item.sizemapping.ocr", request, "additional_data", "", session, "cat_id,selected_sizes,size_group,url_list");
     }
 
     public async TaobaoResponse TaobaoItemSizemappingOcrRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("selected_sizes");
-        request.Require("size_group");
-        request.Require("url_list");
-        return await this.client.CallAsync(
-            "taobao.item.sizemapping.ocr", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sizemapping.ocr", request, session, "cat_id,selected_sizes,size_group,url_list");
     }
 
     // taobao.item.sku.add (taobao.item.sku.add)
     public async TaobaoResult<Sku?> TaobaoItemSkuAddAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("price");
-        request.Require("properties");
-        request.Require("quantity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.TaobaoItemSkuAddAsync("", request);
     }
 
     public async TaobaoResult<Sku?> TaobaoItemSkuAddAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("price");
-        request.Require("properties");
-        request.Require("quantity");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.client.ExecuteObjectAsync<Sku>("taobao.item.sku.add", request, "sku", session, "num_iid,price,properties,quantity");
     }
 
     public async TaobaoResponse TaobaoItemSkuAddRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("price");
-        request.Require("properties");
-        request.Require("quantity");
-        return await this.client.CallAsync(
-            "taobao.item.sku.add", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sku.add", request, session, "num_iid,price,properties,quantity");
     }
 
     // taobao.item.sku.delete (taobao.item.sku.delete)
     public async TaobaoResult<Sku?> TaobaoItemSkuDeleteAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.TaobaoItemSkuDeleteAsync("", request);
     }
 
     public async TaobaoResult<Sku?> TaobaoItemSkuDeleteAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.client.ExecuteObjectAsync<Sku>("taobao.item.sku.delete", request, "sku", session, "num_iid,properties");
     }
 
     public async TaobaoResponse TaobaoItemSkuDeleteRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        return await this.client.CallAsync(
-            "taobao.item.sku.delete", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sku.delete", request, session, "num_iid,properties");
     }
 
     // 获取SKU (taobao.item.sku.get)
     public async TaobaoResult<TaobaoItemSkuGetSku?> TaobaoItemSkuGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("sku_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoItemSkuGetSku>(raw, "sku");
+        return await this.TaobaoItemSkuGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoItemSkuGetSku?> TaobaoItemSkuGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("sku_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoItemSkuGetSku>(raw, "sku");
+        return await this.client.ExecuteObjectAsync<TaobaoItemSkuGetSku>("taobao.item.sku.get", request, "sku", session, "fields,sku_id");
     }
 
     public async TaobaoResponse TaobaoItemSkuGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("sku_id");
-        return await this.client.CallAsync(
-            "taobao.item.sku.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sku.get", request, session, "fields,sku_id");
     }
 
     // taobao.item.sku.price.update (taobao.item.sku.price.update)
     public async TaobaoResult<Sku?> TaobaoItemSkuPriceUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.price.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.TaobaoItemSkuPriceUpdateAsync("", request);
     }
 
     public async TaobaoResult<Sku?> TaobaoItemSkuPriceUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.price.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.client.ExecuteObjectAsync<Sku>("taobao.item.sku.price.update", request, "sku", session, "num_iid,properties");
     }
 
     public async TaobaoResponse TaobaoItemSkuPriceUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        return await this.client.CallAsync(
-            "taobao.item.sku.price.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sku.price.update", request, session, "num_iid,properties");
     }
 
     // taobao.item.sku.update (taobao.item.sku.update)
     public async TaobaoResult<Sku?> TaobaoItemSkuUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.TaobaoItemSkuUpdateAsync("", request);
     }
 
     public async TaobaoResult<Sku?> TaobaoItemSkuUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.sku.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Sku>(raw, "sku");
+        return await this.client.ExecuteObjectAsync<Sku>("taobao.item.sku.update", request, "sku", session, "num_iid,properties");
     }
 
     public async TaobaoResponse TaobaoItemSkuUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        request.Require("properties");
-        return await this.client.CallAsync(
-            "taobao.item.sku.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.sku.update", request, session, "num_iid,properties");
     }
 
     // 根据商品ID列表获取SKU信息 (taobao.item.skus.get)
     public async TaobaoResult<List<TaobaoItemSkusGetSku>> TaobaoItemSkusGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.skus.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoItemSkusGetSku>(raw, "skus");
+        return await this.TaobaoItemSkusGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoItemSkusGetSku>> TaobaoItemSkusGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.skus.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoItemSkusGetSku>(raw, "skus");
+        return await this.client.ExecuteListAsync<TaobaoItemSkusGetSku>("taobao.item.skus.get", request, "skus", session, "fields,num_iids");
     }
 
     public async TaobaoResponse TaobaoItemSkusGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        return await this.client.CallAsync(
-            "taobao.item.skus.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.skus.get", request, session, "fields,num_iids");
     }
 
     // taobao.item.templates.get (taobao.item.templates.get)
     public async TaobaoResult<List<ItemTemplate>> TaobaoItemTemplatesGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.templates.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<ItemTemplate>(raw, "item_template_list", "item_template");
+        return await this.TaobaoItemTemplatesGetAsync("", request);
     }
 
     public async TaobaoResult<List<ItemTemplate>> TaobaoItemTemplatesGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.templates.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<ItemTemplate>(raw, "item_template_list", "item_template");
+        return await this.client.ExecuteListAsync<ItemTemplate>("taobao.item.templates.get", request, "item_template_list", session, "", "item_template");
     }
 
     public async TaobaoResponse TaobaoItemTemplatesGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.item.templates.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.templates.get", request, session);
     }
 
     // taobao.item.update.delisting.tmall (taobao.item.update.delisting.tmall)
     public async TaobaoResult<Item?> TaobaoItemUpdateDelistingTmallAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.update.delisting.tmall", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoItemUpdateDelistingTmallAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoItemUpdateDelistingTmallAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.update.delisting.tmall", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.item.update.delisting.tmall", request, "item", session, "num_iid");
     }
 
     public async TaobaoResponse TaobaoItemUpdateDelistingTmallRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.update.delisting.tmall", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.update.delisting.tmall", request, session, "num_iid");
     }
 
     // taobao.item.update.listing.tmall (taobao.item.update.listing.tmall)
     public async TaobaoResult<Item?> TaobaoItemUpdateListingTmallAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.update.listing.tmall", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoItemUpdateListingTmallAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoItemUpdateListingTmallAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num");
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.item.update.listing.tmall", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.item.update.listing.tmall", request, "item", session, "num,num_iid");
     }
 
     public async TaobaoResponse TaobaoItemUpdateListingTmallRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num");
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.item.update.listing.tmall", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.item.update.listing.tmall", request, session, "num,num_iid");
     }
 
     // 查询商家被授权品牌列表和类目列表 (taobao.itemcats.authorize.get)
     public async TaobaoResult<TaobaoItemcatsAuthorizeGetSellerAuthorize?> TaobaoItemcatsAuthorizeGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.itemcats.authorize.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoItemcatsAuthorizeGetSellerAuthorize>(raw, "seller_authorize");
+        return await this.TaobaoItemcatsAuthorizeGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoItemcatsAuthorizeGetSellerAuthorize?> TaobaoItemcatsAuthorizeGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.itemcats.authorize.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoItemcatsAuthorizeGetSellerAuthorize>(raw, "seller_authorize");
+        return await this.client.ExecuteObjectAsync<TaobaoItemcatsAuthorizeGetSellerAuthorize>("taobao.itemcats.authorize.get", request, "seller_authorize", session, "fields");
     }
 
     public async TaobaoResponse TaobaoItemcatsAuthorizeGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        return await this.client.CallAsync(
-            "taobao.itemcats.authorize.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.itemcats.authorize.get", request, session, "fields");
     }
 
     // 获取后台供卖家发布商品的标准商品类目 (taobao.itemcats.get)
     public async TaobaoItemcatsGetResponse TaobaoItemcatsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.itemcats.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TaobaoItemcatsGetResponse>(raw);
+        return await this.TaobaoItemcatsGetAsync("", request);
     }
 
     public async TaobaoItemcatsGetResponse TaobaoItemcatsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.itemcats.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TaobaoItemcatsGetResponse>(raw);
+        return await this.client.ExecuteModelAsync<TaobaoItemcatsGetResponse>("taobao.itemcats.get", request, session);
     }
 
     public async TaobaoResponse TaobaoItemcatsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.itemcats.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.itemcats.get", request, session);
     }
 
     // taobao.items.custom.get (taobao.items.custom.get)
     public async TaobaoResult<List<Item>> TaobaoItemsCustomGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.custom.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<Item>(raw, "items", "item");
+        return await this.TaobaoItemsCustomGetAsync("", request);
     }
 
     public async TaobaoResult<List<Item>> TaobaoItemsCustomGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.custom.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<Item>(raw, "items", "item");
+        return await this.client.ExecuteListAsync<Item>("taobao.items.custom.get", request, "items", session, "fields,outer_id", "item");
     }
 
     public async TaobaoResponse TaobaoItemsCustomGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        return await this.client.CallAsync(
-            "taobao.items.custom.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.items.custom.get", request, session, "fields,outer_id");
     }
 
     // 得到当前会话用户库存中的商品列表 (taobao.items.inventory.get)
     public async TaobaoPage<TaobaoItemsInventoryGetItem> TaobaoItemsInventoryGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.inventory.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoItemsInventoryGetItem>.Bind(raw, "items", "total_results");
+        return await this.TaobaoItemsInventoryGetAsync("", request);
     }
 
     public async TaobaoPage<TaobaoItemsInventoryGetItem> TaobaoItemsInventoryGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.inventory.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoItemsInventoryGetItem>.Bind(raw, "items", "total_results");
+        return await this.client.ExecutePageAsync<TaobaoItemsInventoryGetItem>("taobao.items.inventory.get", request, "items", "total_results", session, "fields");
     }
 
     public async TaobaoResponse TaobaoItemsInventoryGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        return await this.client.CallAsync(
-            "taobao.items.inventory.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.items.inventory.get", request, session, "fields");
     }
 
     // 获取当前会话用户出售中的商品列表 (taobao.items.onsale.get)
     public async TaobaoPage<TaobaoItemsOnsaleGetItem> TaobaoItemsOnsaleGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.onsale.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoItemsOnsaleGetItem>.Bind(raw, "items", "total_results");
+        return await this.TaobaoItemsOnsaleGetAsync("", request);
     }
 
     public async TaobaoPage<TaobaoItemsOnsaleGetItem> TaobaoItemsOnsaleGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.onsale.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoItemsOnsaleGetItem>.Bind(raw, "items", "total_results");
+        return await this.client.ExecutePageAsync<TaobaoItemsOnsaleGetItem>("taobao.items.onsale.get", request, "items", "total_results", session, "fields");
     }
 
     public async TaobaoResponse TaobaoItemsOnsaleGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        return await this.client.CallAsync(
-            "taobao.items.onsale.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.items.onsale.get", request, session, "fields");
     }
 
     // 批量获取商品详细信息 (taobao.items.seller.list.get)
     public async TaobaoResult<List<TaobaoItemsSellerListGetItem>> TaobaoItemsSellerListGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.seller.list.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoItemsSellerListGetItem>(raw, "items");
+        return await this.TaobaoItemsSellerListGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoItemsSellerListGetItem>> TaobaoItemsSellerListGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.items.seller.list.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoItemsSellerListGetItem>(raw, "items");
+        return await this.client.ExecuteListAsync<TaobaoItemsSellerListGetItem>("taobao.items.seller.list.get", request, "items", session, "fields,num_iids");
     }
 
     public async TaobaoResponse TaobaoItemsSellerListGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("num_iids");
-        return await this.client.CallAsync(
-            "taobao.items.seller.list.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.items.seller.list.get", request, session, "fields,num_iids");
     }
 
     // 根据外部ID取商品SKU (taobao.skus.custom.get)
     public async TaobaoResult<List<TaobaoSkusCustomGetSku>> TaobaoSkusCustomGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.skus.custom.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSkusCustomGetSku>(raw, "skus");
+        return await this.TaobaoSkusCustomGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSkusCustomGetSku>> TaobaoSkusCustomGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.skus.custom.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSkusCustomGetSku>(raw, "skus");
+        return await this.client.ExecuteListAsync<TaobaoSkusCustomGetSku>("taobao.skus.custom.get", request, "skus", session, "fields,outer_id");
     }
 
     public async TaobaoResponse TaobaoSkusCustomGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("fields");
-        request.Require("outer_id");
-        return await this.client.CallAsync(
-            "taobao.skus.custom.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.skus.custom.get", request, session, "fields,outer_id");
     }
 
     // taobao.skus.quantity.update (taobao.skus.quantity.update)
     public async TaobaoResult<Item?> TaobaoSkusQuantityUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.skus.quantity.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.TaobaoSkusQuantityUpdateAsync("", request);
     }
 
     public async TaobaoResult<Item?> TaobaoSkusQuantityUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.skus.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<Item>(raw, "item");
+        return await this.client.ExecuteObjectAsync<Item>("taobao.skus.quantity.update", request, "item", session, "num_iid");
     }
 
     public async TaobaoResponse TaobaoSkusQuantityUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("num_iid");
-        return await this.client.CallAsync(
-            "taobao.skus.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.skus.quantity.update", request, session, "num_iid");
     }
 
     // 组合商品获取接口 (tmall.item.combine.get)
     public async TaobaoResult<List<string>> TmallItemCombineGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.combine.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<string>(raw, "results");
+        return await this.TmallItemCombineGetAsync("", request);
     }
 
     public async TaobaoResult<List<string>> TmallItemCombineGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.combine.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<string>(raw, "results");
+        return await this.client.ExecuteListAsync<string>("tmall.item.combine.get", request, "results", session);
     }
 
     public async TaobaoResponse TmallItemCombineGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "tmall.item.combine.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.combine.get", request, session);
     }
 
     // tmall.item.desc.modules.get (tmall.item.desc.modules.get)
     public async TaobaoResult<ModularDescInfo?> TmallItemDescModulesGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("usr_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.desc.modules.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<ModularDescInfo>(raw, "modular_desc_info");
+        return await this.TmallItemDescModulesGetAsync("", request);
     }
 
     public async TaobaoResult<ModularDescInfo?> TmallItemDescModulesGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("usr_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.desc.modules.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<ModularDescInfo>(raw, "modular_desc_info");
+        return await this.client.ExecuteObjectAsync<ModularDescInfo>("tmall.item.desc.modules.get", request, "modular_desc_info", session, "cat_id,usr_id");
     }
 
     public async TaobaoResponse TmallItemDescModulesGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("cat_id");
-        request.Require("usr_id");
-        return await this.client.CallAsync(
-            "tmall.item.desc.modules.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.desc.modules.get", request, session, "cat_id,usr_id");
     }
 
     // tmall.item.outerid.update (tmall.item.outerid.update)
     public async TaobaoResult<string> TmallItemOuteridUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.outerid.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "outerid_update_result", "");
+        return await this.TmallItemOuteridUpdateAsync("", request);
     }
 
     public async TaobaoResult<string> TmallItemOuteridUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.outerid.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "outerid_update_result", "");
+        return await this.client.ExecuteScalarAsync<string>("tmall.item.outerid.update", request, "outerid_update_result", "", session, "item_id");
     }
 
     public async TaobaoResponse TmallItemOuteridUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        return await this.client.CallAsync(
-            "tmall.item.outerid.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.outerid.update", request, session, "item_id");
     }
 
     // tmall.item.quantity.update (tmall.item.quantity.update)
     public async TaobaoResult<string> TmallItemQuantityUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.quantity.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "quantity_update_result", "");
+        return await this.TmallItemQuantityUpdateAsync("", request);
     }
 
     public async TaobaoResult<string> TmallItemQuantityUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "quantity_update_result", "");
+        return await this.client.ExecuteScalarAsync<string>("tmall.item.quantity.update", request, "quantity_update_result", "", session, "item_id");
     }
 
     public async TaobaoResponse TmallItemQuantityUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        return await this.client.CallAsync(
-            "tmall.item.quantity.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.quantity.update", request, session, "item_id");
     }
 
     // tmall.item.shiptime.update (tmall.item.shiptime.update)
     public async TaobaoResult<string> TmallItemShiptimeUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("option");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.shiptime.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<string>.BindScalar(raw, "result", "");
+        return await this.TmallItemShiptimeUpdateAsync("", request);
     }
 
     public async TaobaoResult<string> TmallItemShiptimeUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("option");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.shiptime.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<string>.BindScalar(raw, "result", "");
+        return await this.client.ExecuteScalarAsync<string>("tmall.item.shiptime.update", request, "result", "", session, "item_id,option");
     }
 
     public async TaobaoResponse TmallItemShiptimeUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("option");
-        return await this.client.CallAsync(
-            "tmall.item.shiptime.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.shiptime.update", request, session, "item_id,option");
     }
 
     // tmall.item.simpleschema.add (tmall.item.simpleschema.add)
     public async TmallItemSimpleschemaAddResponse TmallItemSimpleschemaAddAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("schema_xml_fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.simpleschema.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TmallItemSimpleschemaAddResponse>(raw);
+        return await this.TmallItemSimpleschemaAddAsync("", request);
     }
 
     public async TmallItemSimpleschemaAddResponse TmallItemSimpleschemaAddAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("schema_xml_fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.simpleschema.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TmallItemSimpleschemaAddResponse>(raw);
+        return await this.client.ExecuteModelAsync<TmallItemSimpleschemaAddResponse>("tmall.item.simpleschema.add", request, session, "schema_xml_fields");
     }
 
     public async TaobaoResponse TmallItemSimpleschemaAddRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("schema_xml_fields");
-        return await this.client.CallAsync(
-            "tmall.item.simpleschema.add", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.simpleschema.add", request, session, "schema_xml_fields");
     }
 
     // tmall.item.simpleschema.update (tmall.item.simpleschema.update)
     public async TmallItemSimpleschemaUpdateResponse TmallItemSimpleschemaUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("schema_xml_fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.simpleschema.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindModel<TmallItemSimpleschemaUpdateResponse>(raw);
+        return await this.TmallItemSimpleschemaUpdateAsync("", request);
     }
 
     public async TmallItemSimpleschemaUpdateResponse TmallItemSimpleschemaUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("schema_xml_fields");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.simpleschema.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindModel<TmallItemSimpleschemaUpdateResponse>(raw);
+        return await this.client.ExecuteModelAsync<TmallItemSimpleschemaUpdateResponse>("tmall.item.simpleschema.update", request, session, "item_id,schema_xml_fields");
     }
 
     public async TaobaoResponse TmallItemSimpleschemaUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("item_id");
-        request.Require("schema_xml_fields");
-        return await this.client.CallAsync(
-            "tmall.item.simpleschema.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.simpleschema.update", request, session, "item_id,schema_xml_fields");
     }
 
     // tmall.item.sizemapping.template.create (tmall.item.sizemapping.template.create)
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateCreateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.create", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.TmallItemSizemappingTemplateCreateAsync("", request);
     }
 
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateCreateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.create", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.client.ExecuteObjectAsync<TmallItemSizemappingTemplateGetModelDomain>("tmall.item.sizemapping.template.create", request, "size_mapping_template", session, "template_content,template_name");
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateCreateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_name");
-        return await this.client.CallAsync(
-            "tmall.item.sizemapping.template.create", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.sizemapping.template.create", request, session, "template_content,template_name");
     }
 
     // tmall.item.sizemapping.template.delete (tmall.item.sizemapping.template.delete)
     public async TaobaoResult<long> TmallItemSizemappingTemplateDeleteAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.delete", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<long>.BindScalar(raw, "template_id", 0L);
+        return await this.TmallItemSizemappingTemplateDeleteAsync("", request);
     }
 
     public async TaobaoResult<long> TmallItemSizemappingTemplateDeleteAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.delete", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<long>.BindScalar(raw, "template_id", 0L);
+        return await this.client.ExecuteScalarAsync<long>("tmall.item.sizemapping.template.delete", request, "template_id", 0L, session, "template_id");
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateDeleteRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        return await this.client.CallAsync(
-            "tmall.item.sizemapping.template.delete", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.sizemapping.template.delete", request, session, "template_id");
     }
 
     // tmall.item.sizemapping.template.get (tmall.item.sizemapping.template.get)
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.TmallItemSizemappingTemplateGetAsync("", request);
     }
 
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.client.ExecuteObjectAsync<TmallItemSizemappingTemplateGetModelDomain>("tmall.item.sizemapping.template.get", request, "size_mapping_template", session, "template_id");
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_id");
-        return await this.client.CallAsync(
-            "tmall.item.sizemapping.template.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.sizemapping.template.get", request, session, "template_id");
     }
 
     // tmall.item.sizemapping.template.update (tmall.item.sizemapping.template.update)
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_id");
-        request.Require("template_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.TmallItemSizemappingTemplateUpdateAsync("", request);
     }
 
     public async TaobaoResult<TmallItemSizemappingTemplateGetModelDomain?> TmallItemSizemappingTemplateUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_id");
-        request.Require("template_name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.template.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TmallItemSizemappingTemplateGetModelDomain>(raw, "size_mapping_template");
+        return await this.client.ExecuteObjectAsync<TmallItemSizemappingTemplateGetModelDomain>("tmall.item.sizemapping.template.update", request, "size_mapping_template", session, "template_content,template_id,template_name");
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplateUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("template_content");
-        request.Require("template_id");
-        request.Require("template_name");
-        return await this.client.CallAsync(
-            "tmall.item.sizemapping.template.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.sizemapping.template.update", request, session, "template_content,template_id,template_name");
     }
 
     // tmall.item.sizemapping.templates.list (tmall.item.sizemapping.templates.list)
     public async TaobaoResult<List<TmallItemSizemappingTemplatesListSizeMappingTemplateDomain>> TmallItemSizemappingTemplatesListAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.templates.list", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TmallItemSizemappingTemplatesListSizeMappingTemplateDomain>(raw, "size_mapping_templates", "size_mapping_template");
+        return await this.TmallItemSizemappingTemplatesListAsync("", request);
     }
 
     public async TaobaoResult<List<TmallItemSizemappingTemplatesListSizeMappingTemplateDomain>> TmallItemSizemappingTemplatesListAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.item.sizemapping.templates.list", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TmallItemSizemappingTemplatesListSizeMappingTemplateDomain>(raw, "size_mapping_templates", "size_mapping_template");
+        return await this.client.ExecuteListAsync<TmallItemSizemappingTemplatesListSizeMappingTemplateDomain>("tmall.item.sizemapping.templates.list", request, "size_mapping_templates", session, "", "size_mapping_template");
     }
 
     public async TaobaoResponse TmallItemSizemappingTemplatesListRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "tmall.item.sizemapping.templates.list", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.item.sizemapping.templates.list", request, session);
     }
 }

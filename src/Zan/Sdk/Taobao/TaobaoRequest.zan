@@ -75,4 +75,27 @@ public class TaobaoRequest {
 
     public Dictionary<string, string> BuildParameters() { return this.fields; }
     public Dictionary<string, TaobaoFileItem> BuildFiles() { return this.files; }
+
+    public static TaobaoRequest RequireValidated(TaobaoRequest request, string requiredCsv = "") {
+        if (request == null) {
+            throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, "");
+        }
+        if (requiredCsv != null && requiredCsv.Length > 0) {
+            int start = 0;
+            while (start < requiredCsv.Length) {
+                int comma = requiredCsv.IndexOf(",", start);
+                string token = comma < 0 ? requiredCsv.Substring(start) : requiredCsv.Substring(start, comma - start);
+                if (token.Length > 0) {
+                    if ((token[0] & 255) == 64) {
+                        request.RequireFile(token.Substring(1));
+                    } else {
+                        request.Require(token);
+                    }
+                }
+                if (comma < 0) { break; }
+                start = comma + 1;
+            }
+        }
+        return request;
+    }
 }

@@ -19,76 +19,40 @@ public class ChannelApi {
 
     // 查询供应商的产品数据 (tmall.channel.products.get)
     public async TaobaoPage<TmallChannelProductsGetTopProductDO> TmallChannelProductsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Bind(raw, "products", "total_results");
+        return await this.TmallChannelProductsGetAsync("", request);
     }
 
     public async TaobaoPage<TmallChannelProductsGetTopProductDO> TmallChannelProductsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TmallChannelProductsGetTopProductDO>.Bind(raw, "products", "total_results");
+        return await this.client.ExecutePageAsync<TmallChannelProductsGetTopProductDO>("tmall.channel.products.get", request, "products", "total_results", session);
     }
 
     public async TaobaoResponse TmallChannelProductsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "tmall.channel.products.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.channel.products.get", request, session);
     }
 
     // 渠道中心-查询产品列表 (tmall.channel.products.query)
     public async TaobaoResult<TmallChannelProductsQueryPageResultDto?> TmallChannelProductsQueryAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_size");
-        request.Require("page_num");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.products.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TmallChannelProductsQueryPageResultDto>(raw, "result");
+        return await this.TmallChannelProductsQueryAsync("", request);
     }
 
     public async TaobaoResult<TmallChannelProductsQueryPageResultDto?> TmallChannelProductsQueryAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_size");
-        request.Require("page_num");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.products.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TmallChannelProductsQueryPageResultDto>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TmallChannelProductsQueryPageResultDto>("tmall.channel.products.query", request, "result", session, "page_size,page_num");
     }
 
     public async TaobaoResponse TmallChannelProductsQueryRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_size");
-        request.Require("page_num");
-        return await this.client.CallAsync(
-            "tmall.channel.products.query", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.channel.products.query", request, session, "page_size,page_num");
     }
 
     // 创建渠道分销单 (tmall.channel.trade.order.create)
     public async TaobaoResult<List<string>> TmallChannelTradeOrderCreateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.trade.order.create", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<string>(raw, "main_purchase_order_list");
+        return await this.TmallChannelTradeOrderCreateAsync("", request);
     }
 
     public async TaobaoResult<List<string>> TmallChannelTradeOrderCreateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "tmall.channel.trade.order.create", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<string>(raw, "main_purchase_order_list");
+        return await this.client.ExecuteListAsync<string>("tmall.channel.trade.order.create", request, "main_purchase_order_list", session);
     }
 
     public async TaobaoResponse TmallChannelTradeOrderCreateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "tmall.channel.trade.order.create", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("tmall.channel.trade.order.create", request, session);
     }
 }

@@ -19,343 +19,183 @@ public class SubuserApi {
 
     // 子账号角色的新增（指定卖家） (taobao.sellercenter.role.add)
     public async TaobaoResult<TaobaoSellercenterRoleAddRole?> TaobaoSellercenterRoleAddAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        request.Require("name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.role.add", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoSellercenterRoleAddRole>(raw, "role");
+        return await this.TaobaoSellercenterRoleAddAsync("", request);
     }
 
     public async TaobaoResult<TaobaoSellercenterRoleAddRole?> TaobaoSellercenterRoleAddAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        request.Require("name");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.role.add", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoSellercenterRoleAddRole>(raw, "role");
+        return await this.client.ExecuteObjectAsync<TaobaoSellercenterRoleAddRole>("taobao.sellercenter.role.add", request, "role", session, "nick,name");
     }
 
     public async TaobaoResponse TaobaoSellercenterRoleAddRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        request.Require("name");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.role.add", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.role.add", request, session, "nick,name");
     }
 
     // 获取指定卖家的角色列表 (taobao.sellercenter.roles.get)
     public async TaobaoResult<List<TaobaoSellercenterRolesGetRole>> TaobaoSellercenterRolesGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.roles.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSellercenterRolesGetRole>(raw, "roles");
+        return await this.TaobaoSellercenterRolesGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSellercenterRolesGetRole>> TaobaoSellercenterRolesGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.roles.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSellercenterRolesGetRole>(raw, "roles");
+        return await this.client.ExecuteListAsync<TaobaoSellercenterRolesGetRole>("taobao.sellercenter.roles.get", request, "roles", session, "nick");
     }
 
     public async TaobaoResponse TaobaoSellercenterRolesGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.roles.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.roles.get", request, session, "nick");
     }
 
     // 查询指定的子账号的权限和角色信息 (taobao.sellercenter.subuser.permissions.roles.get)
     public async TaobaoResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission?> TaobaoSellercenterSubuserPermissionsRolesGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subuser.permissions.roles.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission>(raw, "subuser_permission");
+        return await this.TaobaoSellercenterSubuserPermissionsRolesGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission?> TaobaoSellercenterSubuserPermissionsRolesGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subuser.permissions.roles.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission>(raw, "subuser_permission");
+        return await this.client.ExecuteObjectAsync<TaobaoSellercenterSubuserPermissionsRolesGetSubUserPermission>("taobao.sellercenter.subuser.permissions.roles.get", request, "subuser_permission", session, "nick");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubuserPermissionsRolesGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.subuser.permissions.roles.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.subuser.permissions.roles.get", request, session, "nick");
     }
 
     // 查询指定账户的子账号列表 (taobao.sellercenter.subusers.get)
     public async TaobaoResult<List<TaobaoSellercenterSubusersGetSubUserInfo>> TaobaoSellercenterSubusersGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subusers.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSellercenterSubusersGetSubUserInfo>(raw, "subusers");
+        return await this.TaobaoSellercenterSubusersGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSellercenterSubusersGetSubUserInfo>> TaobaoSellercenterSubusersGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSellercenterSubusersGetSubUserInfo>(raw, "subusers");
+        return await this.client.ExecuteListAsync<TaobaoSellercenterSubusersGetSubUserInfo>("taobao.sellercenter.subusers.get", request, "subusers", session, "nick");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubusersGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.subusers.get", request, session, "nick");
     }
 
     // 通过主账号登陆态分页查询子账号列表 (taobao.sellercenter.subusers.page)
     public async TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo> TaobaoSellercenterSubusersPageAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.BindPaged(raw, "subusers", "total_count", "page_num", "page_size");
+        return await this.TaobaoSellercenterSubusersPageAsync("", request);
     }
 
     public async TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo> TaobaoSellercenterSubusersPageAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSellercenterSubusersGetSubUserInfo>.BindPaged(raw, "subusers", "total_count", "page_num", "page_size");
+        return await this.client.ExecutePagedAsync<TaobaoSellercenterSubusersGetSubUserInfo>("taobao.sellercenter.subusers.page", request, "subusers", "total_count", "page_num", "page_size", session, "nick");
     }
 
     public async TaobaoResponse TaobaoSellercenterSubusersPageRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.subusers.page", request, session, "nick");
     }
 
     // 获取指定用户的权限集合 (taobao.sellercenter.user.permissions.get)
     public async TaobaoResult<List<TaobaoSellercenterRoleAddPermission>> TaobaoSellercenterUserPermissionsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSellercenterRoleAddPermission>(raw, "permissions");
+        return await this.TaobaoSellercenterUserPermissionsGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSellercenterRoleAddPermission>> TaobaoSellercenterUserPermissionsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSellercenterRoleAddPermission>(raw, "permissions");
+        return await this.client.ExecuteListAsync<TaobaoSellercenterRoleAddPermission>("taobao.sellercenter.user.permissions.get", request, "permissions", session, "nick");
     }
 
     public async TaobaoResponse TaobaoSellercenterUserPermissionsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("nick");
-        return await this.client.CallAsync(
-            "taobao.sellercenter.user.permissions.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.sellercenter.user.permissions.get", request, session, "nick");
     }
 
     // 获取指定账户的所有部门列表 (taobao.subuser.departments.get)
     public async TaobaoResult<List<TaobaoSubuserDepartmentsGetDepartment>> TaobaoSubuserDepartmentsGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.departments.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSubuserDepartmentsGetDepartment>(raw, "departments");
+        return await this.TaobaoSubuserDepartmentsGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSubuserDepartmentsGetDepartment>> TaobaoSubuserDepartmentsGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.departments.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSubuserDepartmentsGetDepartment>(raw, "departments");
+        return await this.client.ExecuteListAsync<TaobaoSubuserDepartmentsGetDepartment>("taobao.subuser.departments.get", request, "departments", session, "user_nick");
     }
 
     public async TaobaoResponse TaobaoSubuserDepartmentsGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        return await this.client.CallAsync(
-            "taobao.subuser.departments.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subuser.departments.get", request, session, "user_nick");
     }
 
     // 获取指定账户的所有职务信息列表 (taobao.subuser.dutys.get)
     public async TaobaoResult<List<TaobaoSubuserDutysGetDuty>> TaobaoSubuserDutysGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.dutys.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSubuserDutysGetDuty>(raw, "dutys");
+        return await this.TaobaoSubuserDutysGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSubuserDutysGetDuty>> TaobaoSubuserDutysGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.dutys.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSubuserDutysGetDuty>(raw, "dutys");
+        return await this.client.ExecuteListAsync<TaobaoSubuserDutysGetDuty>("taobao.subuser.dutys.get", request, "dutys", session, "user_nick");
     }
 
     public async TaobaoResponse TaobaoSubuserDutysGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        return await this.client.CallAsync(
-            "taobao.subuser.dutys.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subuser.dutys.get", request, session, "user_nick");
     }
 
     // 获取指定账户子账号的详细信息 (taobao.subuser.fullinfo.get)
     public async TaobaoResult<TaobaoSubuserFullinfoGetSubUserFullInfo?> TaobaoSubuserFullinfoGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.fullinfo.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoSubuserFullinfoGetSubUserFullInfo>(raw, "sub_fullinfo");
+        return await this.TaobaoSubuserFullinfoGetAsync("", request);
     }
 
     public async TaobaoResult<TaobaoSubuserFullinfoGetSubUserFullInfo?> TaobaoSubuserFullinfoGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.fullinfo.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoSubuserFullinfoGetSubUserFullInfo>(raw, "sub_fullinfo");
+        return await this.client.ExecuteObjectAsync<TaobaoSubuserFullinfoGetSubUserFullInfo>("taobao.subuser.fullinfo.get", request, "sub_fullinfo", session);
     }
 
     public async TaobaoResponse TaobaoSubuserFullinfoGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.subuser.fullinfo.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subuser.fullinfo.get", request, session);
     }
 
     // 修改指定账户子账号的基本信息 (taobao.subuser.info.update)
     public async TaobaoResult<bool> TaobaoSubuserInfoUpdateAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("sub_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.info.update", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.TaobaoSubuserInfoUpdateAsync("", request);
     }
 
     public async TaobaoResult<bool> TaobaoSubuserInfoUpdateAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("sub_id");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subuser.info.update", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResult<bool>.BindScalar(raw, "is_success", false);
+        return await this.client.ExecuteScalarAsync<bool>("taobao.subuser.info.update", request, "is_success", false, session, "sub_id");
     }
 
     public async TaobaoResponse TaobaoSubuserInfoUpdateRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("sub_id");
-        return await this.client.CallAsync(
-            "taobao.subuser.info.update", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subuser.info.update", request, session, "sub_id");
     }
 
     // 获取指定账户的子账号简易信息列表 (taobao.subusers.get)
     public async TaobaoResult<List<TaobaoSubusersGetSubAccountInfo>> TaobaoSubusersGetAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.get", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindListResult<TaobaoSubusersGetSubAccountInfo>(raw, "subaccounts");
+        return await this.TaobaoSubusersGetAsync("", request);
     }
 
     public async TaobaoResult<List<TaobaoSubusersGetSubAccountInfo>> TaobaoSubusersGetAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindListResult<TaobaoSubusersGetSubAccountInfo>(raw, "subaccounts");
+        return await this.client.ExecuteListAsync<TaobaoSubusersGetSubAccountInfo>("taobao.subusers.get", request, "subaccounts", session, "user_nick");
     }
 
     public async TaobaoResponse TaobaoSubusersGetRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        return await this.client.CallAsync(
-            "taobao.subusers.get", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subusers.get", request, session, "user_nick");
     }
 
     // 根据当前子账号登陆态，获取该子账号基本信息 (taobao.subusers.info.query)
     public async TaobaoResult<TaobaoSubusersInfoQuerySubUserDO?> TaobaoSubusersInfoQueryAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.info.query", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoResponse.BindObjectResult<TaobaoSubusersInfoQuerySubUserDO>(raw, "result");
+        return await this.TaobaoSubusersInfoQueryAsync("", request);
     }
 
     public async TaobaoResult<TaobaoSubusersInfoQuerySubUserDO?> TaobaoSubusersInfoQueryAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.info.query", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoResponse.BindObjectResult<TaobaoSubusersInfoQuerySubUserDO>(raw, "result");
+        return await this.client.ExecuteObjectAsync<TaobaoSubusersInfoQuerySubUserDO>("taobao.subusers.info.query", request, "result", session);
     }
 
     public async TaobaoResponse TaobaoSubusersInfoQueryRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        return await this.client.CallAsync(
-            "taobao.subusers.info.query", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subusers.info.query", request, session);
     }
 
     // 分页获取指定账户的子账号简易信息列表（新isv建议使用taobao.sellercenter.subusers.page接口） (taobao.subusers.page)
     public async TaobaoPage<TaobaoSubusersGetSubAccountInfo> TaobaoSubusersPageAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
+        return await this.TaobaoSubusersPageAsync("", request);
     }
 
     public async TaobaoPage<TaobaoSubusersGetSubAccountInfo> TaobaoSubusersPageAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSubusersGetSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
+        return await this.client.ExecutePagedAsync<TaobaoSubusersGetSubAccountInfo>("taobao.subusers.page", request, "subaccounts", "total_count", "page_num", "page_size", session, "user_nick");
     }
 
     public async TaobaoResponse TaobaoSubusersPageRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("user_nick");
-        return await this.client.CallAsync(
-            "taobao.subusers.page", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subusers.page", request, session, "user_nick");
     }
 
     // 根据子账号登录名后缀模糊搜索子账号列表 (taobao.subusers.subaccount.search)
     public async TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> TaobaoSubusersSubaccountSearchAsync(TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("main_nick");
-        request.Require("filter_key");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), "");
-        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
+        return await this.TaobaoSubusersSubaccountSearchAsync("", request);
     }
 
     public async TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo> TaobaoSubusersSubaccountSearchAsync(string session, TaobaoRequest request) {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("main_nick");
-        request.Require("filter_key");
-        TaobaoResponse raw = await this.client.CallAsync(
-            "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), session);
-        return TaobaoPage<TaobaoSubusersSubaccountSearchSubAccountInfo>.BindPaged(raw, "subaccounts", "total_count", "page_num", "page_size");
+        return await this.client.ExecutePagedAsync<TaobaoSubusersSubaccountSearchSubAccountInfo>("taobao.subusers.subaccount.search", request, "subaccounts", "total_count", "page_num", "page_size", session, "main_nick,filter_key");
     }
 
     public async TaobaoResponse TaobaoSubusersSubaccountSearchRawAsync(TaobaoRequest request, string session = "") {
-        if (request == null) { throw new TaobaoException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("main_nick");
-        request.Require("filter_key");
-        return await this.client.CallAsync(
-            "taobao.subusers.subaccount.search", request.BuildParameters(), request.BuildFiles(), session);
+        return await this.client.ExecuteRawAsync("taobao.subusers.subaccount.search", request, session, "main_nick,filter_key");
     }
 }
