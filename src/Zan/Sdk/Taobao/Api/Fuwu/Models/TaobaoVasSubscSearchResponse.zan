@@ -10,5 +10,5 @@ public class TaobaoVasSubscSearchResponse {
     public List<TaobaoVasSubscSearchArticleSub> ArticleSubs = new List<TaobaoVasSubscSearchArticleSub>();
     // 总记录数
     public long TotalItem = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

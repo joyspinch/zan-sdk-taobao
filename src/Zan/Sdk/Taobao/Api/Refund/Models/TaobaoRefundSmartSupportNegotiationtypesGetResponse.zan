@@ -9,10 +9,10 @@ public class TaobaoRefundSmartSupportNegotiationtypesGetResponse {
     // 卖家退货地址列表
     public List<TaobaoRefundNegotiatereturnRenderAddress> AddressList = new List<TaobaoRefundNegotiatereturnRenderAddress>();
     // 可以协商的最大退款金额
-    public TaobaoRefundSmartSupportNegotiationtypesGetMaxRefundFeeDomain MaxRefundFee = null;
+    public TaobaoRefundSmartSupportNegotiationtypesGetMaxRefundFeeDomain? MaxRefundFee = null;
     // 支持的协商方案列表，本期开放协商方案：协商退货退款、协商部分退款挽回、协商撤销退款
     public List<TaobaoRefundSmartSupportNegotiationtypesGetNegotiationPlanTypeDomain> SupportedNegotiationPlans = new List<TaobaoRefundSmartSupportNegotiationtypesGetNegotiationPlanTypeDomain>();
     // 托管协商支持信息
-    public TaobaoRefundSmartSupportNegotiationtypesGetTrusteeshipSupportDomain Trusteeship = null;
-    public TaobaoResponse Raw = null;
+    public TaobaoRefundSmartSupportNegotiationtypesGetTrusteeshipSupportDomain? Trusteeship = null;
+    public TaobaoResponse? Raw = null;
 }

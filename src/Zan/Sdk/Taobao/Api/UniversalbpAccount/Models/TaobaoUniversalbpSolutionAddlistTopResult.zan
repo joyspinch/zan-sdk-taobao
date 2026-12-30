@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAccount;
 
 public class TaobaoUniversalbpSolutionAddlistTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("solution_add_result_v_o_top_part_data")]
-    public TaobaoUniversalbpSolutionAddlistTopPartData SolutionAddResultVOTopPartData = null;
+    public TaobaoUniversalbpSolutionAddlistTopPartData? SolutionAddResultVOTopPartData = null;
 }

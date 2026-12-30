@@ -24,7 +24,7 @@ public class TaobaoUniversalbpCrowdFindlistLabelVo {
     // 是否可以绑定多个定向,获取不到 默认为否,true:是 false:否
     public bool IsMulti = false;
     // 透传属性
-    public TaobaoUniversalbpCrowdFindlistLabelOptionProperties LabelOptionProperties = null;
+    public TaobaoUniversalbpCrowdFindlistLabelOptionProperties? LabelOptionProperties = null;
     // 人群类型，所属类型
     public string LabelGroupName = "";
 }

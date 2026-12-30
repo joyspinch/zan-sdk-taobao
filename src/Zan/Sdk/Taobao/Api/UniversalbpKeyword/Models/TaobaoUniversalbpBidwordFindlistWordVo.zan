@@ -18,7 +18,7 @@ public class TaobaoUniversalbpBidwordFindlistWordVo {
     // 词id
     public long BidwordId = 0L;
     // 抢位信息
-    public TaobaoUniversalbpBidwordFindlistBidStrategyVO BidStrategyInfo = null;
+    public TaobaoUniversalbpBidwordFindlistBidStrategyVO? BidStrategyInfo = null;
     // 报表数据
     public string ReportInfo = "";
 }

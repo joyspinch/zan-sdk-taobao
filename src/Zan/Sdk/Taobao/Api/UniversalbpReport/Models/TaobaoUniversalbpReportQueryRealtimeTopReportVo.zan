@@ -58,7 +58,7 @@ public class TaobaoUniversalbpReportQueryRealtimeTopReportVo {
     // 城市名称
     public string CityName = "";
     // 报表指标集合对象
-    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo ReportIndex = null;
+    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo? ReportIndex = null;
     // 小时ID
     public string HourId = "";
 }

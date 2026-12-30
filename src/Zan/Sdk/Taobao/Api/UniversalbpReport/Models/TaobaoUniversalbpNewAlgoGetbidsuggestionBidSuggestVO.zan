@@ -26,5 +26,5 @@ public class TaobaoUniversalbpNewAlgoGetbidsuggestionBidSuggestVO {
     // 人群关系实体
     public List<TaobaoUniversalbpNewAlgoGetbidsuggestionCrowdRefVO> CrowdList = new List<TaobaoUniversalbpNewAlgoGetbidsuggestionCrowdRefVO>();
     // 效果预估数据
-    public TaobaoUniversalbpAlgoGetbidsuggestionEffectPredictVo BidMiddleEffect = null;
+    public TaobaoUniversalbpAlgoGetbidsuggestionEffectPredictVo? BidMiddleEffect = null;
 }

@@ -16,9 +16,9 @@ public class TaobaoUniversalbpCrowdFindrecommendcrowdCrowdRefVo {
     // 定向状态,0:下线 1:上线
     public long OnlineStatus = 0L;
     // 人群
-    public TaobaoUniversalbpCrowdFindrecommendcrowdCrowdVo Crowd = null;
+    public TaobaoUniversalbpCrowdFindrecommendcrowdCrowdVo? Crowd = null;
     // 出价
-    public TaobaoUniversalbpCrowdFindlistPriceVo Price = null;
+    public TaobaoUniversalbpCrowdFindlistPriceVo? Price = null;
     // 横向管理
     public List<TaobaoUniversalbpLabelFindlistShowTagVO> ShowTagList = new List<TaobaoUniversalbpLabelFindlistShowTagVO>();
 }

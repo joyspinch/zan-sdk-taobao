@@ -18,7 +18,7 @@ public class TaobaoUniversalbpNewBidwordFindlistWordVO {
     // 匹配类型,1:精准匹配,4:广泛匹配
     public long MatchScope = 0L;
     // 抢位信息
-    public TaobaoUniversalbpNewBidwordFindlistBidStrategyVO BidStrategyInfo = null;
+    public TaobaoUniversalbpNewBidwordFindlistBidStrategyVO? BidStrategyInfo = null;
     // 报表数据
     public string ReportInfoMap = "";
 }

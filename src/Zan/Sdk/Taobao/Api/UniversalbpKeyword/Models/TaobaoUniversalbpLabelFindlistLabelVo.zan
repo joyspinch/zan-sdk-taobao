@@ -26,7 +26,7 @@ public class TaobaoUniversalbpLabelFindlistLabelVo {
     // 是否可以绑定多个定向,获取不到 默认为否,true:是 false:否
     public bool IsMulti = false;
     // 透传属性
-    public TaobaoUniversalbpCrowdFindlistLabelOptionProperties LabelOptionProperties = null;
+    public TaobaoUniversalbpCrowdFindlistLabelOptionProperties? LabelOptionProperties = null;
     // 额外的属性参数
     public string Properties = "";
     // 目标类目
@@ -38,5 +38,5 @@ public class TaobaoUniversalbpLabelFindlistLabelVo {
     // 标签tag
     public List<TaobaoUniversalbpLabelFindlistShowTagVO> ShowTagList = new List<TaobaoUniversalbpLabelFindlistShowTagVO>();
     // Label出价溢价信息
-    public TaobaoUniversalbpCrowdFindlistPriceVo Price = null;
+    public TaobaoUniversalbpCrowdFindlistPriceVo? Price = null;
 }

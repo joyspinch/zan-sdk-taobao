@@ -9,7 +9,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCreative;
 public class TaobaoUniversalbpNewCreativeCheckRoleTopResultDomain {
     // 结果集
     [JsonProperty("creative_role_v_o")]
-    public TaobaoUniversalbpNewCreativeCheckRoleCreativeRoleVODomain CreativeRoleVO = null;
+    public TaobaoUniversalbpNewCreativeCheckRoleCreativeRoleVODomain? CreativeRoleVO = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

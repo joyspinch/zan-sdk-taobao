@@ -11,5 +11,5 @@ public class TaobaoRefundSmartDeliveryinterceptFeedbackResponse {
     public bool ReceiveStatus = false;
     // 退款编号
     public long RefundId = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

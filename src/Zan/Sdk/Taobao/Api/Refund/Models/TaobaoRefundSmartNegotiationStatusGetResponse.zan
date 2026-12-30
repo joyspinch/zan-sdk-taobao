@@ -17,5 +17,5 @@ public class TaobaoRefundSmartNegotiationStatusGetResponse {
     public long RefundAmount = 0L;
     // 售后退款地址id
     public long ReturnAddress = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

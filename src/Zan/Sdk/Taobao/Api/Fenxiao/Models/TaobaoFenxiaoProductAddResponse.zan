@@ -9,5 +9,5 @@ public class TaobaoFenxiaoProductAddResponse {
     public long Pid = 0L;
     // 产品创建时间 时间格式：yyyy-MM-dd HH:mm:ss
     public string Created = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

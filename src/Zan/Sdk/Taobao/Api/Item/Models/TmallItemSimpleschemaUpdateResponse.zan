@@ -11,5 +11,5 @@ public class TmallItemSimpleschemaUpdateResponse {
     public string SkuMapJson = "";
     // 编辑商品的itemid
     public string UpdateItemResult = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

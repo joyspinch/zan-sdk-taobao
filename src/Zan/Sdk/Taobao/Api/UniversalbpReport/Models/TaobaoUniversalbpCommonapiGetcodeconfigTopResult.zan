@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 
 public class TaobaoUniversalbpCommonapiGetcodeconfigTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("area_group_v_o")]
-    public TaobaoUniversalbpCommonapiGetcodeconfigAreaGroupVo AreaGroupVO = null;
+    public TaobaoUniversalbpCommonapiGetcodeconfigAreaGroupVo? AreaGroupVO = null;
 }

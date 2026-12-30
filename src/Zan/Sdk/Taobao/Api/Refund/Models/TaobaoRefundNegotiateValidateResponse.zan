@@ -9,5 +9,5 @@ public class TaobaoRefundNegotiateValidateResponse {
     public string ValidMsg = "";
     // true：是，强协商且未协商 false：否，非强协商或强协商已协商
     public bool ValidResult = false;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

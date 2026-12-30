@@ -8,6 +8,6 @@ public class TaobaoRefundRefuseResponse {
     // 拒绝退款操作是否成功
     public bool IsSuccess = false;
     // 拒绝退款成功后，会返回Refund数据结构中的refund_id, status, modified字段
-    public Refund Refund = null;
-    public TaobaoResponse Raw = null;
+    public Refund? Refund = null;
+    public TaobaoResponse? Raw = null;
 }

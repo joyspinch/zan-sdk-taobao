@@ -12,7 +12,7 @@ public class TaobaoFenxiaoDealerRequisitionorderGetDealerOrder {
     // 总采购数量
     public long QuantityCount = 0L;
     // 收货人信息
-    public TaobaoFenxiaoDealerRequisitionorderGetReceiver Receiver = null;
+    public TaobaoFenxiaoDealerRequisitionorderGetReceiver? Receiver = null;
     // 物流费用(精确到2位小数;单位:元。如:200.07，表示:200元7分 )
     public string LogisticsFee = "";
     // 折让费用(精确到2位小数;单位:元。如:200.07，表示:200元7分 )

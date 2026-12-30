@@ -12,6 +12,6 @@ public class TmallInventoryQueryForstoreResponse {
     // 整体成功或失败
     public bool Issuccess = false;
     // 查询结果
-    public TmallInventoryQueryForstoreInventoryQueryResultDomain Result = null;
-    public TaobaoResponse Raw = null;
+    public TmallInventoryQueryForstoreInventoryQueryResultDomain? Result = null;
+    public TaobaoResponse? Raw = null;
 }

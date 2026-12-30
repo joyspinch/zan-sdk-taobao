@@ -6,7 +6,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCampaign;
 
 public class TaobaoUniversalbpNewCampaignSiteItemdiffTopResultDomain {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
-    public TaobaoUniversalbpNewCampaignSiteItemdiffTopPartDataDomain TopPartData = null;
+    public TaobaoUniversalbpNewCampaignSiteItemdiffTopPartDataDomain? TopPartData = null;
 }

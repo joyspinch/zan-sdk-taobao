@@ -6,8 +6,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpKeyword;
 
 public class TaobaoUniversalbpBidwordAddTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("word_command_v_o_top_bulk_data")]
-    public TaobaoUniversalbpBidwordAddTopBulkData WordCommandVOTopBulkData = null;
+    public TaobaoUniversalbpBidwordAddTopBulkData? WordCommandVOTopBulkData = null;
 }

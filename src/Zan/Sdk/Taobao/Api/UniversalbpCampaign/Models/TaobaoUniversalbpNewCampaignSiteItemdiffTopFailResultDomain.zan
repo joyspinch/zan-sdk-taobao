@@ -8,5 +8,5 @@ public class TaobaoUniversalbpNewCampaignSiteItemdiffTopFailResultDomain {
     // 业务失败原因
     public string Msg = "";
     // 计划信息
-    public TaobaoUniversalbpNewCampaignSiteItemdiffCampaignVODomain Result = null;
+    public TaobaoUniversalbpNewCampaignSiteItemdiffCampaignVODomain? Result = null;
 }

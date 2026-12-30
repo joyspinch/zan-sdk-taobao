@@ -10,5 +10,5 @@ public class TaobaoRefundNegotiateCanapplyResponse {
     public bool CanApply = false;
     // 可发起协商类型
     public List<TaobaoRefundNegotiateCanapplyNegotiationTypeDomain> NegotiateTypes = new List<TaobaoRefundNegotiateCanapplyNegotiationTypeDomain>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

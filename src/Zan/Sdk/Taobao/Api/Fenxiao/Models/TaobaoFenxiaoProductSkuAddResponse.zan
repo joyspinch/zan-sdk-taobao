@@ -9,5 +9,5 @@ public class TaobaoFenxiaoProductSkuAddResponse {
     public bool Result = false;
     // 操作时间
     public string Created = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

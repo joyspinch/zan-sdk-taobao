@@ -12,5 +12,5 @@ public class TaobaoRefundsReceiveGetResponse {
     public List<Refund> Refunds = new List<Refund>();
     // 搜索到的退款信息总数
     public long TotalResults = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

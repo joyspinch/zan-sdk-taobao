@@ -12,9 +12,9 @@ public class TaobaoUniversalbpCrowdHorizontalFindpageCrowdRefVo {
     // 定向状态,0:下线 1:上线
     public long OnlineStatus = 0L;
     // 人群
-    public TaobaoUniversalbpCrowdFindlistCrowdVo Crowd = null;
+    public TaobaoUniversalbpCrowdFindlistCrowdVo? Crowd = null;
     // 出价
-    public TaobaoUniversalbpCrowdFindlistPriceVo Price = null;
+    public TaobaoUniversalbpCrowdFindlistPriceVo? Price = null;
     // 报表数据
     public string ReportInfo = "";
 }

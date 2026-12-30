@@ -4,5 +4,5 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCampaign;
 
 public class TaobaoUniversalbpCampaignGetTopCampaignVo {
     // 计划实体
-    public TaobaoUniversalbpCampaignGetCampaignVo Campaign = null;
+    public TaobaoUniversalbpCampaignGetCampaignVo? Campaign = null;
 }

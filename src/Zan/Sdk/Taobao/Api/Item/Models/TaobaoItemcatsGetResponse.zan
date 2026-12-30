@@ -10,5 +10,5 @@ public class TaobaoItemcatsGetResponse {
     public string LastModified = "";
     // 商品类目结构
     public List<TaobaoItemcatsGetItemCat> ItemCats = new List<TaobaoItemcatsGetItemCat>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

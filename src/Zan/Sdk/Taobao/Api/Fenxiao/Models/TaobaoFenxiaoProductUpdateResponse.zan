@@ -9,5 +9,5 @@ public class TaobaoFenxiaoProductUpdateResponse {
     public long Pid = 0L;
     // 更新时间，时间格式：yyyy-MM-dd HH:mm:ss
     public string Modified = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

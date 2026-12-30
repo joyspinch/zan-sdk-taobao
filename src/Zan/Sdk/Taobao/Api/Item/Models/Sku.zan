@@ -37,7 +37,7 @@ public class Sku {
     // sku时间或
     public string SkuDeliveryTime = "";
     // skuFeature
-    public SkuFeature SkuFeature = null;
+    public SkuFeature? SkuFeature = null;
     // sku的id
     public long SkuId = 0L;
     // sku图片

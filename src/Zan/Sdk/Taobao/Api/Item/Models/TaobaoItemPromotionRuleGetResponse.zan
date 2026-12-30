@@ -10,5 +10,5 @@ public class TaobaoItemPromotionRuleGetResponse {
     public bool Effec = false;
     // 商品规则信息
     public List<TaobaoItemPromotionRuleGetItemPromotionRuleDomain> Rules = new List<TaobaoItemPromotionRuleGetItemPromotionRuleDomain>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

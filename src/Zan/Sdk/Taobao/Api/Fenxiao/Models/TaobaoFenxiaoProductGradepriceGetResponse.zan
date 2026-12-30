@@ -10,5 +10,5 @@ public class TaobaoFenxiaoProductGradepriceGetResponse {
     public bool IsSuccess = false;
     // 等级折扣列表
     public List<TaobaoFenxiaoProductGradepriceGetGradeDiscount> GradeDiscounts = new List<TaobaoFenxiaoProductGradepriceGetGradeDiscount>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

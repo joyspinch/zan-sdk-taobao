@@ -10,5 +10,5 @@ public class TaobaoInventoryAdjustTradeResponse {
     public string OperateCode = "";
     // 提示信息
     public List<TaobaoInventoryQueryTipInfo> TipInfos = new List<TaobaoInventoryQueryTipInfo>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

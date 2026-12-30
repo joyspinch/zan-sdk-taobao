@@ -22,5 +22,5 @@ public class TaobaoItemsSellerListGetSku {
     // sku的id
     public long SkuId = 0L;
     // skuFeature
-    public SkuFeature SkuFeature = null;
+    public SkuFeature? SkuFeature = null;
 }

@@ -58,7 +58,7 @@ public class TaobaoUniversalbpReportQueryCrowdTopReportVo {
     // 城市名称
     public string CityName = "";
     // 报表指标集合对象
-    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo ReportIndex = null;
+    public TaobaoUniversalbpReportQueryAreaTopReportIndexVo? ReportIndex = null;
     // 人群id
     public string BpCrowdId = "";
 }

@@ -14,5 +14,5 @@ public class TaobaoUniversalbpAlgoGetbidsuggestionCrowdVo {
     // 定向类型
     public long TargetType = 0L;
     // 定向标签
-    public TaobaoUniversalbpLabelDmpconvertLabelVo Label = null;
+    public TaobaoUniversalbpLabelDmpconvertLabelVo? Label = null;
 }

@@ -11,5 +11,5 @@ public class TaobaoFenxiaoOrderShipResponse {
     public string BizFailedMsg = "";
     // 是否执行成功
     public bool BizSuccess = false;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

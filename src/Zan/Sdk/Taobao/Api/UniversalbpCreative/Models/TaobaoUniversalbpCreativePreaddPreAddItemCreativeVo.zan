@@ -4,7 +4,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCreative;
 
 public class TaobaoUniversalbpCreativePreaddPreAddItemCreativeVo {
     // 单品创意素材
-    public TaobaoUniversalbpCreativeAddItemMaterialVo Material = null;
+    public TaobaoUniversalbpCreativeAddItemMaterialVo? Material = null;
     // 是否有长素材
     public bool HaveLongSucai = false;
 }

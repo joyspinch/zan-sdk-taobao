@@ -9,5 +9,5 @@ public class TaobaoFenxiaoProductcatAddResponse {
     public bool IsSuccess = false;
     // 产品线ID
     public long ProductLineId = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

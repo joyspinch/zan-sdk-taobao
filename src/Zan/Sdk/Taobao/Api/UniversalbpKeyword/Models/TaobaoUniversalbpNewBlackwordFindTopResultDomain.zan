@@ -7,7 +7,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpKeyword;
 public class TaobaoUniversalbpNewBlackwordFindTopResultDomain {
     // 结果集
     [JsonProperty("black_word_v_o_top_bulk_data")]
-    public TaobaoUniversalbpNewBlackwordFindTopBulkDataDomain BlackWordVOTopBulkData = null;
+    public TaobaoUniversalbpNewBlackwordFindTopBulkDataDomain? BlackWordVOTopBulkData = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

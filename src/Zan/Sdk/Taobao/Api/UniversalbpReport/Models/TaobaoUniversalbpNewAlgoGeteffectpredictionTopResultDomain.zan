@@ -9,7 +9,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 public class TaobaoUniversalbpNewAlgoGeteffectpredictionTopResultDomain {
     // 结果集
     [JsonProperty("effect_predict_v_o")]
-    public TaobaoUniversalbpNewAlgoGeteffectpredictionEffectPredictVODomain EffectPredictVO = null;
+    public TaobaoUniversalbpNewAlgoGeteffectpredictionEffectPredictVODomain? EffectPredictVO = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

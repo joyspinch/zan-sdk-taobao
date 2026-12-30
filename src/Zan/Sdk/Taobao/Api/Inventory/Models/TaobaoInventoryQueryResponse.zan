@@ -10,5 +10,5 @@ public class TaobaoInventoryQueryResponse {
     public List<TaobaoInventoryQueryInventorySum> ItemInventorys = new List<TaobaoInventoryQueryInventorySum>();
     // 提示信息，提示不存在的后端商品
     public List<TaobaoInventoryQueryTipInfo> TipInfos = new List<TaobaoInventoryQueryTipInfo>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

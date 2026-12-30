@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAdgroup;
 
 public class TaobaoUniversalbpNewAdgroupUpdatepartTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("adgroup_v_o_top_bulk_data")]
-    public TaobaoUniversalbpNewAdgroupUpdatepartTopBulkData AdgroupVOTopBulkData = null;
+    public TaobaoUniversalbpNewAdgroupUpdatepartTopBulkData? AdgroupVOTopBulkData = null;
 }

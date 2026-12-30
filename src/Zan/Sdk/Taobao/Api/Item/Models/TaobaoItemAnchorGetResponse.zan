@@ -10,5 +10,5 @@ public class TaobaoItemAnchorGetResponse {
     public List<IdsModule> AnchorModules = new List<IdsModule>();
     // 返回的宝贝描述模板结果数目
     public long TotalResults = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

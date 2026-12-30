@@ -9,7 +9,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCampaign;
 public class TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopResultDomain {
     // 结果集
     [JsonProperty("campaign_bid_update_result_v_o_top_part_data")]
-    public TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopPartDataDomain CampaignBidUpdateResultVOTopPartData = null;
+    public TaobaoUniversalbpNewCampaignOnebpsiteBatchupdateTopPartDataDomain? CampaignBidUpdateResultVOTopPartData = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

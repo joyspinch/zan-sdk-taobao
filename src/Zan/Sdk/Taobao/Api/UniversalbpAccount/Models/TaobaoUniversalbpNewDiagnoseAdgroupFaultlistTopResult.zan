@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAccount;
 
 public class TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("adgroup_simple_diagnose_info_v_o_top_bulk_data")]
-    public TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopBulkData AdgroupSimpleDiagnoseInfoVOTopBulkData = null;
+    public TaobaoUniversalbpNewDiagnoseAdgroupFaultlistTopBulkData? AdgroupSimpleDiagnoseInfoVOTopBulkData = null;
 }

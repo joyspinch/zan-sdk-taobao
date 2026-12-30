@@ -13,8 +13,8 @@ public class TaobaoRefundNegotiatereturnRenderResponse {
     // 可以协商的退款原因列表
     public List<TaobaoRefundNegotiatereturnRenderReason> ReasonList = new List<TaobaoRefundNegotiatereturnRenderReason>();
     // 可以协商的最大退款金额
-    public TaobaoRefundNegotiatereturnRenderMaxRefundFee MaxRefundFee = null;
+    public TaobaoRefundNegotiatereturnRenderMaxRefundFee? MaxRefundFee = null;
     // 卖家退货地址列表
     public List<TaobaoRefundNegotiatereturnRenderAddress> AddressList = new List<TaobaoRefundNegotiatereturnRenderAddress>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

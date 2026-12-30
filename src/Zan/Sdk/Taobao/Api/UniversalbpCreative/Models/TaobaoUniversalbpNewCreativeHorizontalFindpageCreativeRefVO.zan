@@ -38,7 +38,7 @@ public class TaobaoUniversalbpNewCreativeHorizontalFindpageCreativeRefVO {
     // 跳转地址媒体类型,1:PC,2:无线,3:PC和无线
     public List<string> ClickurlMediaTypeList = new List<string>();
     // 审核信息
-    public TaobaoUniversalbpCreativeAddAuditVo Audit = null;
+    public TaobaoUniversalbpCreativeAddAuditVo? Audit = null;
     // 审核信息
     public List<TaobaoUniversalbpCreativeAddAuditVo> AdzoneAuditResultList = new List<TaobaoUniversalbpCreativeAddAuditVo>();
     // 创意预览信息
@@ -58,11 +58,11 @@ public class TaobaoUniversalbpNewCreativeHorizontalFindpageCreativeRefVO {
     // 更新时间
     public string UpdateTime = "";
     // 推广主体
-    public TaobaoUniversalbpCreativeAddCreativePromotionEntityVo CreativePromotionEntity = null;
+    public TaobaoUniversalbpCreativeAddCreativePromotionEntityVo? CreativePromotionEntity = null;
     // 扩展数据
     public string ExtendData = "";
     // 物料图片信息
-    public TaobaoUniversalbpCreativeAddMaterialImageInfoVo MaterialImageInfo = null;
+    public TaobaoUniversalbpCreativeAddMaterialImageInfoVo? MaterialImageInfo = null;
     // 推广标题
     public string Title = "";
     // 一跳地址

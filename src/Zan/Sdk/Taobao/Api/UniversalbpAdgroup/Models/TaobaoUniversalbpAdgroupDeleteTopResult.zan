@@ -6,5 +6,5 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAdgroup;
 
 public class TaobaoUniversalbpAdgroupDeleteTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

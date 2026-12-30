@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAdgroup;
 
 public class TaobaoUniversalbpAdzoneHorizontalFindpageTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("adzone_ref_v_o_top_bulk_data")]
-    public TaobaoUniversalbpAdzoneHorizontalFindpageTopBulkData AdzoneRefVOTopBulkData = null;
+    public TaobaoUniversalbpAdzoneHorizontalFindpageTopBulkData? AdzoneRefVOTopBulkData = null;
 }

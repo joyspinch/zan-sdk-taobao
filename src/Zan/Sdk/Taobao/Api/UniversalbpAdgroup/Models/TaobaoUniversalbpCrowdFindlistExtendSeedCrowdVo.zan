@@ -8,5 +8,5 @@ public class TaobaoUniversalbpCrowdFindlistExtendSeedCrowdVo {
     // 人群名称
     public string CrowdName = "";
     // 种子人群label信息
-    public TaobaoUniversalbpCrowdFindlistExtendSeedLabelVo Label = null;
+    public TaobaoUniversalbpCrowdFindlistExtendSeedLabelVo? Label = null;
 }

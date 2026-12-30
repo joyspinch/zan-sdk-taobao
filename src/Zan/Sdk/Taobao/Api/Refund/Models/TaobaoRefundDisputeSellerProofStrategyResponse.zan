@@ -8,6 +8,6 @@ public class TaobaoRefundDisputeSellerProofStrategyResponse {
     // 是否重新加载表单
     public bool Reload = false;
     // 返回结果
-    public TaobaoRefundDisputeSellerProofStrategyResultDataDomain ResultData = null;
-    public TaobaoResponse Raw = null;
+    public TaobaoRefundDisputeSellerProofStrategyResultDataDomain? ResultData = null;
+    public TaobaoResponse? Raw = null;
 }

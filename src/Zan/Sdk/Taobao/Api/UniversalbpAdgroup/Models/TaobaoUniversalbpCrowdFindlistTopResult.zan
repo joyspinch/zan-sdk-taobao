@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAdgroup;
 
 public class TaobaoUniversalbpCrowdFindlistTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("crowd_bind_result_v_o_top_bulk_data")]
-    public TaobaoUniversalbpCrowdFindlistTopBulkData CrowdBindResultVOTopBulkData = null;
+    public TaobaoUniversalbpCrowdFindlistTopBulkData? CrowdBindResultVOTopBulkData = null;
 }

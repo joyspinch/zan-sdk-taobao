@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCampaign;
 
 public class TaobaoUniversalbpNewCampaignFreezeTopResultDomain {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("order_freeze_result_v_o")]
-    public TaobaoUniversalbpNewCampaignFreezeOrderFreezeResultVODomain OrderFreezeResultVO = null;
+    public TaobaoUniversalbpNewCampaignFreezeOrderFreezeResultVODomain? OrderFreezeResultVO = null;
 }

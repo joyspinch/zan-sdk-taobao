@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCampaign;
 
 public class TaobaoUniversalbpNewCampaignGetTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("top_campaign_v_o")]
-    public TaobaoUniversalbpNewCampaignGetTopCampaignVO TopCampaignVO = null;
+    public TaobaoUniversalbpNewCampaignGetTopCampaignVO? TopCampaignVO = null;
 }

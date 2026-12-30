@@ -6,8 +6,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpKeyword;
 
 public class TaobaoUniversalbpLabelDmpFinddmpmoduleconfigTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("dmp_module_config_v_o")]
-    public TaobaoUniversalbpLabelDmpFinddmpmoduleconfigDmpModuleConfigVo DmpModuleConfigVO = null;
+    public TaobaoUniversalbpLabelDmpFinddmpmoduleconfigDmpModuleConfigVo? DmpModuleConfigVO = null;
 }

@@ -12,5 +12,5 @@ public class TaobaoFenxiaoRequisitionsGetResponse {
     public long TotalResults = 0L;
     // 合作申请
     public List<TaobaoFenxiaoRequisitionsGetRequisition> Requisitions = new List<TaobaoFenxiaoRequisitionsGetRequisition>();
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

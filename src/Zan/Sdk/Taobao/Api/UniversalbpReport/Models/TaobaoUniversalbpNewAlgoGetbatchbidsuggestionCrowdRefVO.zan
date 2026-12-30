@@ -6,7 +6,7 @@ public class TaobaoUniversalbpNewAlgoGetbatchbidsuggestionCrowdRefVO {
     // 计划id
     public long CampaignId = 0L;
     // 人群
-    public TaobaoUniversalbpNewAlgoGetbatchbidsuggestionCrowdVO Crowd = null;
+    public TaobaoUniversalbpNewAlgoGetbatchbidsuggestionCrowdVO? Crowd = null;
     // 出价
-    public TaobaoUniversalbpNewAlgoGetbatchbidsuggestionPriceVO Price = null;
+    public TaobaoUniversalbpNewAlgoGetbatchbidsuggestionPriceVO? Price = null;
 }

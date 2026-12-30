@@ -52,7 +52,7 @@ public class TaobaoUniversalbpCampaignGetCampaignVo {
     // 出价方式,custom_bid:手动出价,max_amount:最大化拿量,cost_control:控成本,roi_control:控投产比
     public string BidType = "";
     // ocpc出价
-    public TaobaoUniversalbpCampaignGetCampaignOcpcVo CampaignOcpc = null;
+    public TaobaoUniversalbpCampaignGetCampaignOcpcVo? CampaignOcpc = null;
     // 手动出价时，最大金额
     public string MaxPrice = "";
     // 手动出价时，最小金额
@@ -74,7 +74,7 @@ public class TaobaoUniversalbpCampaignGetCampaignVo {
     // 分时折扣展示时段（取当前时刻对应的半小时区间，格式：09:00-09:30）
     public string LaunchPeriodDisplayTime = "";
     // 计划投放时间
-    public TaobaoUniversalbpCampaignGetCampaignLaunchTimeVo LaunchTime = null;
+    public TaobaoUniversalbpCampaignGetCampaignLaunchTimeVo? LaunchTime = null;
     // 地域码
     public List<string> LaunchAreaStrList = new List<string>();
     // 投放折扣时段设置
@@ -88,7 +88,7 @@ public class TaobaoUniversalbpCampaignGetCampaignVo {
     // 性别年龄过滤
     public List<TaobaoUniversalbpCampaignGetCampaignGenderAgeFilterVo> GenderAgeFilterList = new List<TaobaoUniversalbpCampaignGetCampaignGenderAgeFilterVo>();
     // 橱窗相关
-    public TaobaoUniversalbpCampaignGetCampaignMiniDetailVo MiniDetail = null;
+    public TaobaoUniversalbpCampaignGetCampaignMiniDetailVo? MiniDetail = null;
     // 选品方式,shop:全店优选,user_define:用户自定义选品,scope:范围圈选,trend:趋势选品
     public string ItemSelectedMode = "";
     // 优选集合,effect:效果优选,growing:全店成长,activity:活动选品,industry:行业尖货,scope:定义选品

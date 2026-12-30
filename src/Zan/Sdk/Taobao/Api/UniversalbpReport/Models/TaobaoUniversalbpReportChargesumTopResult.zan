@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 
 public class TaobaoUniversalbpReportChargesumTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("top_charge_sum_v_o")]
-    public TaobaoUniversalbpReportChargesumTopChargeSumVo TopChargeSumVO = null;
+    public TaobaoUniversalbpReportChargesumTopChargeSumVo? TopChargeSumVO = null;
 }

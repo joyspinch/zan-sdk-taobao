@@ -9,7 +9,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 public class TaobaoUniversalbpNewAlgoGetbudgetsuggestionTopResultDomain {
     // 结果集
     [JsonProperty("budget_suggest_v_o")]
-    public TaobaoUniversalbpNewAlgoGetbudgetsuggestionBudgetSuggestVODomain BudgetSuggestVO = null;
+    public TaobaoUniversalbpNewAlgoGetbudgetsuggestionBudgetSuggestVODomain? BudgetSuggestVO = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

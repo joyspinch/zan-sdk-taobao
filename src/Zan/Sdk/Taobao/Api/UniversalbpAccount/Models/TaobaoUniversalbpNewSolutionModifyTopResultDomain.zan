@@ -6,7 +6,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAccount;
 
 public class TaobaoUniversalbpNewSolutionModifyTopResultDomain {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
-    public TaobaoUniversalbpNewSolutionModifyTopPartDataDomain ObjectTopPartData = null;
+    public TaobaoUniversalbpNewSolutionModifyTopPartDataDomain? ObjectTopPartData = null;
 }

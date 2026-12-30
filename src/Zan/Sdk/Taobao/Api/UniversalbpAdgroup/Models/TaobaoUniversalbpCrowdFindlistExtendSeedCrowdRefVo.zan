@@ -4,5 +4,5 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAdgroup;
 
 public class TaobaoUniversalbpCrowdFindlistExtendSeedCrowdRefVo {
     // 种子人群信息
-    public TaobaoUniversalbpCrowdFindlistExtendSeedCrowdVo Crowd = null;
+    public TaobaoUniversalbpCrowdFindlistExtendSeedCrowdVo? Crowd = null;
 }

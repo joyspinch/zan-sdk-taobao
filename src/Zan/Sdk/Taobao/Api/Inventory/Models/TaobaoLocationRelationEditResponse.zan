@@ -11,5 +11,5 @@ public class TaobaoLocationRelationEditResponse {
     public bool IsSuccess = false;
     // 错误码
     public string Errorcode = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

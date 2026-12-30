@@ -12,7 +12,7 @@ public class TaobaoUniversalbpAlgoGetbidsuggestionCrowdRefVo {
     // 定向状态,0:下线 1:上线
     public long OnlineStatus = 0L;
     // 人群
-    public TaobaoUniversalbpAlgoGetbidsuggestionCrowdVo Crowd = null;
+    public TaobaoUniversalbpAlgoGetbidsuggestionCrowdVo? Crowd = null;
     // 出价
-    public TaobaoUniversalbpAlgoGetbidsuggestionPriceVo Price = null;
+    public TaobaoUniversalbpAlgoGetbidsuggestionPriceVo? Price = null;
 }

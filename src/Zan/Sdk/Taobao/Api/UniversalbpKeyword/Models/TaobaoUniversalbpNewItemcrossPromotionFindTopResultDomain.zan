@@ -4,7 +4,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpKeyword;
 
 public class TaobaoUniversalbpNewItemcrossPromotionFindTopResultDomain {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
-    public TaobaoUniversalbpNewItemcrossPromotionFindTopBulkDataDomain ItemPromotionInfoTopBulkData = null;
+    public TaobaoUniversalbpNewItemcrossPromotionFindTopBulkDataDomain? ItemPromotionInfoTopBulkData = null;
 }

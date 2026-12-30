@@ -6,8 +6,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpKeyword;
 
 public class TaobaoUniversalbpWordpackageSuggestkrlistTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("suggest_word_package_v_o_top_bulk_data")]
-    public TaobaoUniversalbpWordpackageSuggestkrlistTopBulkData SuggestWordPackageVOTopBulkData = null;
+    public TaobaoUniversalbpWordpackageSuggestkrlistTopBulkData? SuggestWordPackageVOTopBulkData = null;
 }

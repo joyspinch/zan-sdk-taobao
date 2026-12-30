@@ -10,5 +10,5 @@ public class TaobaoUniversalbpCreativeAddCreativePromotionEntityVo {
     // 推广主体id
     public long PromotionEntityId = 0L;
     // 主体物料信息
-    public TaobaoUniversalbpCreativeAddPromotionMaterialInfoVo Material = null;
+    public TaobaoUniversalbpCreativeAddPromotionMaterialInfoVo? Material = null;
 }

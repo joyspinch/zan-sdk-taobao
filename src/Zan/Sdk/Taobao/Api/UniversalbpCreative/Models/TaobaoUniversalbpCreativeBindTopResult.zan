@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCreative;
 
 public class TaobaoUniversalbpCreativeBindTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("creative_ref_result_v_o_top_part_data")]
-    public TaobaoUniversalbpCreativeBindTopPartData CreativeRefResultVOTopPartData = null;
+    public TaobaoUniversalbpCreativeBindTopPartData? CreativeRefResultVOTopPartData = null;
 }

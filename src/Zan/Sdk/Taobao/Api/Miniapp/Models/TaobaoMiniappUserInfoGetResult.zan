@@ -4,7 +4,7 @@ namespace Zan.Sdk.Taobao.Api.Miniapp;
 
 public class TaobaoMiniappUserInfoGetResult {
     // model
-    public TaobaoMiniappUserInfoGetOpenUserInfoDto Model = null;
+    public TaobaoMiniappUserInfoGetOpenUserInfoDto? Model = null;
     // 错误信息
     public string ErrMessage = "";
     // 错误码

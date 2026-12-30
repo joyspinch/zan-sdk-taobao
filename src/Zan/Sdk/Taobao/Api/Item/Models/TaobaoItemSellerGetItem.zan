@@ -31,7 +31,7 @@ public class TaobaoItemSellerGetItem {
     // 商品描述, 字数要大于5个字符，小于25000个字符
     public string Desc = "";
     // 宝贝描述规范化模块锚点信息
-    public DescModuleInfo DescModuleInfo = null;
+    public DescModuleInfo? DescModuleInfo = null;
     // 商品url
     public string DetailUrl = "";
     // ems费用,格式：5.00；单位：元；精确到：分
@@ -41,7 +41,7 @@ public class TaobaoItemSellerGetItem {
     // 宝贝特征值，只有在Top支持的特征值才能保存到宝贝上
     public string Features = "";
     // 食品安全信息，包括：生产许可证编号、产品标准号、厂名、厂址等
-    public FoodSecurity FoodSecurity = null;
+    public FoodSecurity? FoodSecurity = null;
     // 运费承担方式,seller（卖家承担），buyer(买家承担）
     public string FreightPayer = "";
     // 全球购商品采购地信息（地区/国家），代表全球购商品的产地信息。
@@ -92,13 +92,13 @@ public class TaobaoItemSellerGetItem {
     // 上架时间（格式：yyyy-MM-dd HH:mm:ss）
     public string ListTime = "";
     // 本地生活电子交易凭证业务，目前此字段只涉及到的信息为有效期:如果有效期为起止日期类型，此值为2012-08-06,2012-08-16如果有效期为【购买成功日 至】类型则格式为2012-08-16如果有效期为天数类型则格式为3
-    public LocalityLife LocalityLife = null;
+    public LocalityLife? LocalityLife = null;
     // 商品所在地
-    public TaobaoItemSellerGetLocation Location = null;
+    public TaobaoItemSellerGetLocation? Location = null;
     // 商品修改时间（格式：yyyy-MM-dd HH:mm:ss）
     public string Modified = "";
     // 宝贝主图视频的数据信息，包括：视频ID，视频缩略图URL，视频时长，视频状态等信息。
-    public MpicVideo MpicVideo = null;
+    public MpicVideo? MpicVideo = null;
     // 是否为新消保法中的7天无理由退货
     public string Newprepay = "";
     // 卖家昵称
@@ -114,7 +114,7 @@ public class TaobaoItemSellerGetItem {
     // 用户外店装修模板id
     public long OuterShopAuctionTemplateId = 0L;
     // 用于保存拍卖有关的信息
-    public PaimaiInfo PaimaiInfo = null;
+    public PaimaiInfo? PaimaiInfo = null;
     // 周期销售库存
     public long PeriodSoldQuantity = 0L;
     // 商品主图片地址
@@ -184,7 +184,7 @@ public class TaobaoItemSellerGetItem {
     // 商品描述模块化，模块列表，由List转化成jsonArray存入，后端逻辑验证通过，拼装成模块内容+锚点导航后存入desc中。数据结构具体参见Item_Desc_Module
     public string DescModules = "";
     // 村淘特有商品级数据结构
-    public CuntaoItemSpecific CuntaoItemSpecific = null;
+    public CuntaoItemSpecific? CuntaoItemSpecific = null;
     // 门店大屏图
     public string LargeScreenImageUrl = "";
     // true:商品是区域限售商品；false:商品不是区域限售商品。

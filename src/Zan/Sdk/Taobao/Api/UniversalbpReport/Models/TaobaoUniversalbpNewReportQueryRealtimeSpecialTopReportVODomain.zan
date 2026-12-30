@@ -66,7 +66,7 @@ public class TaobaoUniversalbpNewReportQueryRealtimeSpecialTopReportVODomain {
     // 省份名称
     public string ProvinceName = "";
     // 报表指标集合对象
-    public TaobaoUniversalbpNewReportQueryRealtimeSpecialTopReportIndexVODomain ReportIndex = null;
+    public TaobaoUniversalbpNewReportQueryRealtimeSpecialTopReportIndexVODomain? ReportIndex = null;
     // 场景名称
     public string Scene1Name = "";
     // 日期

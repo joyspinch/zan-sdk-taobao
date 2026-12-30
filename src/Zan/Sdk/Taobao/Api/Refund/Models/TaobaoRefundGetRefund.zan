@@ -56,7 +56,7 @@ public class TaobaoRefundGetRefund {
     // 退款阶段，可选值：onsale(售中)/aftersale(售后)
     public string RefundPhase = "";
     // 退款超时结构RefundRemindTimeout
-    public RefundRemindTimeout RefundRemindTimeout = null;
+    public RefundRemindTimeout? RefundRemindTimeout = null;
     // 退款版本号（时间戳）
     public long RefundVersion = 0L;
     // 卖家昵称

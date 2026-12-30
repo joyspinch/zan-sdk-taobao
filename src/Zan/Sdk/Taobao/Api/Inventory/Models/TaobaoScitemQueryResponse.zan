@@ -11,6 +11,6 @@ public class TaobaoScitemQueryResponse {
     // 商品条数
     public long TotalPage = 0L;
     // 分页
-    public TaobaoScitemQueryQueryPagination QueryPagination = null;
-    public TaobaoResponse Raw = null;
+    public TaobaoScitemQueryQueryPagination? QueryPagination = null;
+    public TaobaoResponse? Raw = null;
 }

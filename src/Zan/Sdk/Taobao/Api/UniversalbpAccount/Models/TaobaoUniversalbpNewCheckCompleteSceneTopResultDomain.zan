@@ -9,7 +9,7 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAccount;
 public class TaobaoUniversalbpNewCheckCompleteSceneTopResultDomain {
     // 结果集
     [JsonProperty("complete_wxt_scene_mig_check_v_o")]
-    public TaobaoUniversalbpNewCheckCompleteSceneCompleteWxtSceneMigCheckVODomain CompleteWxtSceneMigCheckVO = null;
+    public TaobaoUniversalbpNewCheckCompleteSceneCompleteWxtSceneMigCheckVODomain? CompleteWxtSceneMigCheckVO = null;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

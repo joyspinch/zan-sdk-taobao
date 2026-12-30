@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 
 public class TaobaoUniversalbpSuggestBidwordPriceTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("bidword_price_suggest_v_o")]
-    public TaobaoUniversalbpSuggestBidwordPriceBidwordPriceSuggestVo BidwordPriceSuggestVO = null;
+    public TaobaoUniversalbpSuggestBidwordPriceBidwordPriceSuggestVo? BidwordPriceSuggestVO = null;
 }

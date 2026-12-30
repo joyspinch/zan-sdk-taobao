@@ -14,5 +14,5 @@ public class TaobaoUniversalbpCampaignGetAdgroupVO {
     // 前端展示状态
     public string DisplayStatus = "";
     // 物料信息
-    public TaobaoUniversalbpCampaignGetCommonMaterialVO Material = null;
+    public TaobaoUniversalbpCampaignGetCommonMaterialVO? Material = null;
 }

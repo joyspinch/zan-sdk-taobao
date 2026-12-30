@@ -10,7 +10,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 审核信息
     public List<TaobaoUniversalbpNewCreativeReportMaterialAuditVODomain> AdzoneAuditResultList = new List<TaobaoUniversalbpNewCreativeReportMaterialAuditVODomain>();
     // 审核信息
-    public TaobaoUniversalbpNewCreativeReportMaterialAuditVODomain Audit = null;
+    public TaobaoUniversalbpNewCreativeReportMaterialAuditVODomain? Audit = null;
     // 审核拒绝信息
     public string AuditRejectInfo = "";
     // 关键词推广素材
@@ -28,7 +28,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 创意名称
     public string CreativeName = "";
     // 推广主体
-    public TaobaoUniversalbpCreativeAddCreativePromotionEntityVo CreativePromotionEntity = null;
+    public TaobaoUniversalbpCreativeAddCreativePromotionEntityVo? CreativePromotionEntity = null;
     // 创意尺寸
     public string CreativeSize = "";
     // 创意分类,1:静态创意,2:智能创意,3:PSD创意,4:动态文案创意,5:自动化创意,6:智能创意,7:综合静态创意,8:综合智能创意,9:自动直播创意,10:元素化创意,11:素材类创意,12:钻展多图创意
@@ -50,7 +50,7 @@ public class TaobaoUniversalbpNewCreativeReportMaterialCreativeVODomain {
     // 创意是否为主图视频创意，异步创建,1:是,其他不是
     public string MainPicVideo = "";
     // 物料图片信息
-    public TaobaoUniversalbpNewCreativeReportMaterialMaterialImageInfoVODomain MaterialImageInfo = null;
+    public TaobaoUniversalbpNewCreativeReportMaterialMaterialImageInfoVODomain? MaterialImageInfo = null;
     // 单品创意素材
     public List<TaobaoUniversalbpCreativeAddItemMaterialVo> MaterialList = new List<TaobaoUniversalbpCreativeAddItemMaterialVo>();
     // 媒体素材个数

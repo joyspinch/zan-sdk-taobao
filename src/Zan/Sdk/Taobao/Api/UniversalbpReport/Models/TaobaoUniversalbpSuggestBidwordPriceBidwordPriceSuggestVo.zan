@@ -18,5 +18,5 @@ public class TaobaoUniversalbpSuggestBidwordPriceBidwordPriceSuggestVo {
     // 出价建议
     public List<TaobaoUniversalbpSuggestBidwordPriceBidwordPriceSuggestItemVo> SuggestList = new List<TaobaoUniversalbpSuggestBidwordPriceBidwordPriceSuggestItemVo>();
     // 抢位信息
-    public TaobaoUniversalbpNewBidwordFindlistBidStrategyVO BidStrategyInfo = null;
+    public TaobaoUniversalbpNewBidwordFindlistBidStrategyVO? BidStrategyInfo = null;
 }

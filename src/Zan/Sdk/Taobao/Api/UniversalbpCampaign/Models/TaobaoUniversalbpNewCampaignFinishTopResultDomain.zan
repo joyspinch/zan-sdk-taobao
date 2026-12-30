@@ -8,5 +8,5 @@ public class TaobaoUniversalbpNewCampaignFinishTopResultDomain {
     // 结果集
     public long Data = 0L;
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
 }

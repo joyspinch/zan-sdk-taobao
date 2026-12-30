@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpReport;
 
 public class TaobaoUniversalbpReportAsyncCreateDownloadTaskTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("top_report_download_v_o")]
-    public TaobaoUniversalbpReportAsyncCreateDownloadTaskTopReportDownloadVo TopReportDownloadVO = null;
+    public TaobaoUniversalbpReportAsyncCreateDownloadTaskTopReportDownloadVo? TopReportDownloadVO = null;
 }

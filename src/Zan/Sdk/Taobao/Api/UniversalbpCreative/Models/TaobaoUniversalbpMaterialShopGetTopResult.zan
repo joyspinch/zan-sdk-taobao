@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpCreative;
 
 public class TaobaoUniversalbpMaterialShopGetTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("shop_info_v_o")]
-    public TaobaoUniversalbpMaterialShopGetShopInfoVo ShopInfoVO = null;
+    public TaobaoUniversalbpMaterialShopGetShopInfoVo? ShopInfoVO = null;
 }

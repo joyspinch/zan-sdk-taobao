@@ -9,5 +9,5 @@ public class TaobaoFenxiaoProductImportFromAuctionResponse {
     public long Pid = 0L;
     // 操作时间
     public string OptTime = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

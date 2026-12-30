@@ -9,5 +9,5 @@ public class AlibabaGpuSchemaCatsearchResponse {
     public string CatSearchResult = "";
     // 总记录数
     public long Total = 0L;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

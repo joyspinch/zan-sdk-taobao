@@ -8,8 +8,8 @@ namespace Zan.Sdk.Taobao.Api.UniversalbpAccount;
 
 public class TaobaoUniversalbpAccountGetBalanceTopResult {
     // 请求系统信息
-    public TaobaoUniversalbpBidwordAddTopInfo Info = null;
+    public TaobaoUniversalbpBidwordAddTopInfo? Info = null;
     // 结果集
     [JsonProperty("top_account_balance_v_o")]
-    public TaobaoUniversalbpAccountGetBalanceTopAccountBalanceVo TopAccountBalanceVO = null;
+    public TaobaoUniversalbpAccountGetBalanceTopAccountBalanceVo? TopAccountBalanceVO = null;
 }

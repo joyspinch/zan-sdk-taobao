@@ -36,7 +36,7 @@ public class TaobaoFenxiaoRefundQueryRefundDetail {
     // 超时类型： 1：供应商同意退款/同意退货超时； 2：供应商确认收货超时
     public long ToType = 0L;
     // 前台消费者订单对应的退款详情
-    public TaobaoFenxiaoRefundGetBuyerRefund BuyerRefund = null;
+    public TaobaoFenxiaoRefundGetBuyerRefund? BuyerRefund = null;
     // 分销退款单号
     public long RefundId = 0L;
     // 退款明细项，记录退款涉及的订单

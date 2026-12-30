@@ -260,7 +260,7 @@ public class TaobaoClient : IDisposable {
                             if (bizParams.TryGetValue(k, out bv)) { mp.AddField(k, bv); }
                         }
                         foreach (string fk in files) {
-                            TaobaoFileItem fi = null;
+                            TaobaoFileItem fi;
                             if (files.TryGetValue(fk, out fi) && fi != null) { mp.AddFile(fk, fi); }
                         }
                         ExternalCallPolicy pol = this.transport.CallPolicy;
@@ -503,7 +503,7 @@ public class TaobaoClient : IDisposable {
         if (src == null) { return dst; }
         foreach (string k in src) {
             if (k != null && k.Length > 0) {
-                string v = null;
+                string v;
                 if (src.TryGetValue(k, out v) && v != null) {
                     dst.Add(k, v);
                 }
@@ -516,7 +516,7 @@ public class TaobaoClient : IDisposable {
         Dictionary<string, string> dst = new Dictionary<string, string>();
         if (src == null) { return dst; }
         foreach (string k in src) {
-            string v = null;
+            string v;
             if (src.TryGetValue(k, out v)) {
                 dst.Add(k, v);
             }
@@ -528,7 +528,7 @@ public class TaobaoClient : IDisposable {
         if (src == null) { return; }
         foreach (string k in src) {
             if (k != null && k.Length > 0) {
-                string v = null;
+                string v;
                 if (src.TryGetValue(k, out v) && v != null) {
                     if (dst.ContainsKey(k)) {
                         dst[k] = v;

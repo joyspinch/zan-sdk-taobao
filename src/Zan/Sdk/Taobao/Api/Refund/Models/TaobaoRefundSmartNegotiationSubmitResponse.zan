@@ -9,5 +9,5 @@ public class TaobaoRefundSmartNegotiationSubmitResponse {
     public string FailureReason = "";
     // 发起协商成功与否
     public bool Status = false;
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }

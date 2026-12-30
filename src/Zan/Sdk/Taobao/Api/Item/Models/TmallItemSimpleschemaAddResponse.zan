@@ -9,5 +9,5 @@ public class TmallItemSimpleschemaAddResponse {
     public string GmtModified = "";
     // 发布成功后返回商品ID
     public string Result = "";
-    public TaobaoResponse Raw = null;
+    public TaobaoResponse? Raw = null;
 }
