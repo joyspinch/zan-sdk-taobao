@@ -29,7 +29,7 @@ class Program {
         bs.Add(true);
         bs.Add(false);
         bs.Add(true);
-        JsonValue jv = JsonSerializer.Deserialize("{\"l\":\"-9223372036854775808\",\"ovf\":\"9223372036854775808\",\"i\":\" -7 \",\"io\":\"3000000000\",\"b1\":\" TRUE \",\"b2\":\"0\"}");
+        JsonValue jv = JsonValue.Parse("{\"l\":\"-9223372036854775808\",\"ovf\":\"9223372036854775808\",\"i\":\" -7 \",\"io\":\"3000000000\",\"b1\":\" TRUE \",\"b2\":\"0\"}");
         Console.WriteLine("jl=" + TaobaoJson.JoinLongList(ls));
         Console.WriteLine("jb=" + TaobaoJson.JoinBoolList(bs));
         Console.WriteLine("jg="
